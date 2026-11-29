@@ -1,0 +1,172 @@
+
+
+================================================================
+== Synthesis Summary Report of 'golomb_rice_encode_fixpt_wrapper'
+================================================================
++ General Information: 
+    * Date:           Sun Nov 29 21:48:36 2026
+    * Version:        2026.1 (Build 6493734 on Jun 16 2026)
+    * Project:        hls_component
+    * Solution:       hls
+    * Product family: zynq
+    * Target device:  xc7z010i-clg225-1L
+    
+
+* Performance & Resource Estimates: 
++------------------------------------+------+---------------+----------+---------+------+----------+---------+--------+------+------+----+-----------+----------+-----+
+|               Modules              | Issue|               | Iteration|         | Trip |          |      Latency     |      |      |    |           |          |     |
+|               & Loops              | Type | Violation Type|  Latency | Interval| Count| Pipelined| (cycles)|  (ns)  | Slack| BRAM | DSP|     FF    |    LUT   | URAM|
++------------------------------------+------+---------------+----------+---------+------+----------+---------+--------+------+------+----+-----------+----------+-----+
+|+ golomb_rice_encode_fixpt_wrapper  |     -|              -|         -|        1|     -|       yes|        2|  20.000|  0.17|     -|   -|  179 (~0%)|  646 (3%)|    -|
++------------------------------------+------+---------------+----------+---------+------+----------+---------+--------+------+------+----+-----------+----------+-----+
+    Name Prefix: '+' for module, 'o' for loop, '*' for dataflow
+
+
+================================================================
+== HW Interfaces
+================================================================
+* Other Ports
++------------+---------+-----------+----------+
+| Port       | Mode    | Direction | Bitwidth |
++------------+---------+-----------+----------+
+| k_in       | ap_none | in        | 4        |
+| q_in       | ap_none | in        | 7        |
+| r_in       | ap_none | in        | 8        |
+| reset_rsvd | ap_none | in        | 1        |
+| tdata_out  | ap_vld  | out       | 32       |
+| tlast_in   | ap_none | in        | 1        |
+| tlast_out  | ap_vld  | out       | 1        |
+| tvalid_out | ap_vld  | out       | 1        |
+| u_in       | ap_none | in        | 11       |
++------------+---------+-----------+----------+
+
+* TOP LEVEL CONTROL
++-----------+------------+-----------------------------------+
+| Interface | Type       | Ports                             |
++-----------+------------+-----------------------------------+
+| ap_clk    | clock      | ap_clk                            |
+| ap_rst    | reset      | ap_rst                            |
+| ap_ctrl   | ap_ctrl_hs | ap_done ap_idle ap_ready ap_start |
++-----------+------------+-----------------------------------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++------------+-----------+--------------+
+| Argument   | Direction | Datatype     |
++------------+-----------+--------------+
+| q_in       | in        | ap_uint<7>   |
+| r_in       | in        | ap_uint<8>   |
+| k_in       | in        | ap_uint<4>   |
+| u_in       | in        | ap_uint<11>  |
+| tlast_in   | in        | bool         |
+| reset_rsvd | in        | bool         |
+| tdata_out  | out       | ap_uint<32>& |
+| tvalid_out | out       | bool&        |
+| tlast_out  | out       | bool&        |
++------------+-----------+--------------+
+
+* SW-to-HW Mapping
++------------+-------------------+---------+
+| Argument   | HW Interface      | HW Type |
++------------+-------------------+---------+
+| q_in       | q_in              | port    |
+| r_in       | r_in              | port    |
+| k_in       | k_in              | port    |
+| u_in       | u_in              | port    |
+| tlast_in   | tlast_in          | port    |
+| reset_rsvd | reset_rsvd        | port    |
+| tdata_out  | tdata_out         | port    |
+| tdata_out  | tdata_out_ap_vld  | port    |
+| tvalid_out | tvalid_out        | port    |
+| tvalid_out | tvalid_out_ap_vld | port    |
+| tlast_out  | tlast_out         | port    |
+| tlast_out  | tlast_out_ap_vld  | port    |
++------------+-------------------+---------+
+
+
+================================================================
+== Bind Op Report
+================================================================
++----------------------------------------+-----+--------+----------------------------+-----------+------------------------+---------+
+| Name                                   | DSP | Pragma | Variable                   | Op        | Impl                   | Latency |
++----------------------------------------+-----+--------+----------------------------+-----------+------------------------+---------+
+| + golomb_rice_encode_fixpt_wrapper     | 0   |        |                            |           |                        |         |
+|   xor_ln61_fu_262_p2                   |     |        | xor_ln61                   | xor       | auto                   | 0       |
+|   or_ln61_fu_268_p2                    |     |        | or_ln61                    | or        | auto                   | 0       |
+|   icmp_ln72_fu_280_p2                  |     |        | icmp_ln72                  | setlt     | auto                   | 0       |
+|   shl_ln73_fu_290_p2                   |     |        | shl_ln73                   | shl       | auto_pipe              | 0       |
+|   or_ln73_fu_300_p2                    |     |        | or_ln73                    | or        | auto                   | 0       |
+|   code_val_2_fu_360_p3                 |     |        | code_val_2                 | select    | auto_sel               | 0       |
+|   code_len_1_fu_368_p3                 |     |        | code_len_1                 | select    | auto_sel               | 0       |
+|   add_ln82_fu_393_p2                   |     |        | add_ln82                   | add       | fabric                 | 0       |
+|   total_bits_fu_398_p2                 |     |        | total_bits                 | add       | fabric                 | 0       |
+|   sub_ln85_fu_404_p2                   |     |        | sub_ln85                   | sub       | fabric                 | 0       |
+|   icmp_ln86_fu_410_p2                  |     |        | icmp_ln86                  | seteq     | auto                   | 0       |
+|   icmp_ln88_fu_416_p2                  |     |        | icmp_ln88                  | setgt     | auto                   | 0       |
+|   shl_ln91_fu_426_p2                   |     |        | shl_ln91                   | shl       | auto_pipe              | 0       |
+|   xor_ln86_fu_637_p2                   |     |        | xor_ln86                   | xor       | auto                   | 0       |
+|   and_ln88_fu_642_p2                   |     |        | and_ln88                   | and       | auto                   | 0       |
+|   sparsemux_7_2_12_1_1_U3              |     |        | c_1                        | sparsemux | onehotencoding_realdef | 0       |
+|   icmp_ln98_fu_672_p2                  |     |        | icmp_ln98                  | seteq     | auto                   | 0       |
+|   icmp_ln100_fu_677_p2                 |     |        | icmp_ln100                 | setgt     | auto                   | 0       |
+|   lshr_ln103_fu_685_p2                 |     |        | lshr_ln103                 | lshr      | auto_pipe              | 0       |
+|   xor_ln98_fu_695_p2                   |     |        | xor_ln98                   | xor       | auto                   | 0       |
+|   and_ln100_fu_701_p2                  |     |        | and_ln100                  | and       | auto                   | 0       |
+|   sparsemux_7_2_9_1_1_U4               |     |        | b_c_1                      | sparsemux | onehotencoding_realdef | 0       |
+|   sub_ln106_fu_439_p2                  |     |        | sub_ln106                  | sub       | fabric                 | 0       |
+|   icmp_ln109_fu_735_p2                 |     |        | icmp_ln109                 | setgt     | auto                   | 0       |
+|   c_c_2_fu_762_p6                      |     |        | shl_ln112                  | shl       | auto_pipe              | 0       |
+|   and_ln109_fu_748_p2                  |     |        | and_ln109                  | and       | auto                   | 0       |
+|   sparsemux_7_2_12_1_1_U5              |     |        | c_c_2                      | sparsemux | onehotencoding_realdef | 0       |
+|   xor_ln129_1_fu_453_p2                |     |        | xor_ln129_1                | xor       | auto                   | 0       |
+|   or_ln131_fu_793_p2                   |     |        | or_ln131                   | or        | auto                   | 0       |
+|   tdata_out_new_fu_884_p4              |     |        | select_ln132               | select    | auto_sel               | 0       |
+|   next_buf_hi_4_0_0_05_i_fu_920_p2     |     |        | select_ln132_1             | select    | auto_sel               | 0       |
+|   next_bit_count_4_0_0_06_i_fu_566_p2  |     |        | select_ln132_2             | select    | auto_sel               | 0       |
+|   icmp_ln146_fu_466_p2                 |     |        | icmp_ln146                 | seteq     | auto                   | 0       |
+|   or_ln147_fu_831_p2                   |     |        | or_ln147                   | or        | auto                   | 0       |
+|   or_ln154_fu_848_p2                   |     |        | or_ln154                   | or        | auto                   | 0       |
+|   sel_tmp12_fu_472_p2                  |     |        | sel_tmp12                  | xor       | auto                   | 0       |
+|   and_ln129_fu_478_p2                  |     |        | and_ln129                  | and       | auto                   | 0       |
+|   or_ln129_fu_484_p2                   |     |        | or_ln129                   | or        | auto                   | 0       |
+|   and_ln129_1_fu_490_p2                |     |        | and_ln129_1                | and       | auto                   | 0       |
+|   and_ln146_fu_496_p2                  |     |        | and_ln146                  | and       | auto                   | 0       |
+|   sparsemux_9_3_32_1_1_U6              |     |        | tdata_out_new              | sparsemux | onehotencoding_realdef | 0       |
+|   or_ln129_1_fu_909_p2                 |     |        | or_ln129_1                 | or        | auto                   | 0       |
+|   tvalid_out                           |     |        | tvalid_out_new_0           | or        | auto                   | 0       |
+|   or_ln146_fu_502_p2                   |     |        | or_ln146                   | or        | auto                   | 0       |
+|   and_ln146_1_fu_508_p2                |     |        | and_ln146_1                | and       | auto                   | 0       |
+|   sparsemux_7_2_1_1_1_U1               |     |        | tlast_out_new              | sparsemux | onehotencoding_realdef | 0       |
+|   or_ln35_fu_541_p2                    |     |        | or_ln35                    | or        | auto                   | 0       |
+|   and_ln35_fu_546_p2                   |     |        | and_ln35                   | and       | auto                   | 0       |
+|   or_ln35_1_fu_552_p2                  |     |        | or_ln35_1                  | or        | auto                   | 0       |
+|   sparsemux_7_2_32_1_1_U7              |     |        | next_buf_hi_4_0_0_05_i     | sparsemux | onehotencoding_realdef | 0       |
+|   sparsemux_7_2_5_1_1_U2               |     |        | next_bit_count_4_0_0_06_i  | sparsemux | onehotencoding_realdef | 0       |
+|   xor_ln35_fu_586_p2                   |     |        | xor_ln35                   | xor       | auto                   | 0       |
+|   or_ln35_2_fu_591_p2                  |     |        | or_ln35_2                  | or        | auto                   | 0       |
+|   or_ln35_3_fu_597_p2                  |     |        | or_ln35_3                  | or        | auto                   | 0       |
+|   next_flush_pending_fu_603_p2         |     |        | next_flush_pending         | xor       | auto                   | 0       |
+|   next_flush_word_3_0_0_07_i_fu_939_p2 |     |        | next_flush_word_3_0_0_07_i | and       | auto                   | 0       |
++----------------------------------------+-----+--------+----------------------------+-----------+------------------------+---------+
+
+
+================================================================
+== Storage Report
+================================================================
+  No bind storage info in design
+
+================================================================
+== Pragma Report
+================================================================
+* Valid Pragma Syntax
++----------+---------+-----------------------------------------------------------------------+
+| Type     | Options | Location                                                              |
++----------+---------+-----------------------------------------------------------------------+
+| PIPELINE | ii=1    | in golomb_rice_encode_fixpt (../golomb_rice_encode_fixptClass.hpp:69) |
+| PIPELINE | ii=1    | in golomb_rice_encode_fixpt_wrapper (hls_config.cfg:7)                |
++----------+---------+-----------------------------------------------------------------------+
+
+

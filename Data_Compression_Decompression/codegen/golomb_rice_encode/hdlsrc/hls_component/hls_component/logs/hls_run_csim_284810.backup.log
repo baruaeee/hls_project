@@ -1,0 +1,61 @@
+  **** HLS Build v2026.1 6493734
+INFO: [HLS 200-2005] Using work_dir /home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/hls_component/hls_component 
+INFO: [HLS 200-2176] Writing Vitis IDE component file /home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/hls_component/hls_component/vitis-comp.json
+INFO: [HLS 200-10] Creating and opening component '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/hls_component/hls_component'.
+INFO: [HLS 200-2174] Applying component config ini file hls_config.cfg
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../ap_fixed_ostream.hpp' from hls_config.cfg(7)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/ap_fixed_ostream.hpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../golomb_rice_encodeClass.hpp' from hls_config.cfg(8)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/golomb_rice_encodeClass.hpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../golomb_rice_encode_main.cpp' from hls_config.cfg(9)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/golomb_rice_encode_main.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../golomb_rice_encode_wrapper.cpp' from hls_config.cfg(10)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/golomb_rice_encode_wrapper.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../hlsutils.hpp' from hls_config.cfg(11)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/hlsutils.hpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../k_in.dat' from hls_config.cfg(12)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/k_in.dat' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../q_in.dat' from hls_config.cfg(13)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/q_in.dat' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../reset_rsvd.dat' from hls_config.cfg(14)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/reset_rsvd.dat' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../r_in.dat' from hls_config.cfg(15)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/r_in.dat' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../rt_defines.h' from hls_config.cfg(16)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/rt_defines.h' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../rtwtypes.hpp' from hls_config.cfg(17)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/rtwtypes.hpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../tdata_out_expected.dat' from hls_config.cfg(18)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/tdata_out_expected.dat' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../tlast_in.dat' from hls_config.cfg(19)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/tlast_in.dat' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../tlast_out_expected.dat' from hls_config.cfg(20)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/tlast_out_expected.dat' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../tvalid_out_expected.dat' from hls_config.cfg(21)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/tvalid_out_expected.dat' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../u_in.dat' from hls_config.cfg(22)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/u_in.dat' to the project
+INFO: [HLS 200-1465] Applying config ini 'tb.file=../golomb_rice_encodeClass_tb.hpp' from hls_config.cfg(23)
+INFO: [HLS 200-10] Adding test bench file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/golomb_rice_encodeClass_tb.hpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.top=golomb_rice_encode_wrapper' from hls_config.cfg(24)
+INFO: [HLS 200-1465] Applying config ini 'part=xc7z010iclg225-1L' from hls_config.cfg(1)
+INFO: [HLS 200-1611] Setting target device to 'xc7z010i-clg225-1L'
+INFO: [HLS 200-1465] Applying config ini 'clock=100MHz' from hls_config.cfg(6)
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+INFO: [HLS 200-1465] Applying config ini 'package.output.format=ip_catalog' from hls_config.cfg(4)
+INFO: [HLS 200-2176] Writing Vitis IDE component file /home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/hls_component/hls_component/vitis-comp.json
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../../golomb_rice_encode_wrapper.cpp in debug mode
+   Compiling ../../../../../golomb_rice_encode_main.cpp in debug mode
+   Generating csim.exe
+ld.lld: error: undefined symbol: golomb_rice_encode_wrapper(ap_uint<8>, ap_uint<8>, ap_uint<8>, ap_uint<16>, bool, bool, ap_uint<32>&, bool&, bool&)
+>>> referenced by golomb_rice_encode_main.cpp:12 (../../../../../golomb_rice_encode_main.cpp:12)
+>>>               obj/golomb_rice_encode_main.o:(main)
+clang++: error: linker command failed with exit code 1 (use -v to see invocation)
+make: *** [Makefile.rules:347: csim.exe] Error 1
+ERROR: [SIM 211-100] 'csim_design' failed: compilation error(s).
+INFO: [SIM 211-3] *************** CSIM finish ***************
+ERROR: CSIM Failed
+INFO: [HLS 200-112] Total CPU user time: 7.75 seconds. Total CPU system time: 0.91 seconds. Total elapsed time: 8.65 seconds; peak allocated memory: 253.887 MB.

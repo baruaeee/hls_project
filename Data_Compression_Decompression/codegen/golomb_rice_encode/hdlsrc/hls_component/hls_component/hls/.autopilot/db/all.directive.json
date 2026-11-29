@@ -1,0 +1,46 @@
+[
+  {
+    "csim": false,
+    "functionLabel": "",
+    "functionName": "golomb_rice_encode_fixpt_wrapper",
+    "id": 0,
+    "ifcond": "",
+    "insert_position": "",
+    "label": "",
+    "pragma": {
+      "name": "PIPELINE",
+      "option": [
+        {
+          "name": "II",
+          "value": "1"
+        }
+      ]
+    },
+    "slx": false,
+    "sourceFile": "/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/hls_component/hls_config.cfg",
+    "sourceLine": 7,
+    "success": true
+  },
+  {
+    "csim": false,
+    "functionLabel": "",
+    "functionName": "golomb_rice_encode_fixpt_wrapper",
+    "id": 1,
+    "ifcond": "",
+    "insert_position": "",
+    "label": "",
+    "pragma": {
+      "name": "TOP",
+      "option": [
+        {
+          "name": "name",
+          "value": "golomb_rice_encode_fixpt_wrapper"
+        }
+      ]
+    },
+    "slx": false,
+    "sourceFile": "",
+    "sourceLine": 0,
+    "success": true
+  }
+]

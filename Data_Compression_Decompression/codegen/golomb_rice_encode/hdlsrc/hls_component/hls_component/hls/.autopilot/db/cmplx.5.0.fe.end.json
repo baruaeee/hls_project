@@ -1,0 +1,20 @@
+{
+    "0": {
+        "name": "golomb_rice_encode_fixpt_wrapper",
+        "file": "golomb_rice_encode_fixpt_wrapper.cpp",
+        "fileloc": "13",
+        "instructions": "140",
+        "total_instructions": "140",
+        "calls": "",
+        "basicblocks": "3",
+        "memory_accesses": "19",
+        "control_depth": "1",
+        "def_use_depth": "14",
+        "loads": {
+            "G": "5"
+        },
+        "stores": {
+            "G": "5"
+        }
+    }
+}

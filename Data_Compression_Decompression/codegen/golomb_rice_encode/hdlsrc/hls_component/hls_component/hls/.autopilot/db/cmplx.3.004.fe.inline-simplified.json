@@ -1,0 +1,33 @@
+{
+  "0": {
+    "basicblocks": 1,
+    "calls": "1",
+    "control_depth": 0,
+    "def_use_depth": 1,
+    "file": "golomb_rice_encode_fixpt_wrapper.cpp",
+    "fileloc": 13,
+    "instructions": 6,
+    "memory_accesses": 1,
+    "name": "golomb_rice_encode_fixpt_wrapper",
+    "total_instructions": 135
+  },
+  "1": {
+    "basicblocks": 26,
+    "calls": "",
+    "control_depth": 4,
+    "def_use_depth": 11,
+    "file": "golomb_rice_encode_fixptClass.hpp",
+    "fileloc": 34,
+    "instructions": 129,
+    "loads": {
+      "G": 5
+    },
+    "memory_accesses": 28,
+    "name": "golomb_rice_encode_fixpt",
+    "stores": {
+      "G": 9,
+      "L": 14
+    },
+    "total_instructions": 129
+  }
+}

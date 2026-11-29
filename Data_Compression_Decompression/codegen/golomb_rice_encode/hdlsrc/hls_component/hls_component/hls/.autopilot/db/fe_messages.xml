@@ -1,0 +1,17 @@
+<xilinx:hls_fe_msgs>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="../golomb_rice_encode_fixptClass.hpp:69:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="golomb_rice_encode_fixpt" ARG_PragmaIsValid="1" ARG_PragmaOptions="II=1" ARG_PragmaType="pipeline" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="directive:2:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="directive" ARG_PragmaFunction="golomb_rice_encode_fixpt_wrapper" ARG_PragmaIsValid="1" ARG_PragmaOptions="name=golomb_rice_encode_fixpt_wrapper" ARG_PragmaType="top" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/hls_component/hls_config.cfg:7:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="directive" ARG_PragmaFunction="golomb_rice_encode_fixpt_wrapper" ARG_PragmaIsValid="1" ARG_PragmaOptions="II=1" ARG_PragmaType="pipeline" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="../golomb_rice_encode_fixptClass.hpp:69:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="golomb_rice_encode_fixpt" ARG_PragmaIsValid="1" ARG_PragmaOptions="II=1" ARG_PragmaType="pipeline" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="AUTOMATION" msg_id="214-364" msg_severity="INFO" msg_loc="../golomb_rice_encode_fixpt_wrapper.cpp:17:8" msg_body="Automatically inlining function 'golomb_rice_encode_fixptClass::golomb_rice_encode_fixpt(ap_uint&lt;7&gt;, ap_uint&lt;8&gt;, ap_uint&lt;4&gt;, ap_uint&lt;11&gt;, bool, bool, ap_uint&lt;32&gt;&amp;, bool&amp;, bool&amp;)' to improve effectiveness of pipeline pragma in function 'golomb_rice_encode_fixpt_wrapper(ap_uint&lt;7&gt;, ap_uint&lt;8&gt;, ap_uint&lt;4&gt;, ap_uint&lt;11&gt;, bool, bool, ap_uint&lt;32&gt;&amp;, bool&amp;, bool&amp;)'">
+        <args Callee="golomb_rice_encode_fixptClass::golomb_rice_encode_fixpt(ap_uint&lt;7&gt;, ap_uint&lt;8&gt;, ap_uint&lt;4&gt;, ap_uint&lt;11&gt;, bool, bool, ap_uint&lt;32&gt;&amp;, bool&amp;, bool&amp;)" Callee-DebugLoc="File ../golomb_rice_encode_fixptClass.hpp Line 37 Column 0" Caller="golomb_rice_encode_fixpt_wrapper(ap_uint&lt;7&gt;, ap_uint&lt;8&gt;, ap_uint&lt;4&gt;, ap_uint&lt;11&gt;, bool, bool, ap_uint&lt;32&gt;&amp;, bool&amp;, bool&amp;)" Caller-DebugLoc="File ../golomb_rice_encode_fixpt_wrapper.cpp Line 16 Column 0"/>
+    </msg>
+</xilinx:hls_fe_msgs>

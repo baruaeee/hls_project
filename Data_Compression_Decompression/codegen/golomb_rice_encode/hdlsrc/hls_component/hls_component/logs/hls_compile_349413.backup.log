@@ -1,0 +1,165 @@
+  **** HLS Build v2026.1 6493734
+INFO: [HLS 200-2005] Using work_dir /home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/hls_component/hls_component 
+INFO: [HLS 200-2176] Writing Vitis IDE component file /home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/hls_component/hls_component/vitis-comp.json
+INFO: [HLS 200-10] Creating and opening component '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/hls_component/hls_component'.
+INFO: [HLS 200-2174] Applying component config ini file hls_config.cfg
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../ap_fixed_ostream.hpp' from hls_config.cfg(8)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/ap_fixed_ostream.hpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../golomb_rice_encodeClass.hpp' from hls_config.cfg(9)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/golomb_rice_encodeClass.hpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../golomb_rice_encode_hdl_conformance_report.html' from hls_config.cfg(10)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/golomb_rice_encode_hdl_conformance_report.html' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../golomb_rice_encode_main.cpp' from hls_config.cfg(11)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/golomb_rice_encode_main.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../golomb_rice_encode_wrapper.cpp' from hls_config.cfg(12)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/golomb_rice_encode_wrapper.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../hlsutils.hpp' from hls_config.cfg(13)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/hlsutils.hpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../k_in.dat' from hls_config.cfg(14)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/k_in.dat' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../q_in.dat' from hls_config.cfg(15)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/q_in.dat' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../reset_rsvd.dat' from hls_config.cfg(16)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/reset_rsvd.dat' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../r_in.dat' from hls_config.cfg(17)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/r_in.dat' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../rt_defines.h' from hls_config.cfg(18)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/rt_defines.h' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../rtwtypes.hpp' from hls_config.cfg(19)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/rtwtypes.hpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../tdata_out_expected.dat' from hls_config.cfg(20)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/tdata_out_expected.dat' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../tlast_in.dat' from hls_config.cfg(21)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/tlast_in.dat' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../tlast_out_expected.dat' from hls_config.cfg(22)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/tlast_out_expected.dat' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../tvalid_out_expected.dat' from hls_config.cfg(23)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/tvalid_out_expected.dat' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../u_in.dat' from hls_config.cfg(24)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/u_in.dat' to the project
+INFO: [HLS 200-1465] Applying config ini 'tb.file=../golomb_rice_encodeClass_tb.hpp' from hls_config.cfg(25)
+INFO: [HLS 200-10] Adding test bench file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/golomb_rice_encodeClass_tb.hpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.top=golomb_rice_encode_wrapper' from hls_config.cfg(7)
+INFO: [HLS 200-1465] Applying config ini 'part=xc7z010iclg225-1L' from hls_config.cfg(1)
+INFO: [HLS 200-1611] Setting target device to 'xc7z010i-clg225-1L'
+INFO: [HLS 200-1465] Applying config ini 'clock=100MHz' from hls_config.cfg(6)
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+INFO: [HLS 200-1465] Applying config ini 'package.output.format=ip_catalog' from hls_config.cfg(4)
+INFO: [HLS 200-1465] Applying config ini 'syn.directive.pipeline=golomb_rice_encode_wrapper II=1' from hls_config.cfg(26)
+INFO: [HLS 200-2176] Writing Vitis IDE component file /home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/hls_component/hls_component/vitis-comp.json
+WARNING: [HLS 200-40] Skipped source file 'u_in.dat'. Source files must have extensions .c, .C, .cc, .cpp, .c++, .cp, or .cxx.
+WARNING: [HLS 200-40] Skipped source file 'tvalid_out_expected.dat'. Source files must have extensions .c, .C, .cc, .cpp, .c++, .cp, or .cxx.
+WARNING: [HLS 200-40] Skipped source file 'tlast_out_expected.dat'. Source files must have extensions .c, .C, .cc, .cpp, .c++, .cp, or .cxx.
+WARNING: [HLS 200-40] Skipped source file 'tlast_in.dat'. Source files must have extensions .c, .C, .cc, .cpp, .c++, .cp, or .cxx.
+WARNING: [HLS 200-40] Skipped source file 'tdata_out_expected.dat'. Source files must have extensions .c, .C, .cc, .cpp, .c++, .cp, or .cxx.
+WARNING: [HLS 200-40] Skipped source file 'r_in.dat'. Source files must have extensions .c, .C, .cc, .cpp, .c++, .cp, or .cxx.
+WARNING: [HLS 200-40] Skipped source file 'reset_rsvd.dat'. Source files must have extensions .c, .C, .cc, .cpp, .c++, .cp, or .cxx.
+WARNING: [HLS 200-40] Skipped source file 'q_in.dat'. Source files must have extensions .c, .C, .cc, .cpp, .c++, .cp, or .cxx.
+WARNING: [HLS 200-40] Skipped source file 'k_in.dat'. Source files must have extensions .c, .C, .cc, .cpp, .c++, .cp, or .cxx.
+WARNING: [HLS 200-40] Skipped source file 'golomb_rice_encode_hdl_conformance_report.html'. Source files must have extensions .c, .C, .cc, .cpp, .c++, .cp, or .cxx.
+WARNING: [HLS 200-40] Skipped source file 'u_in.dat'. Source files must have extensions .c, .C, .cc, .cpp, .c++, .cp, or .cxx.
+WARNING: [HLS 200-40] Skipped source file 'tvalid_out_expected.dat'. Source files must have extensions .c, .C, .cc, .cpp, .c++, .cp, or .cxx.
+WARNING: [HLS 200-40] Skipped source file 'tlast_out_expected.dat'. Source files must have extensions .c, .C, .cc, .cpp, .c++, .cp, or .cxx.
+WARNING: [HLS 200-40] Skipped source file 'tlast_in.dat'. Source files must have extensions .c, .C, .cc, .cpp, .c++, .cp, or .cxx.
+WARNING: [HLS 200-40] Skipped source file 'tdata_out_expected.dat'. Source files must have extensions .c, .C, .cc, .cpp, .c++, .cp, or .cxx.
+WARNING: [HLS 200-40] Skipped source file 'r_in.dat'. Source files must have extensions .c, .C, .cc, .cpp, .c++, .cp, or .cxx.
+WARNING: [HLS 200-40] Skipped source file 'reset_rsvd.dat'. Source files must have extensions .c, .C, .cc, .cpp, .c++, .cp, or .cxx.
+WARNING: [HLS 200-40] Skipped source file 'q_in.dat'. Source files must have extensions .c, .C, .cc, .cpp, .c++, .cp, or .cxx.
+WARNING: [HLS 200-40] Skipped source file 'k_in.dat'. Source files must have extensions .c, .C, .cc, .cpp, .c++, .cp, or .cxx.
+WARNING: [HLS 200-40] Skipped source file 'golomb_rice_encode_hdl_conformance_report.html'. Source files must have extensions .c, .C, .cc, .cpp, .c++, .cp, or .cxx.
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 8 seconds. CPU system time: 0.89 seconds. Elapsed time: 9.57 seconds; current allocated memory: 254.070 MB.
+INFO: [HLS 200-2191] C-Synthesis will use clang-16 as the compiler
+INFO: [HLS 200-10] Analyzing design file '../golomb_rice_encode_wrapper.cpp' ... 
+INFO: [HLS 200-10] Analyzing design file '../golomb_rice_encode_main.cpp' ... 
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 29.6 seconds. CPU system time: 2.23 seconds. Elapsed time: 32.33 seconds; current allocated memory: 256.332 MB.
+INFO: [HLS 200-1995] There were 4,513 instructions in the design after the 'Compile/Link' phase of compilation. See the Design Size Report for more details (/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/hls_component/hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 257 instructions in the design after the 'Unroll/Inline' phase of compilation. See the Design Size Report for more details (/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/hls_component/hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 140 instructions in the design after the 'Unroll/Inline (step 2)' phase of compilation. See the Design Size Report for more details (/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/hls_component/hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 136 instructions in the design after the 'Unroll/Inline (step 3)' phase of compilation. See the Design Size Report for more details (/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/hls_component/hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 136 instructions in the design after the 'Unroll/Inline (step 4)' phase of compilation. See the Design Size Report for more details (/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/hls_component/hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 136 instructions in the design after the 'Array/Struct' phase of compilation. See the Design Size Report for more details (/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/hls_component/hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 136 instructions in the design after the 'Array/Struct (step 2)' phase of compilation. See the Design Size Report for more details (/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/hls_component/hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 136 instructions in the design after the 'Array/Struct (step 3)' phase of compilation. See the Design Size Report for more details (/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/hls_component/hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 136 instructions in the design after the 'Array/Struct (step 4)' phase of compilation. See the Design Size Report for more details (/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/hls_component/hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 136 instructions in the design after the 'Array/Struct (step 5)' phase of compilation. See the Design Size Report for more details (/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/hls_component/hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 136 instructions in the design after the 'Performance' phase of compilation. See the Design Size Report for more details (/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/hls_component/hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 214-364] Automatically inlining function 'golomb_rice_encodeClass::golomb_rice_encode(ap_uint<8>, ap_uint<8>, ap_uint<8>, ap_uint<16>, bool, bool, ap_uint<32>&, bool&, bool&)' to improve effectiveness of pipeline pragma in function 'golomb_rice_encode_wrapper(ap_uint<8>, ap_uint<8>, ap_uint<8>, ap_uint<16>, bool, bool, ap_uint<32>&, bool&, bool&)' (../golomb_rice_encode_wrapper.cpp:17:8)
+INFO: [HLS 200-1995] There were 134 instructions in the design after the 'Performance (step 2)' phase of compilation. See the Design Size Report for more details (/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/hls_component/hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 134 instructions in the design after the 'Performance (step 3)' phase of compilation. See the Design Size Report for more details (/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/hls_component/hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 134 instructions in the design after the 'Performance (step 4)' phase of compilation. See the Design Size Report for more details (/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/hls_component/hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 148 instructions in the design after the 'HW Transforms' phase of compilation. See the Design Size Report for more details (/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/hls_component/hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 150 instructions in the design after the 'HW Transforms (step 2)' phase of compilation. See the Design Size Report for more details (/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/hls_component/hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 5.01 seconds. CPU system time: 0.62 seconds. Elapsed time: 9.96 seconds; current allocated memory: 258.289 MB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 258.289 MB.
+INFO: [HLS 200-10] Starting code transformations ...
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 258.988 MB.
+INFO: [HLS 200-10] Checking synthesizability ...
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0.03 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.03 seconds; current allocated memory: 260.398 MB.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (../golomb_rice_encodeClass.hpp:51:14) to (../golomb_rice_encodeClass.hpp:75:9) in function 'golomb_rice_encode_wrapper'... converting 4 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (../golomb_rice_encodeClass.hpp:82:16) in function 'golomb_rice_encode_wrapper'... converting 3 basic blocks.
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 0.08 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.1 seconds; current allocated memory: 283.133 MB.
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 0.09 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.09 seconds; current allocated memory: 275.176 MB.
+INFO: [HLS 200-2255] Checking Wire Delay Status: Wire Delay Mode is ON
+INFO: [HLS 200-10] Starting hardware synthesis ...
+INFO: [HLS 200-10] Synthesizing 'golomb_rice_encode_wrapper' ...
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'golomb_rice_encode_wrapper' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining function 'golomb_rice_encode_wrapper'.
+WARNING: [HLS 200-887] Cannot meet target clock period from 'sub' operation 9 bit ('sub_ln70', ../golomb_rice_encodeClass.hpp:70->../golomb_rice_encode_wrapper.cpp:17) to 'br' operation ('br_ln0') (combination delay: 9.962 ns) to honor II or Latency constraint in region 'golomb_rice_encode_wrapper'.
+Resolution: For help on HLS 200-887 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-887.html
+WARNING: [HLS 200-887] Cannot meet target clock period from 'sub' operation 9 bit ('sub_ln69', ../golomb_rice_encodeClass.hpp:69->../golomb_rice_encode_wrapper.cpp:17) to 'br' operation ('br_ln0') (combination delay: 11.877 ns) to honor II or Latency constraint in region 'golomb_rice_encode_wrapper'.
+Resolution: For help on HLS 200-887 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-887.html
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, function 'golomb_rice_encode_wrapper'
+WARNING: [HLS 200-871] Estimated clock period (11.877 ns) exceeds the target (target clock period: 10.000 ns, clock uncertainty: 2.700 ns, effective delay budget: 7.300 ns).
+Resolution: For help on HLS 200-871 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'golomb_rice_encode_wrapper' consists of the following:
+	'load' operation 8 bit ('inst_bit_count_load', ../golomb_rice_encodeClass.hpp:69->../golomb_rice_encode_wrapper.cpp:17) on static variable 'inst_bit_count' [43]  (0.000 ns)
+	'phi' operation 8 bit ('inst_bit_count_loc_0', ../golomb_rice_encodeClass.hpp:69->../golomb_rice_encode_wrapper.cpp:17) with incoming values : ('inst_bit_count_load', ../golomb_rice_encodeClass.hpp:69->../golomb_rice_encode_wrapper.cpp:17) [50]  (0.000 ns)
+	'sub' operation 9 bit ('sub_ln69', ../golomb_rice_encodeClass.hpp:69->../golomb_rice_encode_wrapper.cpp:17) [75]  (1.915 ns)
+	'select' operation 7 bit ('select_ln69', ../golomb_rice_encodeClass.hpp:69->../golomb_rice_encode_wrapper.cpp:17) [78]  (0.000 ns)
+	'sub' operation 9 bit ('sub_ln70', ../golomb_rice_encodeClass.hpp:70->../golomb_rice_encode_wrapper.cpp:17) [81]  (1.915 ns)
+	'select' operation 7 bit ('shift_amt', ../golomb_rice_encodeClass.hpp:68->../golomb_rice_encode_wrapper.cpp:17) [84]  (0.000 ns)
+	'shl' operation 64 bit ('shl_ln71', ../golomb_rice_encodeClass.hpp:71->../golomb_rice_encode_wrapper.cpp:17) [87]  (3.988 ns)
+	'or' operation 64 bit ('merged_buf', ../golomb_rice_encodeClass.hpp:71->../golomb_rice_encode_wrapper.cpp:17) [88]  (0.990 ns)
+	'select' operation 64 bit ('storemerge_i', ../golomb_rice_encode_wrapper.cpp:13) [107]  (1.481 ns)
+	multiplexor before 'phi' operation 64 bit ('inst_bit_buf_new_0', ../golomb_rice_encode_wrapper.cpp:13) with incoming values : ('shl_ln79', ../golomb_rice_encodeClass.hpp:79->../golomb_rice_encode_wrapper.cpp:17) ('storemerge_i', ../golomb_rice_encode_wrapper.cpp:13) [114]  (1.588 ns)
+	'phi' operation 64 bit ('inst_bit_buf_new_0', ../golomb_rice_encode_wrapper.cpp:13) with incoming values : ('shl_ln79', ../golomb_rice_encodeClass.hpp:79->../golomb_rice_encode_wrapper.cpp:17) ('storemerge_i', ../golomb_rice_encode_wrapper.cpp:13) [114]  (0.000 ns)
+
+Resolution: For help on HLS 200-1016 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.13 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.17 seconds; current allocated memory: 276.215 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 276.215 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'golomb_rice_encode_wrapper' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-500] Setting interface mode on port 'golomb_rice_encode_wrapper/q_in' to 'ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'golomb_rice_encode_wrapper/r_in' to 'ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'golomb_rice_encode_wrapper/k_in' to 'ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'golomb_rice_encode_wrapper/u_in' to 'ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'golomb_rice_encode_wrapper/tlast_in' to 'ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'golomb_rice_encode_wrapper/reset_rsvd' to 'ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'golomb_rice_encode_wrapper/tdata_out' to 'ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'golomb_rice_encode_wrapper/tvalid_out' to 'ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'golomb_rice_encode_wrapper/tlast_out' to 'ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on function 'golomb_rice_encode_wrapper' to 'ap_ctrl_hs'.
+WARNING: [RTGEN 206-101] Register 'inst_bit_buf_not_empty' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'inst_bit_buf' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'inst_bit_count' is power-on initialization.
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'golomb_rice_encode_wrapper' pipeline 'golomb_rice_encode_wrapper' pipeline type 'function pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'golomb_rice_encode_wrapper'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.07 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.07 seconds; current allocated memory: 276.215 MB.
+INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 0.43 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.45 seconds; current allocated memory: 278.832 MB.
+INFO: [HLS 200-2225] Wrote inferred directives to file /home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/golomb_rice_encode/hdlsrc/hls_component/hls_component/hls/syn/inferred_directives.ini
+INFO: [HLS 200-111] Finished Updating report files: CPU user time: 1.19 seconds. CPU system time: 0.13 seconds. Elapsed time: 1.38 seconds; current allocated memory: 281.145 MB.
+INFO: [VHDL 208-304] Generating VHDL RTL for golomb_rice_encode_wrapper.
+INFO: [VLOG 209-307] Generating Verilog RTL for golomb_rice_encode_wrapper.
+INFO: [HLS 200-789] **** Estimated Fmax: 84.20 MHz
+INFO: [HLS 200-112] Total CPU user time: 44.7 seconds. Total CPU system time: 3.96 seconds. Total elapsed time: 54.26 seconds; peak allocated memory: 283.133 MB.
+INFO: [v++ 60-791] Total elapsed time: 0h 0m 59s
