@@ -1298,7 +1298,7 @@ void apatb_neuron_predictor_fixpt_wrapper_hw(hls::sim::Byte<2>* __xlx_apatb_para
 
   static hls::sim::Register port3 {
     .name = "predicted",
-    .width = 12,
+    .width = 11,
 #ifdef POST_CHECK
     .reader = new hls::sim::Reader(AUTOTB_TVOUT_PC_predicted),
 #else

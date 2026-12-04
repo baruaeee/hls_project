@@ -9,10 +9,10 @@
 <ENTRY>
 {
  "type": "ET_CmdStep",
- "dateTimestamp": "Tue Nov 17 13:51:09 2026",
- "timestampMillis": "1794919869226",
+ "dateTimestamp": "Wed Dec  2 01:11:46 2026",
+ "timestampMillis": "1796170306627",
  "buildStep": {
-  "cmdId": "e348582b-a02e-4505-b4c6-bdc52c00170a",
+  "cmdId": "fb3ff950-45a3-459f-87d3-f9e8ea2cc068",
   "name": "vitis-run",
   "logFile": "/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hls_component/hls_component/logs/hls_component.steps.log",
   "commandLine": "/home/exotic/Vivado/2026.1/Vitis/bin/unwrapped/lnx64.o/vitis-run  --mode hls --csim --config /home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hls_component/hls_config.cfg --work_dir hls_component ",
@@ -33,10 +33,10 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Tue Nov 17 13:51:09 2026",
- "timestampMillis": "1794919869226",
+ "dateTimestamp": "Wed Dec  2 01:11:46 2026",
+ "timestampMillis": "1796170306627",
  "status": {
-  "cmdId": "e348582b-a02e-4505-b4c6-bdc52c00170a",
+  "cmdId": "fb3ff950-45a3-459f-87d3-f9e8ea2cc068",
   "state": "CS_RUNNING"
  }
 }
@@ -44,8 +44,8 @@
 <ENTRY>
 {
  "type": "ET_FlowMetaData",
- "dateTimestamp": "Tue Nov 17 13:51:16 2026",
- "timestampMillis": "1794919876162",
+ "dateTimestamp": "Wed Dec  2 01:11:53 2026",
+ "timestampMillis": "1796170313079",
  "buildSummary": {
   "hardwarePlatform": "",
   "hardwareDsa": "",
@@ -58,7 +58,7 @@
    {
     "base": {
      "type": "KERNEL",
-     "name": "",
+     "name": "neuron_predictor_fixpt_wrapper",
      "file": "",
      "reports": [],
      "uuid": ""
@@ -90,10 +90,10 @@
 <ENTRY>
 {
  "type": "ET_SubCmdStep",
- "dateTimestamp": "Tue Nov 17 13:51:16 2026",
- "timestampMillis": "1794919876164",
+ "dateTimestamp": "Wed Dec  2 01:11:53 2026",
+ "timestampMillis": "1796170313081",
  "buildStep": {
-  "cmdId": "ba09d1fd-b834-4e88-ae02-dc1a532971ac",
+  "cmdId": "5a0004e1-44be-42a0-944d-1ccfbcba8c6a",
   "name": "",
   "logFile": "/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hls_component/hls_component/hls/hls.log",
   "commandLine": "",
@@ -106,10 +106,10 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Tue Nov 17 13:51:16 2026",
- "timestampMillis": "1794919876165",
+ "dateTimestamp": "Wed Dec  2 01:11:53 2026",
+ "timestampMillis": "1796170313081",
  "status": {
-  "cmdId": "ba09d1fd-b834-4e88-ae02-dc1a532971ac",
+  "cmdId": "5a0004e1-44be-42a0-944d-1ccfbcba8c6a",
   "state": "CS_RUNNING"
  }
 }
@@ -117,10 +117,10 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Tue Nov 17 13:51:28 2026",
- "timestampMillis": "1794919888741",
+ "dateTimestamp": "Wed Dec  2 01:12:04 2026",
+ "timestampMillis": "1796170324627",
  "status": {
-  "cmdId": "ba09d1fd-b834-4e88-ae02-dc1a532971ac",
+  "cmdId": "5a0004e1-44be-42a0-944d-1ccfbcba8c6a",
   "state": "CS_PASSED"
  }
 }
@@ -128,10 +128,10 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Tue Nov 17 13:51:28 2026",
- "timestampMillis": "1794919888892",
+ "dateTimestamp": "Wed Dec  2 01:12:04 2026",
+ "timestampMillis": "1796170324760",
  "status": {
-  "cmdId": "e348582b-a02e-4505-b4c6-bdc52c00170a",
+  "cmdId": "fb3ff950-45a3-459f-87d3-f9e8ea2cc068",
   "state": "CS_PASSED"
  }
 }
@@ -139,8 +139,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Tue Nov 17 13:51:28 2026",
- "timestampMillis": "1794919888893",
+ "dateTimestamp": "Wed Dec  2 01:12:04 2026",
+ "timestampMillis": "1796170324760",
  "report": {
   "path": "",
   "name": "",
@@ -153,8 +153,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Tue Nov 17 13:51:28 2026",
- "timestampMillis": "1794919888894",
+ "dateTimestamp": "Wed Dec  2 01:12:04 2026",
+ "timestampMillis": "1796170324761",
  "report": {
   "path": "",
   "name": "",

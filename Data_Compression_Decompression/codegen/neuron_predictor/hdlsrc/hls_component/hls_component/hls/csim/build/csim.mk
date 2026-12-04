@@ -87,12 +87,12 @@ all: $(TARGET)
 
 $(ObjDir)/neuron_predictor_fixpt_wrapper.o: ../../../../../neuron_predictor_fixpt_wrapper.cpp $(ObjDir)/.dir csim.mk
 	$(Echo) "   Compiling ../../../../../neuron_predictor_fixpt_wrapper.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
-	$(Verb)  $(CXX) -std=gnu++17 ${CCFLAG} -c -MMD  -fhls-csim -fhlstoplevel= $(IFLAG) $(DFLAG) $< -o $@ ; \
+	$(Verb)  $(CXX) -std=gnu++17 ${CCFLAG} -c -MMD  -fhls-csim -fhlstoplevel=neuron_predictor_fixpt_wrapper $(IFLAG) $(DFLAG) $< -o $@ ; \
 
 -include $(ObjDir)/neuron_predictor_fixpt_wrapper.d
 
 $(ObjDir)/neuron_predictor_fixpt_main.o: ../../../../../neuron_predictor_fixpt_main.cpp $(ObjDir)/.dir csim.mk
 	$(Echo) "   Compiling ../../../../../neuron_predictor_fixpt_main.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
-	$(Verb)  $(CXX) -std=gnu++17 ${CCFLAG} -c -MMD  -fhls-csim -fhlstoplevel= $(IFLAG) $(DFLAG) $< -o $@ ; \
+	$(Verb)  $(CXX) -std=gnu++17 ${CCFLAG} -c -MMD  -fhls-csim -fhlstoplevel=neuron_predictor_fixpt_wrapper $(IFLAG) $(DFLAG) $< -o $@ ; \
 
 -include $(ObjDir)/neuron_predictor_fixpt_main.d

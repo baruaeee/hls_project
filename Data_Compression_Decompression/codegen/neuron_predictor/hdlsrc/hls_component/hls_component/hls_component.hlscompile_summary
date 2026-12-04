@@ -9,10 +9,10 @@
 <ENTRY>
 {
  "type": "ET_CmdStep",
- "dateTimestamp": "Tue Nov 17 13:54:17 2026",
- "timestampMillis": "1794920057520",
+ "dateTimestamp": "Wed Dec  2 02:07:19 2026",
+ "timestampMillis": "1796173639575",
  "buildStep": {
-  "cmdId": "0ab8444f-9354-4359-8c33-e12873eea887",
+  "cmdId": "49e99abd-d342-43e0-8aa1-90f426a747b3",
   "name": "v++",
   "logFile": "/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hls_component/hls_component/logs/hls_component.steps.log",
   "commandLine": "/home/exotic/Vivado/2026.1/Vitis/bin/unwrapped/lnx64.o/v++  -c --mode hls --config /home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hls_component/hls_config.cfg --work_dir hls_component ",
@@ -28,7 +28,7 @@
   "iniFiles": [
    {
     "path": "/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hls_component/hls_config.cfg",
-    "content": "part=xc7z010iclg225-1L\n\n[hls]\npackage.output.format=ip_catalog\npackage.output.syn=false\nclock=100MHz\nsyn.file=../ap_fixed_ostream.hpp\nsyn.file=../hlsutils.hpp\nsyn.file=../neuron_predictor_fixptClass.hpp\nsyn.file=../neuron_predictor_fixpt_main.cpp\nsyn.file=../neuron_predictor_fixpt_wrapper.cpp\nsyn.file=../predicted_expected.dat\nsyn.file=../reset_rsvd.dat\nsyn.file=../residual_expected.dat\nsyn.file=../rt_defines.h\nsyn.file=../rtwtypes.hpp\nsyn.file=../x_in.dat\ntb.file=../neuron_predictor_fixptClass_tb.hpp\nsyn.top=neuron_predictor_fixpt_wrapper"
+    "content": "part=xc7z010iclg225-1L\n\n[hls]\npackage.output.format=ip_catalog\npackage.output.syn=false\nclock=100MHz\nsyn.top=neuron_predictor_fixpt_wrapper\nsyn.directive.pipeline=neuron_predictor_fixpt_wrapper II=1\nsyn.directive.latency=neuron_predictor_fixpt_wrapper min=1 max=10\nsyn.file=../ap_fixed_ostream.hpp\nsyn.file=../hlsutils.hpp\nsyn.file=../neuron_predictor_fixptClass.hpp\nsyn.file=../neuron_predictor_fixpt_main.cpp\nsyn.file=../neuron_predictor_fixpt_wrapper.cpp\nsyn.file=../predicted_expected.dat\nsyn.file=../reset_rsvd.dat\nsyn.file=../residual_expected.dat\nsyn.file=../rt_defines.h\nsyn.file=../rtwtypes.hpp\nsyn.file=../x_in.dat\ntb.file=../neuron_predictor_fixptClass_tb.hpp"
    }
   ],
   "cwd": "/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hls_component"
@@ -38,10 +38,10 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Tue Nov 17 13:54:17 2026",
- "timestampMillis": "1794920057520",
+ "dateTimestamp": "Wed Dec  2 02:07:19 2026",
+ "timestampMillis": "1796173639575",
  "status": {
-  "cmdId": "0ab8444f-9354-4359-8c33-e12873eea887",
+  "cmdId": "49e99abd-d342-43e0-8aa1-90f426a747b3",
   "state": "CS_RUNNING"
  }
 }
@@ -49,8 +49,8 @@
 <ENTRY>
 {
  "type": "ET_FlowMetaData",
- "dateTimestamp": "Tue Nov 17 13:54:23 2026",
- "timestampMillis": "1794920063925",
+ "dateTimestamp": "Wed Dec  2 02:07:25 2026",
+ "timestampMillis": "1796173645707",
  "buildSummary": {
   "hardwarePlatform": "",
   "hardwareDsa": "",
@@ -95,10 +95,10 @@
 <ENTRY>
 {
  "type": "ET_SubCmdStep",
- "dateTimestamp": "Tue Nov 17 13:54:23 2026",
- "timestampMillis": "1794920063927",
+ "dateTimestamp": "Wed Dec  2 02:07:25 2026",
+ "timestampMillis": "1796173645708",
  "buildStep": {
-  "cmdId": "32804be6-2618-422a-930b-835303a24625",
+  "cmdId": "17c56cf6-c985-457e-8696-1de6d1525234",
   "name": "",
   "logFile": "/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hls_component/hls_component/hls/hls.log",
   "commandLine": "",
@@ -111,10 +111,10 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Tue Nov 17 13:54:23 2026",
- "timestampMillis": "1794920063927",
+ "dateTimestamp": "Wed Dec  2 02:07:25 2026",
+ "timestampMillis": "1796173645709",
  "status": {
-  "cmdId": "32804be6-2618-422a-930b-835303a24625",
+  "cmdId": "17c56cf6-c985-457e-8696-1de6d1525234",
   "state": "CS_RUNNING"
  }
 }
@@ -122,8 +122,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Tue Nov 17 13:54:23 2026",
- "timestampMillis": "1794920063927",
+ "dateTimestamp": "Wed Dec  2 02:07:25 2026",
+ "timestampMillis": "1796173645709",
  "report": {
   "path": "/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hls_component/hls_component/hls/hls_data.json",
   "name": "",
@@ -136,8 +136,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Tue Nov 17 13:54:23 2026",
- "timestampMillis": "1794920063928",
+ "dateTimestamp": "Wed Dec  2 02:07:25 2026",
+ "timestampMillis": "1796173645709",
  "report": {
   "path": "/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hls_component/hls_component/hls/syn/report/csynth.rpt",
   "name": "",
@@ -150,8 +150,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Tue Nov 17 13:54:23 2026",
- "timestampMillis": "1794920063928",
+ "dateTimestamp": "Wed Dec  2 02:07:25 2026",
+ "timestampMillis": "1796173645710",
  "report": {
   "path": "/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hls_component/hls_component/hls/syn/report/csynth.xml",
   "name": "",
@@ -164,8 +164,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Tue Nov 17 13:55:22 2026",
- "timestampMillis": "1794920122241",
+ "dateTimestamp": "Wed Dec  2 02:08:21 2026",
+ "timestampMillis": "1796173701328",
  "report": {
   "path": "/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hls_component/hls_component/hls",
   "name": "",
@@ -178,8 +178,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Tue Nov 17 13:55:22 2026",
- "timestampMillis": "1794920122242",
+ "dateTimestamp": "Wed Dec  2 02:08:21 2026",
+ "timestampMillis": "1796173701329",
  "report": {
   "path": "/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hls_component/hls_component/hls",
   "name": "",
@@ -192,8 +192,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Tue Nov 17 13:55:22 2026",
- "timestampMillis": "1794920122243",
+ "dateTimestamp": "Wed Dec  2 02:08:21 2026",
+ "timestampMillis": "1796173701330",
  "report": {
   "path": "/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hls_component/hls_component/hls",
   "name": "",
@@ -206,10 +206,10 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Tue Nov 17 13:55:22 2026",
- "timestampMillis": "1794920122244",
+ "dateTimestamp": "Wed Dec  2 02:08:21 2026",
+ "timestampMillis": "1796173701330",
  "status": {
-  "cmdId": "32804be6-2618-422a-930b-835303a24625",
+  "cmdId": "17c56cf6-c985-457e-8696-1de6d1525234",
   "state": "CS_PASSED"
  }
 }
@@ -217,10 +217,10 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Tue Nov 17 13:55:22 2026",
- "timestampMillis": "1794920122424",
+ "dateTimestamp": "Wed Dec  2 02:08:21 2026",
+ "timestampMillis": "1796173701515",
  "status": {
-  "cmdId": "0ab8444f-9354-4359-8c33-e12873eea887",
+  "cmdId": "49e99abd-d342-43e0-8aa1-90f426a747b3",
   "state": "CS_PASSED"
  }
 }
@@ -228,8 +228,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Tue Nov 17 13:55:22 2026",
- "timestampMillis": "1794920122506",
+ "dateTimestamp": "Wed Dec  2 02:08:21 2026",
+ "timestampMillis": "1796173701559",
  "report": {
   "path": "/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hls_component/hls_component/reports/v++_compile_hls_component_guidance.html",
   "name": "",
@@ -242,8 +242,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Tue Nov 17 13:55:22 2026",
- "timestampMillis": "1794920122508",
+ "dateTimestamp": "Wed Dec  2 02:08:21 2026",
+ "timestampMillis": "1796173701560",
  "report": {
   "path": "/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hls_component/hls_component/reports/.db/v++_compile_hls_component_guidance.pb3",
   "name": "",

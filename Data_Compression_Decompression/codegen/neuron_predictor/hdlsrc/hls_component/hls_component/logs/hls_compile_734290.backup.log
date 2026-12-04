@@ -1,0 +1,186 @@
+  **** HLS Build v2026.1 6493734
+INFO: [HLS 200-2005] Using work_dir /home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hls_component/hls_component 
+INFO: [HLS 200-2176] Writing Vitis IDE component file /home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hls_component/hls_component/vitis-comp.json
+INFO: [HLS 200-10] Creating and opening component '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hls_component/hls_component'.
+INFO: [HLS 200-2174] Applying component config ini file hls_config.cfg
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../ap_fixed_ostream.hpp' from hls_config.cfg(10)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/ap_fixed_ostream.hpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../hlsutils.hpp' from hls_config.cfg(11)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hlsutils.hpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../neuron_predictor_fixptClass.hpp' from hls_config.cfg(12)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/neuron_predictor_fixptClass.hpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../neuron_predictor_fixpt_main.cpp' from hls_config.cfg(13)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/neuron_predictor_fixpt_main.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../neuron_predictor_fixpt_wrapper.cpp' from hls_config.cfg(14)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/neuron_predictor_fixpt_wrapper.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../predicted_expected.dat' from hls_config.cfg(15)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/predicted_expected.dat' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../reset_rsvd.dat' from hls_config.cfg(16)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/reset_rsvd.dat' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../residual_expected.dat' from hls_config.cfg(17)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/residual_expected.dat' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../rt_defines.h' from hls_config.cfg(18)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/rt_defines.h' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../rtwtypes.hpp' from hls_config.cfg(19)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/rtwtypes.hpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../x_in.dat' from hls_config.cfg(20)
+INFO: [HLS 200-10] Adding design file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/x_in.dat' to the project
+INFO: [HLS 200-1465] Applying config ini 'tb.file=../neuron_predictor_fixptClass_tb.hpp' from hls_config.cfg(21)
+INFO: [HLS 200-10] Adding test bench file '/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/neuron_predictor_fixptClass_tb.hpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.top=neuron_predictor_fixpt_wrapper' from hls_config.cfg(7)
+INFO: [HLS 200-1465] Applying config ini 'part=xc7z010iclg225-1L' from hls_config.cfg(1)
+INFO: [HLS 200-1611] Setting target device to 'xc7z010i-clg225-1L'
+INFO: [HLS 200-1465] Applying config ini 'clock=100MHz' from hls_config.cfg(6)
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+INFO: [HLS 200-1465] Applying config ini 'package.output.format=ip_catalog' from hls_config.cfg(4)
+INFO: [HLS 200-1465] Applying config ini 'syn.directive.latency=neuron_predictor_fixpt_wrapper min=2 max=6' from hls_config.cfg(9)
+INFO: [HLS 200-1465] Applying config ini 'syn.directive.pipeline=neuron_predictor_fixpt_wrapper II=1' from hls_config.cfg(8)
+INFO: [HLS 200-2176] Writing Vitis IDE component file /home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hls_component/hls_component/vitis-comp.json
+WARNING: [HLS 200-40] Skipped source file 'x_in.dat'. Source files must have extensions .c, .C, .cc, .cpp, .c++, .cp, or .cxx.
+WARNING: [HLS 200-40] Skipped source file 'residual_expected.dat'. Source files must have extensions .c, .C, .cc, .cpp, .c++, .cp, or .cxx.
+WARNING: [HLS 200-40] Skipped source file 'reset_rsvd.dat'. Source files must have extensions .c, .C, .cc, .cpp, .c++, .cp, or .cxx.
+WARNING: [HLS 200-40] Skipped source file 'predicted_expected.dat'. Source files must have extensions .c, .C, .cc, .cpp, .c++, .cp, or .cxx.
+WARNING: [HLS 200-40] Skipped source file 'x_in.dat'. Source files must have extensions .c, .C, .cc, .cpp, .c++, .cp, or .cxx.
+WARNING: [HLS 200-40] Skipped source file 'residual_expected.dat'. Source files must have extensions .c, .C, .cc, .cpp, .c++, .cp, or .cxx.
+WARNING: [HLS 200-40] Skipped source file 'reset_rsvd.dat'. Source files must have extensions .c, .C, .cc, .cpp, .c++, .cp, or .cxx.
+WARNING: [HLS 200-40] Skipped source file 'predicted_expected.dat'. Source files must have extensions .c, .C, .cc, .cpp, .c++, .cp, or .cxx.
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 8.58 seconds. CPU system time: 0.94 seconds. Elapsed time: 9.82 seconds; current allocated memory: 253.992 MB.
+INFO: [HLS 200-2191] C-Synthesis will use clang-16 as the compiler
+INFO: [HLS 200-10] Analyzing design file '../neuron_predictor_fixpt_wrapper.cpp' ... 
+INFO: [HLS 200-10] Analyzing design file '../neuron_predictor_fixpt_main.cpp' ... 
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 31.99 seconds. CPU system time: 2.34 seconds. Elapsed time: 34.7 seconds; current allocated memory: 256.320 MB.
+INFO: [HLS 200-1995] There were 6,155 instructions in the design after the 'Compile/Link' phase of compilation. See the Design Size Report for more details (/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hls_component/hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 214-291] Loop 'L5' is marked as complete unroll implied by the pipeline pragma (../neuron_predictor_fixptClass.hpp:146:5)
+INFO: [HLS 214-291] Loop 'L4' is marked as complete unroll implied by the pipeline pragma (../neuron_predictor_fixptClass.hpp:137:5)
+INFO: [HLS 214-291] Loop 'L3' is marked as complete unroll implied by the pipeline pragma (../neuron_predictor_fixptClass.hpp:117:7)
+INFO: [HLS 214-291] Loop 'L6' is marked as complete unroll implied by the pipeline pragma (../neuron_predictor_fixptClass.hpp:128:7)
+INFO: [HLS 214-291] Loop 'L2' is marked as complete unroll implied by the pipeline pragma (../neuron_predictor_fixptClass.hpp:88:7)
+INFO: [HLS 214-291] Loop 'L1' is marked as complete unroll implied by the pipeline pragma (../neuron_predictor_fixptClass.hpp:65:7)
+INFO: [HLS 214-186] Unrolling loop 'L5' (../neuron_predictor_fixptClass.hpp:146:5) in function 'neuron_predictor_fixptClass::neuron_predictor_fixpt' completely with a factor of 3 (../neuron_predictor_fixptClass.hpp:44:0)
+INFO: [HLS 214-186] Unrolling loop 'L4' (../neuron_predictor_fixptClass.hpp:137:5) in function 'neuron_predictor_fixptClass::neuron_predictor_fixpt' completely with a factor of 4 (../neuron_predictor_fixptClass.hpp:44:0)
+INFO: [HLS 214-186] Unrolling loop 'L3' (../neuron_predictor_fixptClass.hpp:117:7) in function 'neuron_predictor_fixptClass::neuron_predictor_fixpt' completely with a factor of 4 (../neuron_predictor_fixptClass.hpp:44:0)
+INFO: [HLS 214-186] Unrolling loop 'L6' (../neuron_predictor_fixptClass.hpp:128:7) in function 'neuron_predictor_fixptClass::neuron_predictor_fixpt' completely with a factor of 4 (../neuron_predictor_fixptClass.hpp:44:0)
+INFO: [HLS 214-186] Unrolling loop 'L2' (../neuron_predictor_fixptClass.hpp:88:7) in function 'neuron_predictor_fixptClass::neuron_predictor_fixpt' completely with a factor of 4 (../neuron_predictor_fixptClass.hpp:44:0)
+INFO: [HLS 214-186] Unrolling loop 'L1' (../neuron_predictor_fixptClass.hpp:65:7) in function 'neuron_predictor_fixptClass::neuron_predictor_fixpt' completely with a factor of 4 (../neuron_predictor_fixptClass.hpp:44:0)
+INFO: [HLS 200-1995] There were 397 instructions in the design after the 'Unroll/Inline' phase of compilation. See the Design Size Report for more details (/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hls_component/hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 250 instructions in the design after the 'Unroll/Inline (step 2)' phase of compilation. See the Design Size Report for more details (/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hls_component/hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 250 instructions in the design after the 'Unroll/Inline (step 3)' phase of compilation. See the Design Size Report for more details (/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hls_component/hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 250 instructions in the design after the 'Unroll/Inline (step 4)' phase of compilation. See the Design Size Report for more details (/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hls_component/hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 250 instructions in the design after the 'Array/Struct' phase of compilation. See the Design Size Report for more details (/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hls_component/hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 250 instructions in the design after the 'Array/Struct (step 2)' phase of compilation. See the Design Size Report for more details (/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hls_component/hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 250 instructions in the design after the 'Array/Struct (step 3)' phase of compilation. See the Design Size Report for more details (/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hls_component/hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 250 instructions in the design after the 'Array/Struct (step 4)' phase of compilation. See the Design Size Report for more details (/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hls_component/hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 250 instructions in the design after the 'Array/Struct (step 5)' phase of compilation. See the Design Size Report for more details (/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hls_component/hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 250 instructions in the design after the 'Performance' phase of compilation. See the Design Size Report for more details (/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hls_component/hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 214-364] Automatically inlining function 'neuron_predictor_fixptClass::neuron_predictor_fixpt(ap_int<11>, bool, ap_int<10>&, ap_int<12>&)' to improve effectiveness of pipeline pragma in function 'neuron_predictor_fixpt_wrapper(ap_int<11>, bool, ap_int<10>&, ap_int<12>&)' (../neuron_predictor_fixpt_wrapper.cpp:16:8)
+INFO: [HLS 200-1995] There were 248 instructions in the design after the 'Performance (step 2)' phase of compilation. See the Design Size Report for more details (/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hls_component/hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 214-421] Partitioning small array 'inst.x_hist' due to array size. (../neuron_predictor_fixpt_wrapper.cpp:12:0)
+INFO: [HLS 214-421] Partitioning small array 'inst.w' due to array size. (../neuron_predictor_fixpt_wrapper.cpp:12:0)
+INFO: [HLS 214-421] Partitioning small array 'inst.grad_x' due to array size. (../neuron_predictor_fixpt_wrapper.cpp:12:0)
+INFO: [HLS 214-421] Partitioning small array 'inst.w_delta_reg' due to array size. (../neuron_predictor_fixpt_wrapper.cpp:12:0)
+INFO: [HLS 214-421] Partitioning small array 'inst.prod_reg' due to array size. (../neuron_predictor_fixpt_wrapper.cpp:12:0)
+INFO: [HLS 214-248] Applying array_partition to 'inst.x_hist': Complete partitioning on dimension 1. (../neuron_predictor_fixpt_wrapper.cpp:12:0)
+INFO: [HLS 214-248] Applying array_partition to 'inst.w_delta_reg': Complete partitioning on dimension 1. (../neuron_predictor_fixpt_wrapper.cpp:12:0)
+INFO: [HLS 214-248] Applying array_partition to 'inst.w': Complete partitioning on dimension 1. (../neuron_predictor_fixpt_wrapper.cpp:12:0)
+INFO: [HLS 214-248] Applying array_partition to 'inst.prod_reg': Complete partitioning on dimension 1. (../neuron_predictor_fixpt_wrapper.cpp:12:0)
+INFO: [HLS 214-248] Applying array_partition to 'inst.grad_x': Complete partitioning on dimension 1. (../neuron_predictor_fixpt_wrapper.cpp:12:0)
+INFO: [HLS 200-1995] There were 248 instructions in the design after the 'Performance (step 3)' phase of compilation. See the Design Size Report for more details (/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hls_component/hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 248 instructions in the design after the 'Performance (step 4)' phase of compilation. See the Design Size Report for more details (/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hls_component/hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 255 instructions in the design after the 'HW Transforms' phase of compilation. See the Design Size Report for more details (/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hls_component/hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 258 instructions in the design after the 'HW Transforms (step 2)' phase of compilation. See the Design Size Report for more details (/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hls_component/hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 6.21 seconds. CPU system time: 0.7 seconds. Elapsed time: 11.02 seconds; current allocated memory: 258.395 MB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 258.395 MB.
+INFO: [HLS 200-10] Starting code transformations ...
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 259.383 MB.
+INFO: [HLS 200-10] Checking synthesizability ...
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 261.172 MB.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (../neuron_predictor_fixptClass.hpp:85:9) in function 'neuron_predictor_fixpt_wrapper'... converting 3 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (../neuron_predictor_fixptClass.hpp:94:9) to (../neuron_predictor_fixpt_wrapper.cpp:17:1) in function 'neuron_predictor_fixpt_wrapper'... converting 3 basic blocks.
+INFO: [XFORM 203-11] Balancing expressions in function 'neuron_predictor_fixpt_wrapper' (../neuron_predictor_fixpt_wrapper.cpp:8:1)...3 expression(s) balanced.
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 0.14 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.16 seconds; current allocated memory: 284.480 MB.
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 0.08 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.09 seconds; current allocated memory: 277.727 MB.
+INFO: [HLS 200-2255] Checking Wire Delay Status: Wire Delay Mode is ON
+INFO: [HLS 200-10] Starting hardware synthesis ...
+INFO: [HLS 200-10] Synthesizing 'neuron_predictor_fixpt_wrapper' ...
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'neuron_predictor_fixpt_wrapper' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining function 'neuron_predictor_fixpt_wrapper'.
+WARNING: [HLS 200-887] Cannot meet target clock period from 'add' operation 24 bit ('acc', ../neuron_predictor_fixptClass.hpp:100->../neuron_predictor_fixpt_wrapper.cpp:16) to 'mul' operation 20 bit ('grad_i', ../neuron_predictor_fixptClass.hpp:119->../neuron_predictor_fixpt_wrapper.cpp:16) (combination delay: 11.498 ns) to honor II or Latency constraint in region 'neuron_predictor_fixpt_wrapper'.
+Resolution: For help on HLS 200-887 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-887.html
+WARNING: [HLS 200-887] Cannot meet target clock period from 'add' operation 22 bit ('sum23', ../neuron_predictor_fixptClass.hpp:99->../neuron_predictor_fixpt_wrapper.cpp:16) to 'mul' operation 20 bit ('grad_i_5', ../neuron_predictor_fixptClass.hpp:119->../neuron_predictor_fixpt_wrapper.cpp:16) (combination delay: 16.0083 ns) to honor II or Latency constraint in region 'neuron_predictor_fixpt_wrapper'.
+Resolution: For help on HLS 200-887 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-887.html
+WARNING: [HLS 200-887] Cannot meet target clock period from 'add' operation 22 bit ('sum23', ../neuron_predictor_fixptClass.hpp:99->../neuron_predictor_fixpt_wrapper.cpp:16) to 'select' operation 10 bit ('inst_w_delta_reg_0_new_0', ../neuron_predictor_fixptClass.hpp:94->../neuron_predictor_fixpt_wrapper.cpp:16) (combination delay: 16.6953 ns) to honor II or Latency constraint in region 'neuron_predictor_fixpt_wrapper'.
+Resolution: For help on HLS 200-887 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-887.html
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 3, function 'neuron_predictor_fixpt_wrapper'
+WARNING: [HLS 200-871] Estimated clock period (16.695 ns) exceeds the target (target clock period: 10.000 ns, clock uncertainty: 2.700 ns, effective delay budget: 7.300 ns).
+Resolution: For help on HLS 200-871 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'neuron_predictor_fixpt_wrapper' consists of the following:
+	'load' operation 22 bit ('inst_prod_reg_2_load', ../neuron_predictor_fixptClass.hpp:99->../neuron_predictor_fixpt_wrapper.cpp:16) on static variable 'inst_prod_reg_2' [66]  (0.000 ns)
+	'phi' operation 22 bit ('phi_ln99', ../neuron_predictor_fixptClass.hpp:99->../neuron_predictor_fixpt_wrapper.cpp:16) with incoming values : ('inst_prod_reg_2_load', ../neuron_predictor_fixptClass.hpp:99->../neuron_predictor_fixpt_wrapper.cpp:16) [98]  (0.000 ns)
+	'add' operation 22 bit ('sum23', ../neuron_predictor_fixptClass.hpp:99->../neuron_predictor_fixpt_wrapper.cpp:16) [137]  (2.255 ns)
+	'add' operation 23 bit ('add_ln100_1', ../neuron_predictor_fixptClass.hpp:100->../neuron_predictor_fixpt_wrapper.cpp:16) [141]  (2.255 ns)
+	'add' operation 24 bit ('acc', ../neuron_predictor_fixptClass.hpp:100->../neuron_predictor_fixpt_wrapper.cpp:16) [143]  (4.137 ns)
+	'sub' operation 10 bit ('sub_ln103', ../neuron_predictor_fixptClass.hpp:103->../neuron_predictor_fixpt_wrapper.cpp:16) [146]  (1.731 ns)
+	'mul' operation 20 bit ('grad_i', ../neuron_predictor_fixptClass.hpp:119->../neuron_predictor_fixpt_wrapper.cpp:16) [150]  (5.630 ns)
+	'select' operation 10 bit ('inst_w_delta_reg_0_new_0', ../neuron_predictor_fixptClass.hpp:94->../neuron_predictor_fixpt_wrapper.cpp:16) [162]  (0.687 ns)
+
+Resolution: For help on HLS 200-1016 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.25 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.31 seconds; current allocated memory: 278.988 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.06 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.08 seconds; current allocated memory: 278.988 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'neuron_predictor_fixpt_wrapper' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-500] Setting interface mode on port 'neuron_predictor_fixpt_wrapper/x_in' to 'ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'neuron_predictor_fixpt_wrapper/reset_rsvd' to 'ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'neuron_predictor_fixpt_wrapper/residual' to 'ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'neuron_predictor_fixpt_wrapper/predicted' to 'ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on function 'neuron_predictor_fixpt_wrapper' to 'ap_ctrl_hs'.
+WARNING: [RTGEN 206-101] Register 'inst_x_hist_not_empty' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'inst_b' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'inst_b_delta_reg' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'inst_delta_valid' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'inst_x_hist_0' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'inst_x_hist_1' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'inst_x_hist_2' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'inst_x_hist_3' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'inst_grad_x_0' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'inst_grad_x_1' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'inst_grad_x_2' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'inst_grad_x_3' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'inst_w_delta_reg_0' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'inst_w_delta_reg_1' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'inst_w_delta_reg_2' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'inst_w_delta_reg_3' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'inst_prod_reg_0' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'inst_prod_reg_1' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'inst_prod_reg_2' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'inst_prod_reg_3' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'inst_w_1' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'inst_w_2' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'inst_w_3' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'inst_w_0' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'inst_b_for_sum_reg' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'inst_x_for_res_reg' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'inst_mac_valid' is power-on initialization.
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'neuron_predictor_fixpt_wrapper' pipeline 'neuron_predictor_fixpt_wrapper' pipeline type 'function pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mul_11s_10s_20_1_1': 4 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_14s_11s_22_1_1': 2 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_14s_11s_24_1_1': 2 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'neuron_predictor_fixpt_wrapper'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.12 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.13 seconds; current allocated memory: 278.988 MB.
+INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 0.55 seconds. CPU system time: 0.03 seconds. Elapsed time: 0.59 seconds; current allocated memory: 282.676 MB.
+INFO: [HLS 200-2225] Wrote inferred directives to file /home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hls_component/hls_component/hls/syn/inferred_directives.ini
+INFO: [HLS 200-111] Finished Updating report files: CPU user time: 0.97 seconds. CPU system time: 0.12 seconds. Elapsed time: 1.11 seconds; current allocated memory: 285.305 MB.
+INFO: [VHDL 208-304] Generating VHDL RTL for neuron_predictor_fixpt_wrapper.
+INFO: [VLOG 209-307] Generating Verilog RTL for neuron_predictor_fixpt_wrapper.
+INFO: [HLS 200-789] **** Estimated Fmax: 59.90 MHz
+INFO: [HLS 200-112] Total CPU user time: 49.05 seconds. Total CPU system time: 4.23 seconds. Total elapsed time: 58.13 seconds; peak allocated memory: 285.305 MB.
+INFO: [v++ 60-791] Total elapsed time: 0h 1m 3s

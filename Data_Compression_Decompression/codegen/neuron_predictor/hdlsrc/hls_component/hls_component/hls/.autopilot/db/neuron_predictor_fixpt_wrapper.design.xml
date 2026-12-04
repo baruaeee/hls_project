@@ -13,23 +13,25 @@
 <SummaryOfTimingAnalysis>
 <TargetClockPeriod>10.00</TargetClockPeriod>
 <ClockUncertainty>2.70</ClockUncertainty>
-<EstimatedClockPeriod>6.888</EstimatedClockPeriod>
+<TargetInitiationInterval>1</TargetInitiationInterval>
+<EstimatedClockPeriod>6.878</EstimatedClockPeriod>
 </SummaryOfTimingAnalysis>
 <SummaryOfOverallLatency>
-<Best-caseLatency>3</Best-caseLatency>
-<Average-caseLatency>3</Average-caseLatency>
-<Worst-caseLatency>3</Worst-caseLatency>
-<Best-caseRealTimeLatency>30.000 ns</Best-caseRealTimeLatency>
-<Average-caseRealTimeLatency>30.000 ns</Average-caseRealTimeLatency>
-<Worst-caseRealTimeLatency>30.000 ns</Worst-caseRealTimeLatency>
-<PipelineInitiationInterval>4</PipelineInitiationInterval>
-<PipelineType>no</PipelineType>
+<Best-caseLatency>1</Best-caseLatency>
+<Average-caseLatency>1</Average-caseLatency>
+<Worst-caseLatency>1</Worst-caseLatency>
+<Best-caseRealTimeLatency>10.000 ns</Best-caseRealTimeLatency>
+<Average-caseRealTimeLatency>10.000 ns</Average-caseRealTimeLatency>
+<Worst-caseRealTimeLatency>10.000 ns</Worst-caseRealTimeLatency>
+<PipelineInitiationInterval>1</PipelineInitiationInterval>
+<PipelineDepth>2</PipelineDepth>
+<PipelineType>yes</PipelineType>
 <PerformancePragma>-</PerformancePragma>
 </SummaryOfOverallLatency>
 <SummaryOfViolations>
 <IssueType>-</IssueType>
 <ViolationType>-</ViolationType>
-<SourceLocation>../neuron_predictor_fixpt_wrapper.cpp:13</SourceLocation>
+<SourceLocation>hls_config.cfg:8</SourceLocation>
 </SummaryOfViolations>
 </PerformanceEstimates>
 <AreaEstimates>
@@ -37,12 +39,12 @@
 <DSP>8</DSP>
 <AVAIL_DSP>80</AVAIL_DSP>
 <UTIL_DSP>10</UTIL_DSP>
-<FF>297</FF>
+<FF>1246</FF>
 <AVAIL_FF>35200</AVAIL_FF>
-<UTIL_FF>~0</UTIL_FF>
-<LUT>356</LUT>
+<UTIL_FF>3</UTIL_FF>
+<LUT>1761</LUT>
 <AVAIL_LUT>17600</AVAIL_LUT>
-<UTIL_LUT>2</UTIL_LUT>
+<UTIL_LUT>10</UTIL_LUT>
 <BRAM_18K>0</BRAM_18K>
 <AVAIL_BRAM>120</AVAIL_BRAM>
 <UTIL_BRAM>0</UTIL_BRAM>
@@ -174,7 +176,7 @@
 <IOProtocol>ap_vld</IOProtocol>
 <IOConfig></IOConfig>
 <Dir>out</Dir>
-<Bits>12</Bits>
+<Bits>11</Bits>
 <Attribute>data</Attribute>
 <CType>int</CType>
 </RtlPorts>

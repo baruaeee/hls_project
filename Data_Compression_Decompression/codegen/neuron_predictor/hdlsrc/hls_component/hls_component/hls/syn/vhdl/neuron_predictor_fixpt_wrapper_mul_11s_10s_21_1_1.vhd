@@ -17,9 +17,6 @@ port (
     din1: in std_logic_vector(din1_WIDTH - 1 downto 0);
     dout: out std_logic_vector(dout_WIDTH - 1 downto 0));
 
- 
-    attribute use_dsp : string;
-    attribute use_dsp of neuron_predictor_fixpt_wrapper_mul_11s_10s_21_1_1 : entity is "yes";
 
 end entity;
 

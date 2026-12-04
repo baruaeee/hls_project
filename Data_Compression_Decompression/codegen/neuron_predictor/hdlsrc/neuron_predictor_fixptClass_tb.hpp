@@ -14,7 +14,7 @@ struct input_struct {
 
 struct output_struct {
   ap_int<10> residual;
-  ap_int<12> predicted;
+  ap_int<11> predicted;
 };
 
 class neuron_predictor_fixptClass_tb

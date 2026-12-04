@@ -54717,7 +54717,46 @@ class neuron_predictor_fixptClass
   ap_int<11> x_hist[4];
   boolean_T x_hist_not_empty;
   ap_int<14> w[4];
-  ap_int<13> b;
+  ap_int<12> b;
+  ap_int<12> b_next_reg;
+  boolean_T b_next_valid;
+  ap_int<14> w_upd_reg[4];
+  ap_int<12> b_upd_reg;
+  ap_int<11> x_for_mac_0;
+  ap_int<11> x_for_mac_1;
+  ap_int<11> x_for_mac_2;
+  ap_int<11> x_for_mac_3;
+  ap_int<11> x_curr_for_mac;
+  boolean_T mac_src_valid;
+  ap_int<24> p1_reg;
+  ap_int<19> p2_reg;
+  ap_int<21> p3_reg;
+  ap_int<22> p4_reg;
+  ap_int<12> b_for_prod_reg;
+  ap_int<11> x_for_prod_reg;
+  ap_int<11> grad_x_prod_0;
+  ap_int<11> grad_x_prod_1;
+  ap_int<11> grad_x_prod_2;
+  ap_int<11> grad_x_prod_3;
+  boolean_T prod_valid;
+  ap_int<24> sum01_reg;
+  ap_int<22> sum23_reg;
+  ap_int<12> b_for_sum_reg;
+  ap_int<11> x_for_res_reg;
+  ap_int<11> grad_x_sum_0;
+  ap_int<11> grad_x_sum_1;
+  ap_int<11> grad_x_sum_2;
+  ap_int<11> grad_x_sum_3;
+  boolean_T sum_valid;
+  ap_int<10> res_reg;
+  ap_int<11> grad_x_res_0;
+  ap_int<11> grad_x_res_1;
+  ap_int<11> grad_x_res_2;
+  ap_int<11> grad_x_res_3;
+  boolean_T res_valid;
+  ap_int<8> w_delta_reg[4];
+  ap_int<10> b_delta_reg;
+  boolean_T delta_valid;
   neuron_predictor_fixptClass()
   {
     neuron_predictor_fixpt_initialize();
@@ -54729,83 +54768,210 @@ class neuron_predictor_fixptClass
   }
 
   void neuron_predictor_fixpt(ap_int<11> x_in, boolean_T reset_rsvd, ap_int<10>
-    &residual, ap_int<12> &predicted)
+    &residual, ap_int<11> &predicted)
   {
-    ap_int<24> prod[4];
-# 48 "../neuron_predictor_fixptClass.hpp"
+# 87 "../neuron_predictor_fixptClass.hpp"
     if (!x_hist_not_empty || reset_rsvd) {
       x_hist_not_empty = true;
-     L1:
-      for (int32_T d_i = 0; d_i < 4; d_i = d_i + 1) {
-#pragma HLS unroll
-        x_hist[d_i] = 0;
-        w[d_i] = 0;
-      }
-
-      w[0] = 4096;
 
 
       b = 0;
+      b_next_reg = 0;
+      b_next_valid = false;
+
+
+      b_upd_reg = 0;
+      x_for_mac_0 = 0;
+      x_for_mac_1 = 0;
+      x_for_mac_2 = 0;
+      x_for_mac_3 = 0;
+      x_curr_for_mac = 0;
+      mac_src_valid = false;
+      p1_reg = 0;
+      p2_reg = 0;
+      p3_reg = 0;
+      p4_reg = 0;
+      b_for_prod_reg = 0;
+      x_for_prod_reg = 0;
+      grad_x_prod_0 = 0;
+      grad_x_prod_1 = 0;
+      grad_x_prod_2 = 0;
+      grad_x_prod_3 = 0;
+      prod_valid = false;
+      sum01_reg = 0;
+      sum23_reg = 0;
+      b_for_sum_reg = 0;
+      x_for_res_reg = 0;
+      grad_x_sum_0 = 0;
+      grad_x_sum_1 = 0;
+      grad_x_sum_2 = 0;
+      grad_x_sum_3 = 0;
+      sum_valid = false;
+      res_reg = 0;
+      grad_x_res_0 = 0;
+      grad_x_res_1 = 0;
+      grad_x_res_2 = 0;
+      grad_x_res_3 = 0;
+      res_valid = false;
+     L1:
+      for (int32_T d_i = 0; d_i < 4; d_i = d_i + 1) {
+        x_hist[d_i] = 0;
+        w[d_i] = 0;
+        w_upd_reg[d_i] = 0;
+        w_delta_reg[d_i] = 0;
+      }
+
+      w[0] = 4096;
+      w_upd_reg[0] = 4096;
+      b_delta_reg = 0;
+      delta_valid = false;
+    }
+
+#pragma HLS PIPELINE II=1
+
+    predicted = 0;
+    residual = 0;
+
+
+    if (b_next_valid) {
+      b = b_next_reg;
     }
 
 
-#pragma HLS ARRAY_PARTITION variable=x_hist complete dim=1
-#pragma HLS ARRAY_PARTITION variable=w complete dim=1
-
-
-
-#pragma HLS ARRAY_PARTITION variable=prod complete dim=1
-
-   L2:
-    for (int32_T i = 0; i < 4; i = i + 1) {
-
-#pragma HLS unroll
-
-      prod[i] = (ap_int<24>)(x_hist[i] * w[i]);
-
-#pragma HLS BIND_OP variable=prod op=mul impl=dsp
-
+    if (delta_valid) {
+      b_next_reg = (ap_int<12>)(b + b_delta_reg);
+      b_next_valid = true;
+     L2:
+      for (int32_T i = 0; i < 4; i = i + 1) {
+        w[i] = (ap_int<14>)(w[i] + w_delta_reg[i]);
+      }
+    } else {
+      b_next_reg = 0;
+      b_next_valid = false;
     }
 
-    ap_int<24> acc;
-    ap_int<23> mul_temp;
+
+    if (res_valid) {
+      ap_int<23> mul_temp;
+      ap_int<21> b_mul_temp;
+      ap_int<21> c_mul_temp;
+      ap_int<21> d_mul_temp;
+      ap_int<21> e_mul_temp;
+      mul_temp = res_reg * 4096;
+      b_delta_reg = (ap_int<10>)(ap_int<12>)(ap_fixed<12,12>)(mul_temp *
+        (ap_ufixed<14,-11>)0.000244140625);
+      b_mul_temp = res_reg * grad_x_res_0;
+      w_delta_reg[0] = (ap_int<8>)(ap_int<10>)(ap_fixed<10,10>)(b_mul_temp *
+        (ap_ufixed<14,-11>)0.000244140625);
+      c_mul_temp = res_reg * grad_x_res_1;
+      w_delta_reg[1] = (ap_int<8>)(ap_int<10>)(ap_fixed<10,10>)(c_mul_temp *
+        (ap_ufixed<14,-11>)0.000244140625);
+      d_mul_temp = res_reg * grad_x_res_2;
+      w_delta_reg[2] = (ap_int<8>)(ap_int<10>)(ap_fixed<10,10>)(d_mul_temp *
+        (ap_ufixed<14,-11>)0.000244140625);
+      e_mul_temp = res_reg * grad_x_res_3;
+      w_delta_reg[3] = (ap_int<8>)(ap_int<10>)(ap_fixed<10,10>)(e_mul_temp *
+        (ap_ufixed<14,-11>)0.000244140625);
+      delta_valid = true;
+    } else {
+      b_delta_reg = 0;
+     L5:
+      for (int32_T e_i = 0; e_i < 4; e_i = e_i + 1) {
+        w_delta_reg[e_i] = 0;
+      }
+
+      delta_valid = false;
+    }
 
 
-    acc = (ap_int<24>)(b + ((ap_int<24>)(prod[0] + prod[1]) + (ap_int<22>)(prod
-      [2] + prod[3])));
+    if (sum_valid) {
+      ap_int<23> acc;
+      acc = (ap_int<23>)(b_for_sum_reg + (sum01_reg + sum23_reg));
+      predicted = (ap_int<11>)(ap_int<12>)(ap_fixed<12,12>)(acc * (ap_ufixed<14,
+        -11>)0.000244140625);
+      residual = (ap_int<10>)(x_for_res_reg - predicted);
+      res_reg = residual;
+      grad_x_res_0 = grad_x_sum_0;
+      grad_x_res_1 = grad_x_sum_1;
+      grad_x_res_2 = grad_x_sum_2;
+      grad_x_res_3 = grad_x_sum_3;
+      res_valid = true;
+    } else {
+      res_reg = 0;
+      grad_x_res_0 = 0;
+      grad_x_res_1 = 0;
+      grad_x_res_2 = 0;
+      grad_x_res_3 = 0;
+      res_valid = false;
+    }
 
-#pragma HLS BIND_OP variable=acc op=add impl=fabric
 
-    predicted = (ap_int<12>)(ap_int<13>)(ap_fixed<13,13>)(acc * (ap_ufixed<14,
-      -11>)0.000244140625);
+    if (prod_valid) {
+      sum01_reg = (ap_int<24>)(p1_reg + p2_reg);
+      sum23_reg = (ap_int<22>)(p3_reg + p4_reg);
+      b_for_sum_reg = b_for_prod_reg;
+      x_for_res_reg = x_for_prod_reg;
+      grad_x_sum_0 = grad_x_prod_0;
+      grad_x_sum_1 = grad_x_prod_1;
+      grad_x_sum_2 = grad_x_prod_2;
+      grad_x_sum_3 = grad_x_prod_3;
+      sum_valid = true;
+    } else {
+      sum01_reg = 0;
+      sum23_reg = 0;
+      b_for_sum_reg = 0;
+      x_for_res_reg = 0;
+      grad_x_sum_0 = 0;
+      grad_x_sum_1 = 0;
+      grad_x_sum_2 = 0;
+      grad_x_sum_3 = 0;
+      sum_valid = false;
+    }
 
 
-    residual = (ap_int<10>)(x_in - predicted);
+    if (mac_src_valid) {
+      p1_reg = (ap_int<24>)(x_for_mac_0 * w_upd_reg[0]);
+      p2_reg = (ap_int<19>)(x_for_mac_1 * w_upd_reg[1]);
+      p3_reg = (ap_int<21>)(x_for_mac_2 * w_upd_reg[2]);
+      p4_reg = (ap_int<22>)(x_for_mac_3 * w_upd_reg[3]);
+      b_for_prod_reg = b_upd_reg;
+      x_for_prod_reg = x_curr_for_mac;
+      grad_x_prod_0 = x_for_mac_0;
+      grad_x_prod_1 = x_for_mac_1;
+      grad_x_prod_2 = x_for_mac_2;
+      grad_x_prod_3 = x_for_mac_3;
+      prod_valid = true;
+    } else {
+      p1_reg = 0;
+      p2_reg = 0;
+      p3_reg = 0;
+      p4_reg = 0;
+      b_for_prod_reg = 0;
+      x_for_prod_reg = 0;
+      grad_x_prod_0 = 0;
+      grad_x_prod_1 = 0;
+      grad_x_prod_2 = 0;
+      grad_x_prod_3 = 0;
+      prod_valid = false;
+    }
 
 
-    mul_temp = residual * 4096;
-    b = (ap_int<13>)(b + (ap_int<14>)(ap_fixed<14,14>)(mul_temp * (ap_ufixed<14,
-      -9>)0.0009765625));
    L3:
     for (int32_T b_i = 0; b_i < 4; b_i = b_i + 1) {
-      ap_int<19> grad;
-
-#pragma HLS unroll
-
-      grad = (ap_int<19>)(residual * x_hist[b_i]);
-
-#pragma HLS BIND_OP variable=grad op=mul impl=dsp
-
-      w[b_i] = (ap_int<14>)(w[b_i] + (ap_int<10>)(ap_fixed<10,10>)(grad *
-        (ap_ufixed<14,-9>)0.0009765625));
+      w_upd_reg[b_i] = w[b_i];
     }
+
+    b_upd_reg = b;
+    x_for_mac_0 = x_hist[0];
+    x_for_mac_1 = x_hist[1];
+    x_for_mac_2 = x_hist[2];
+    x_for_mac_3 = x_hist[3];
+    x_curr_for_mac = x_in;
+    mac_src_valid = true;
 
 
    L4:
     for (int32_T c_i = 2; c_i >= 0; c_i = c_i - 1) {
-
-#pragma HLS unroll
-
       x_hist[(int32_T)(c_i + 1)] = x_hist[c_i];
     }
 
@@ -54814,7 +54980,7 @@ class neuron_predictor_fixptClass
 };
 
 extern void neuron_predictor_fixpt_wrapper(ap_int<11> x_in, boolean_T reset_rsvd,
-  ap_int<10> &residual, ap_int<12> &predicted);
+  ap_int<10> &residual, ap_int<11> &predicted);
 # 2 "../neuron_predictor_fixpt_main.cpp" 2
 # 1 "../neuron_predictor_fixptClass_tb.hpp" 1
 
@@ -57677,7 +57843,7 @@ struct input_struct {
 
 struct output_struct {
   ap_int<10> residual;
-  ap_int<12> predicted;
+  ap_int<11> predicted;
 };
 
 class neuron_predictor_fixptClass_tb

@@ -1,0 +1,6 @@
+   Build using "/home/exotic/Vivado/2026.1/Vitis/lnx64/tools/clang-16/bin/clang++"
+   Compiling apatb_neuron_predictor_fixpt_wrapper.cpp
+   Compiling neuron_predictor_fixpt_main.cpp_pre.cpp
+   Compiling neuron_predictor_fixpt_wrapper.cpp_pre.cpp
+   Compiling apatb_neuron_predictor_fixpt_wrapper_ir.ll
+   Generating cosim.tv.exe

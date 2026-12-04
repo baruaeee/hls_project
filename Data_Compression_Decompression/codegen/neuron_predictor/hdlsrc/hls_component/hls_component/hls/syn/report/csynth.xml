@@ -9,36 +9,39 @@
         <TopModelName>neuron_predictor_fixpt_wrapper</TopModelName>
         <TargetClockPeriod>10.00</TargetClockPeriod>
         <ClockUncertainty>2.70</ClockUncertainty>
+        <TargetInitiationInterval>1</TargetInitiationInterval>
     </UserAssignments>
     <PerformanceEstimates>
-        <PipelineType>no</PipelineType>
+        <PipelineType>yes</PipelineType>
         <SummaryOfTimingAnalysis>
             <unit>ns</unit>
-            <EstimatedClockPeriod>6.888</EstimatedClockPeriod>
+            <EstimatedClockPeriod>6.878</EstimatedClockPeriod>
         </SummaryOfTimingAnalysis>
         <SummaryOfOverallLatency>
             <unit>clock cycles</unit>
-            <Best-caseLatency>3</Best-caseLatency>
-            <Average-caseLatency>3</Average-caseLatency>
-            <Worst-caseLatency>3</Worst-caseLatency>
-            <Best-caseRealTimeLatency>30.000 ns</Best-caseRealTimeLatency>
-            <Average-caseRealTimeLatency>30.000 ns</Average-caseRealTimeLatency>
-            <Worst-caseRealTimeLatency>30.000 ns</Worst-caseRealTimeLatency>
-            <Interval-min>4</Interval-min>
-            <Interval-max>4</Interval-max>
+            <Best-caseLatency>1</Best-caseLatency>
+            <Average-caseLatency>1</Average-caseLatency>
+            <Worst-caseLatency>1</Worst-caseLatency>
+            <Best-caseRealTimeLatency>10.000 ns</Best-caseRealTimeLatency>
+            <Average-caseRealTimeLatency>10.000 ns</Average-caseRealTimeLatency>
+            <Worst-caseRealTimeLatency>10.000 ns</Worst-caseRealTimeLatency>
+            <PipelineInitiationInterval>1</PipelineInitiationInterval>
+            <PipelineDepth>2</PipelineDepth>
+            <Interval-min>1</Interval-min>
+            <Interval-max>1</Interval-max>
             <PerformancePragma>-</PerformancePragma>
         </SummaryOfOverallLatency>
         <SummaryOfViolations>
             <IssueType>-</IssueType>
             <ViolationType>-</ViolationType>
-            <SourceLocation>../neuron_predictor_fixpt_wrapper.cpp:13</SourceLocation>
+            <SourceLocation>hls_config.cfg:8</SourceLocation>
         </SummaryOfViolations>
     </PerformanceEstimates>
     <AreaEstimates>
         <Resources>
             <DSP>8</DSP>
-            <FF>297</FF>
-            <LUT>356</LUT>
+            <FF>1246</FF>
+            <LUT>1761</LUT>
             <BRAM_18K>0</BRAM_18K>
             <URAM>0</URAM>
         </Resources>
@@ -173,7 +176,7 @@
             <IOProtocol>ap_vld</IOProtocol>
             <IOConfig/>
             <Dir>out</Dir>
-            <Bits>12</Bits>
+            <Bits>11</Bits>
             <Attribute>data</Attribute>
             <CType>int</CType>
         </RtlPorts>
@@ -193,7 +196,7 @@
     <RTLDesignHierarchy>
         <TopModule MAX_DEPTH="2">
             <ModuleName>neuron_predictor_fixpt_wrapper</ModuleName>
-            <BindInstances>xor_ln48_fu_256_p2 or_ln48_fu_262_p2 mul_14s_11s_25_1_1_U1 mul_14s_11s_25_1_1_U2 mul_14s_11s_25_1_1_U3 mul_14s_11s_25_1_1_U4 add_ln86_fu_392_p2 add_ln86_1_fu_398_p2 add_ln86_2_fu_425_p2 add_ln86_3_fu_438_p2 acc_fu_448_p2 sub_ln95_fu_475_p2 add_ln99_fu_508_p2 mul_11s_10s_21_1_1_U5 add_ln111_fu_537_p2 mul_11s_10s_21_1_1_U6 add_ln111_1_fu_563_p2 mul_11s_10s_21_1_1_U7 add_ln111_2_fu_589_p2 mul_11s_10s_21_1_1_U8 add_ln111_3_fu_615_p2</BindInstances>
+            <BindInstances>xor_ln87_fu_831_p2 or_ln87_fu_837_p2 or_ln149_fu_1119_p2 select_ln149_fu_1125_p3 select_ln149_1_fu_1133_p3 add_ln155_fu_1151_p2 add_ln159_fu_1161_p2 add_ln159_1_fu_1179_p2 add_ln159_2_fu_1185_p2 add_ln159_3_fu_1191_p2 inst_b_next_reg_new_0_fu_1197_p3 inst_w_1_flag_1_fu_1205_p2 inst_w_1_new_1_fu_1211_p3 inst_w_1_loc_1_fu_1219_p3 inst_w_2_new_1_fu_1227_p3 inst_w_2_loc_1_fu_1235_p3 inst_w_3_new_1_fu_1243_p3 inst_w_3_loc_1_fu_1251_p3 inst_w_0_new_1_fu_1259_p3 inst_w_0_loc_1_fu_1267_p3 mul_11s_10s_21_1_1_U1 mul_11s_10s_21_1_1_U2 mul_11s_10s_21_1_1_U3 mul_11s_10s_21_1_1_U4 inst_w_delta_reg_0_new_0_fu_1395_p3 inst_w_delta_reg_1_new_0_fu_1403_p3 inst_w_delta_reg_2_new_0_fu_1411_p3 inst_b_delta_reg_new_0_fu_1419_p3 storemerge24_i_fu_1427_p3 sub_ln205_fu_1511_p2 residual inst_grad_x_res_0_new_0_fu_1526_p3 inst_grad_x_res_1_new_0_fu_1534_p3 inst_grad_x_res_2_new_0_fu_1542_p3 predicted storemerge11_i_fu_1559_p3 add_ln224_1_fu_1607_p2 add_ln224_fu_1617_p2 inst_sum01_reg_new_0_fu_1623_p3 inst_sum23_reg_new_0_fu_1631_p3 inst_b_for_sum_reg_new_0_fu_1639_p3 inst_x_for_res_reg_new_0_fu_1647_p3 inst_grad_x_sum_0_new_0_fu_1655_p3 inst_grad_x_sum_1_new_0_fu_1663_p3 inst_grad_x_sum_2_new_0_fu_1671_p3 storemerge1452_0_0_022_i_fu_1679_p3 mul_14s_11s_23_1_1_U5 mul_14s_11s_19_1_1_U6 mul_14s_11s_21_1_1_U7 mul_14s_11s_22_1_1_U8 inst_p1_reg_new_0_fu_1797_p3 inst_p2_reg_new_0_fu_1805_p3 inst_p3_reg_new_0_fu_1813_p3 inst_p4_reg_new_0_fu_1821_p3 inst_b_for_prod_reg_new_0_fu_1829_p3 storemerge28_i_fu_1837_p3 storemerge27_i_fu_1845_p3 storemerge26_i_fu_1853_p3 storemerge25_i_fu_1861_p3 storemerge1443_0_0_023_i_fu_1869_p3</BindInstances>
         </TopModule>
     </RTLDesignHierarchy>
     <ModuleInformation>
@@ -203,23 +206,25 @@
                 <SummaryOfTimingAnalysis>
                     <TargetClockPeriod>10.00</TargetClockPeriod>
                     <ClockUncertainty>2.70</ClockUncertainty>
-                    <EstimatedClockPeriod>6.888</EstimatedClockPeriod>
+                    <TargetInitiationInterval>1</TargetInitiationInterval>
+                    <EstimatedClockPeriod>6.878</EstimatedClockPeriod>
                 </SummaryOfTimingAnalysis>
                 <SummaryOfOverallLatency>
-                    <Best-caseLatency>3</Best-caseLatency>
-                    <Average-caseLatency>3</Average-caseLatency>
-                    <Worst-caseLatency>3</Worst-caseLatency>
-                    <Best-caseRealTimeLatency>30.000 ns</Best-caseRealTimeLatency>
-                    <Average-caseRealTimeLatency>30.000 ns</Average-caseRealTimeLatency>
-                    <Worst-caseRealTimeLatency>30.000 ns</Worst-caseRealTimeLatency>
-                    <PipelineInitiationInterval>4</PipelineInitiationInterval>
-                    <PipelineType>no</PipelineType>
+                    <Best-caseLatency>1</Best-caseLatency>
+                    <Average-caseLatency>1</Average-caseLatency>
+                    <Worst-caseLatency>1</Worst-caseLatency>
+                    <Best-caseRealTimeLatency>10.000 ns</Best-caseRealTimeLatency>
+                    <Average-caseRealTimeLatency>10.000 ns</Average-caseRealTimeLatency>
+                    <Worst-caseRealTimeLatency>10.000 ns</Worst-caseRealTimeLatency>
+                    <PipelineInitiationInterval>1</PipelineInitiationInterval>
+                    <PipelineDepth>2</PipelineDepth>
+                    <PipelineType>yes</PipelineType>
                     <PerformancePragma>-</PerformancePragma>
                 </SummaryOfOverallLatency>
                 <SummaryOfViolations>
                     <IssueType>-</IssueType>
                     <ViolationType>-</ViolationType>
-                    <SourceLocation>../neuron_predictor_fixpt_wrapper.cpp:13</SourceLocation>
+                    <SourceLocation>hls_config.cfg:8</SourceLocation>
                 </SummaryOfViolations>
             </PerformanceEstimates>
             <AreaEstimates>
@@ -227,12 +232,12 @@
                     <DSP>8</DSP>
                     <AVAIL_DSP>80</AVAIL_DSP>
                     <UTIL_DSP>10</UTIL_DSP>
-                    <FF>297</FF>
+                    <FF>1246</FF>
                     <AVAIL_FF>35200</AVAIL_FF>
-                    <UTIL_FF>~0</UTIL_FF>
-                    <LUT>356</LUT>
+                    <UTIL_FF>3</UTIL_FF>
+                    <LUT>1761</LUT>
                     <AVAIL_LUT>17600</AVAIL_LUT>
-                    <UTIL_LUT>2</UTIL_LUT>
+                    <UTIL_LUT>10</UTIL_LUT>
                     <BRAM_18K>0</BRAM_18K>
                     <AVAIL_BRAM>120</AVAIL_BRAM>
                     <UTIL_BRAM>0</UTIL_BRAM>
@@ -242,27 +247,66 @@
                 </Resources>
             </AreaEstimates>
             <BindNodes>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op xor" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="" OPTYPE="xor" PRAGMA="" RTLNAME="xor_ln48_fu_256_p2" SOURCE="../neuron_predictor_fixptClass.hpp:48" STORAGESUBTYPE="" URAM="0" VARIABLE="xor_ln48" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op or" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="" OPTYPE="or" PRAGMA="" RTLNAME="or_ln48_fu_262_p2" SOURCE="../neuron_predictor_fixptClass.hpp:48" STORAGESUBTYPE="" URAM="0" VARIABLE="or_ln48" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op mul" DSP="1" ID="" IMPL="dsp" LATENCY="0" LOOP="" OPTYPE="mul" PRAGMA="yes" RTLNAME="mul_14s_11s_25_1_1_U1" SOURCE="../neuron_predictor_fixptClass.hpp:76" STORAGESUBTYPE="" URAM="0" VARIABLE="mul_ln76" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op mul" DSP="1" ID="" IMPL="dsp" LATENCY="0" LOOP="" OPTYPE="mul" PRAGMA="yes" RTLNAME="mul_14s_11s_25_1_1_U2" SOURCE="../neuron_predictor_fixptClass.hpp:76" STORAGESUBTYPE="" URAM="0" VARIABLE="mul_ln76_1" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op mul" DSP="1" ID="" IMPL="dsp" LATENCY="0" LOOP="" OPTYPE="mul" PRAGMA="yes" RTLNAME="mul_14s_11s_25_1_1_U3" SOURCE="../neuron_predictor_fixptClass.hpp:76" STORAGESUBTYPE="" URAM="0" VARIABLE="mul_ln76_2" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op mul" DSP="1" ID="" IMPL="dsp" LATENCY="0" LOOP="" OPTYPE="mul" PRAGMA="yes" RTLNAME="mul_14s_11s_25_1_1_U4" SOURCE="../neuron_predictor_fixptClass.hpp:76" STORAGESUBTYPE="" URAM="0" VARIABLE="mul_ln76_3" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="" OPTYPE="add" PRAGMA="yes" RTLNAME="add_ln86_fu_392_p2" SOURCE="../neuron_predictor_fixptClass.hpp:86" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln86" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="" OPTYPE="add" PRAGMA="yes" RTLNAME="add_ln86_1_fu_398_p2" SOURCE="../neuron_predictor_fixptClass.hpp:86" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln86_1" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="" OPTYPE="add" PRAGMA="yes" RTLNAME="add_ln86_2_fu_425_p2" SOURCE="../neuron_predictor_fixptClass.hpp:86" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln86_2" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="" OPTYPE="add" PRAGMA="yes" RTLNAME="add_ln86_3_fu_438_p2" SOURCE="../neuron_predictor_fixptClass.hpp:86" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln86_3" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="" OPTYPE="add" PRAGMA="" RTLNAME="acc_fu_448_p2" SOURCE="../neuron_predictor_fixptClass.hpp:86" STORAGESUBTYPE="" URAM="0" VARIABLE="acc" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op sub" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="" OPTYPE="sub" PRAGMA="" RTLNAME="sub_ln95_fu_475_p2" SOURCE="../neuron_predictor_fixptClass.hpp:95" STORAGESUBTYPE="" URAM="0" VARIABLE="sub_ln95" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="" OPTYPE="add" PRAGMA="" RTLNAME="add_ln99_fu_508_p2" SOURCE="../neuron_predictor_fixptClass.hpp:99" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln99" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op mul" DSP="1" ID="" IMPL="dsp" LATENCY="0" LOOP="" OPTYPE="mul" PRAGMA="yes" RTLNAME="mul_11s_10s_21_1_1_U5" SOURCE="../neuron_predictor_fixptClass.hpp:107" STORAGESUBTYPE="" URAM="0" VARIABLE="mul_ln107" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="" OPTYPE="add" PRAGMA="" RTLNAME="add_ln111_fu_537_p2" SOURCE="../neuron_predictor_fixptClass.hpp:111" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln111" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op mul" DSP="1" ID="" IMPL="dsp" LATENCY="0" LOOP="" OPTYPE="mul" PRAGMA="yes" RTLNAME="mul_11s_10s_21_1_1_U6" SOURCE="../neuron_predictor_fixptClass.hpp:107" STORAGESUBTYPE="" URAM="0" VARIABLE="mul_ln107_1" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="" OPTYPE="add" PRAGMA="" RTLNAME="add_ln111_1_fu_563_p2" SOURCE="../neuron_predictor_fixptClass.hpp:111" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln111_1" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op mul" DSP="1" ID="" IMPL="dsp" LATENCY="0" LOOP="" OPTYPE="mul" PRAGMA="yes" RTLNAME="mul_11s_10s_21_1_1_U7" SOURCE="../neuron_predictor_fixptClass.hpp:107" STORAGESUBTYPE="" URAM="0" VARIABLE="mul_ln107_2" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="" OPTYPE="add" PRAGMA="" RTLNAME="add_ln111_2_fu_589_p2" SOURCE="../neuron_predictor_fixptClass.hpp:111" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln111_2" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op mul" DSP="1" ID="" IMPL="dsp" LATENCY="0" LOOP="" OPTYPE="mul" PRAGMA="yes" RTLNAME="mul_11s_10s_21_1_1_U8" SOURCE="../neuron_predictor_fixptClass.hpp:107" STORAGESUBTYPE="" URAM="0" VARIABLE="mul_ln107_3" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="" OPTYPE="add" PRAGMA="" RTLNAME="add_ln111_3_fu_615_p2" SOURCE="../neuron_predictor_fixptClass.hpp:111" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln111_3" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op xor" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="" OPTYPE="xor" PRAGMA="" RTLNAME="xor_ln87_fu_831_p2" SOURCE="../neuron_predictor_fixptClass.hpp:87" STORAGESUBTYPE="" URAM="0" VARIABLE="xor_ln87" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op or" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="" OPTYPE="or" PRAGMA="" RTLNAME="or_ln87_fu_837_p2" SOURCE="../neuron_predictor_fixptClass.hpp:87" STORAGESUBTYPE="" URAM="0" VARIABLE="or_ln87" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op or" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="" OPTYPE="or" PRAGMA="" RTLNAME="or_ln149_fu_1119_p2" SOURCE="../neuron_predictor_fixptClass.hpp:149" STORAGESUBTYPE="" URAM="0" VARIABLE="or_ln149" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="select_ln149_fu_1125_p3" SOURCE="../neuron_predictor_fixptClass.hpp:149" STORAGESUBTYPE="" URAM="0" VARIABLE="select_ln149" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="select_ln149_1_fu_1133_p3" SOURCE="../neuron_predictor_fixptClass.hpp:149" STORAGESUBTYPE="" URAM="0" VARIABLE="select_ln149_1" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="" OPTYPE="add" PRAGMA="" RTLNAME="add_ln155_fu_1151_p2" SOURCE="../neuron_predictor_fixptClass.hpp:155" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln155" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="" OPTYPE="add" PRAGMA="" RTLNAME="add_ln159_fu_1161_p2" SOURCE="../neuron_predictor_fixptClass.hpp:159" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln159" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="" OPTYPE="add" PRAGMA="" RTLNAME="add_ln159_1_fu_1179_p2" SOURCE="../neuron_predictor_fixptClass.hpp:159" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln159_1" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="" OPTYPE="add" PRAGMA="" RTLNAME="add_ln159_2_fu_1185_p2" SOURCE="../neuron_predictor_fixptClass.hpp:159" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln159_2" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="" OPTYPE="add" PRAGMA="" RTLNAME="add_ln159_3_fu_1191_p2" SOURCE="../neuron_predictor_fixptClass.hpp:159" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln159_3" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="inst_b_next_reg_new_0_fu_1197_p3" SOURCE="../neuron_predictor_fixptClass.hpp:154" STORAGESUBTYPE="" URAM="0" VARIABLE="inst_b_next_reg_new_0" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op or" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="" OPTYPE="or" PRAGMA="" RTLNAME="inst_w_1_flag_1_fu_1205_p2" SOURCE="../neuron_predictor_fixptClass.hpp:154" STORAGESUBTYPE="" URAM="0" VARIABLE="inst_w_1_flag_1" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="inst_w_1_new_1_fu_1211_p3" SOURCE="../neuron_predictor_fixptClass.hpp:154" STORAGESUBTYPE="" URAM="0" VARIABLE="inst_w_1_new_1" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="inst_w_1_loc_1_fu_1219_p3" SOURCE="../neuron_predictor_fixptClass.hpp:154" STORAGESUBTYPE="" URAM="0" VARIABLE="inst_w_1_loc_1" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="inst_w_2_new_1_fu_1227_p3" SOURCE="../neuron_predictor_fixptClass.hpp:154" STORAGESUBTYPE="" URAM="0" VARIABLE="inst_w_2_new_1" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="inst_w_2_loc_1_fu_1235_p3" SOURCE="../neuron_predictor_fixptClass.hpp:154" STORAGESUBTYPE="" URAM="0" VARIABLE="inst_w_2_loc_1" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="inst_w_3_new_1_fu_1243_p3" SOURCE="../neuron_predictor_fixptClass.hpp:154" STORAGESUBTYPE="" URAM="0" VARIABLE="inst_w_3_new_1" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="inst_w_3_loc_1_fu_1251_p3" SOURCE="../neuron_predictor_fixptClass.hpp:154" STORAGESUBTYPE="" URAM="0" VARIABLE="inst_w_3_loc_1" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="inst_w_0_new_1_fu_1259_p3" SOURCE="../neuron_predictor_fixptClass.hpp:154" STORAGESUBTYPE="" URAM="0" VARIABLE="inst_w_0_new_1" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="inst_w_0_loc_1_fu_1267_p3" SOURCE="../neuron_predictor_fixptClass.hpp:154" STORAGESUBTYPE="" URAM="0" VARIABLE="inst_w_0_loc_1" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op mul" DSP="1" ID="" IMPL="auto" LATENCY="0" LOOP="" OPTYPE="mul" PRAGMA="" RTLNAME="mul_11s_10s_21_1_1_U1" SOURCE="../neuron_predictor_fixptClass.hpp:176" STORAGESUBTYPE="" URAM="0" VARIABLE="b_mul_temp" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op mul" DSP="1" ID="" IMPL="auto" LATENCY="0" LOOP="" OPTYPE="mul" PRAGMA="" RTLNAME="mul_11s_10s_21_1_1_U2" SOURCE="../neuron_predictor_fixptClass.hpp:179" STORAGESUBTYPE="" URAM="0" VARIABLE="c_mul_temp" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op mul" DSP="1" ID="" IMPL="auto" LATENCY="0" LOOP="" OPTYPE="mul" PRAGMA="" RTLNAME="mul_11s_10s_21_1_1_U3" SOURCE="../neuron_predictor_fixptClass.hpp:182" STORAGESUBTYPE="" URAM="0" VARIABLE="d_mul_temp" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op mul" DSP="1" ID="" IMPL="auto" LATENCY="0" LOOP="" OPTYPE="mul" PRAGMA="" RTLNAME="mul_11s_10s_21_1_1_U4" SOURCE="../neuron_predictor_fixptClass.hpp:185" STORAGESUBTYPE="" URAM="0" VARIABLE="e_mul_temp" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="inst_w_delta_reg_0_new_0_fu_1395_p3" SOURCE="../neuron_predictor_fixptClass.hpp:167" STORAGESUBTYPE="" URAM="0" VARIABLE="inst_w_delta_reg_0_new_0" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="inst_w_delta_reg_1_new_0_fu_1403_p3" SOURCE="../neuron_predictor_fixptClass.hpp:167" STORAGESUBTYPE="" URAM="0" VARIABLE="inst_w_delta_reg_1_new_0" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="inst_w_delta_reg_2_new_0_fu_1411_p3" SOURCE="../neuron_predictor_fixptClass.hpp:167" STORAGESUBTYPE="" URAM="0" VARIABLE="inst_w_delta_reg_2_new_0" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="inst_b_delta_reg_new_0_fu_1419_p3" SOURCE="../neuron_predictor_fixptClass.hpp:167" STORAGESUBTYPE="" URAM="0" VARIABLE="inst_b_delta_reg_new_0" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="storemerge24_i_fu_1427_p3" SOURCE="../neuron_predictor_fixptClass.hpp:167" STORAGESUBTYPE="" URAM="0" VARIABLE="storemerge24_i" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op sub" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="" OPTYPE="sub" PRAGMA="" RTLNAME="sub_ln205_fu_1511_p2" SOURCE="../neuron_predictor_fixptClass.hpp:205" STORAGESUBTYPE="" URAM="0" VARIABLE="sub_ln205" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="residual" SOURCE="../neuron_predictor_fixptClass.hpp:200" STORAGESUBTYPE="" URAM="0" VARIABLE="inst_res_reg_new_0" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="inst_grad_x_res_0_new_0_fu_1526_p3" SOURCE="../neuron_predictor_fixptClass.hpp:200" STORAGESUBTYPE="" URAM="0" VARIABLE="inst_grad_x_res_0_new_0" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="inst_grad_x_res_1_new_0_fu_1534_p3" SOURCE="../neuron_predictor_fixptClass.hpp:200" STORAGESUBTYPE="" URAM="0" VARIABLE="inst_grad_x_res_1_new_0" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="inst_grad_x_res_2_new_0_fu_1542_p3" SOURCE="../neuron_predictor_fixptClass.hpp:200" STORAGESUBTYPE="" URAM="0" VARIABLE="inst_grad_x_res_2_new_0" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="predicted" SOURCE="../neuron_predictor_fixptClass.hpp:200" STORAGESUBTYPE="" URAM="0" VARIABLE="predicted_new_0" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="storemerge11_i_fu_1559_p3" SOURCE="../neuron_predictor_fixptClass.hpp:200" STORAGESUBTYPE="" URAM="0" VARIABLE="storemerge11_i" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="" OPTYPE="add" PRAGMA="" RTLNAME="add_ln224_1_fu_1607_p2" SOURCE="../neuron_predictor_fixptClass.hpp:224" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln224_1" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="" OPTYPE="add" PRAGMA="" RTLNAME="add_ln224_fu_1617_p2" SOURCE="../neuron_predictor_fixptClass.hpp:224" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln224" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="inst_sum01_reg_new_0_fu_1623_p3" SOURCE="../neuron_predictor_fixptClass.hpp:222" STORAGESUBTYPE="" URAM="0" VARIABLE="inst_sum01_reg_new_0" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="inst_sum23_reg_new_0_fu_1631_p3" SOURCE="../neuron_predictor_fixptClass.hpp:222" STORAGESUBTYPE="" URAM="0" VARIABLE="inst_sum23_reg_new_0" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="inst_b_for_sum_reg_new_0_fu_1639_p3" SOURCE="../neuron_predictor_fixptClass.hpp:222" STORAGESUBTYPE="" URAM="0" VARIABLE="inst_b_for_sum_reg_new_0" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="inst_x_for_res_reg_new_0_fu_1647_p3" SOURCE="../neuron_predictor_fixptClass.hpp:222" STORAGESUBTYPE="" URAM="0" VARIABLE="inst_x_for_res_reg_new_0" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="inst_grad_x_sum_0_new_0_fu_1655_p3" SOURCE="../neuron_predictor_fixptClass.hpp:222" STORAGESUBTYPE="" URAM="0" VARIABLE="inst_grad_x_sum_0_new_0" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="inst_grad_x_sum_1_new_0_fu_1663_p3" SOURCE="../neuron_predictor_fixptClass.hpp:222" STORAGESUBTYPE="" URAM="0" VARIABLE="inst_grad_x_sum_1_new_0" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="inst_grad_x_sum_2_new_0_fu_1671_p3" SOURCE="../neuron_predictor_fixptClass.hpp:222" STORAGESUBTYPE="" URAM="0" VARIABLE="inst_grad_x_sum_2_new_0" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="storemerge1452_0_0_022_i_fu_1679_p3" SOURCE="../neuron_predictor_fixptClass.hpp:222" STORAGESUBTYPE="" URAM="0" VARIABLE="storemerge1452_0_0_022_i" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op mul" DSP="1" ID="" IMPL="auto" LATENCY="0" LOOP="" OPTYPE="mul" PRAGMA="" RTLNAME="mul_14s_11s_23_1_1_U5" SOURCE="../neuron_predictor_fixptClass.hpp:247" STORAGESUBTYPE="" URAM="0" VARIABLE="mul_ln247_1" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op mul" DSP="1" ID="" IMPL="auto" LATENCY="0" LOOP="" OPTYPE="mul" PRAGMA="" RTLNAME="mul_14s_11s_19_1_1_U6" SOURCE="../neuron_predictor_fixptClass.hpp:247" STORAGESUBTYPE="" URAM="0" VARIABLE="mul_ln247" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op mul" DSP="1" ID="" IMPL="auto" LATENCY="0" LOOP="" OPTYPE="mul" PRAGMA="" RTLNAME="mul_14s_11s_21_1_1_U7" SOURCE="../neuron_predictor_fixptClass.hpp:248" STORAGESUBTYPE="" URAM="0" VARIABLE="mul_ln248" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op mul" DSP="1" ID="" IMPL="auto" LATENCY="0" LOOP="" OPTYPE="mul" PRAGMA="" RTLNAME="mul_14s_11s_22_1_1_U8" SOURCE="../neuron_predictor_fixptClass.hpp:249" STORAGESUBTYPE="" URAM="0" VARIABLE="mul_ln249" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="inst_p1_reg_new_0_fu_1797_p3" SOURCE="../neuron_predictor_fixptClass.hpp:245" STORAGESUBTYPE="" URAM="0" VARIABLE="inst_p1_reg_new_0" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="inst_p2_reg_new_0_fu_1805_p3" SOURCE="../neuron_predictor_fixptClass.hpp:245" STORAGESUBTYPE="" URAM="0" VARIABLE="inst_p2_reg_new_0" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="inst_p3_reg_new_0_fu_1813_p3" SOURCE="../neuron_predictor_fixptClass.hpp:245" STORAGESUBTYPE="" URAM="0" VARIABLE="inst_p3_reg_new_0" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="inst_p4_reg_new_0_fu_1821_p3" SOURCE="../neuron_predictor_fixptClass.hpp:245" STORAGESUBTYPE="" URAM="0" VARIABLE="inst_p4_reg_new_0" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="inst_b_for_prod_reg_new_0_fu_1829_p3" SOURCE="../neuron_predictor_fixptClass.hpp:245" STORAGESUBTYPE="" URAM="0" VARIABLE="inst_b_for_prod_reg_new_0" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="storemerge28_i_fu_1837_p3" SOURCE="../neuron_predictor_fixptClass.hpp:245" STORAGESUBTYPE="" URAM="0" VARIABLE="storemerge28_i" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="storemerge27_i_fu_1845_p3" SOURCE="../neuron_predictor_fixptClass.hpp:245" STORAGESUBTYPE="" URAM="0" VARIABLE="storemerge27_i" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="storemerge26_i_fu_1853_p3" SOURCE="../neuron_predictor_fixptClass.hpp:245" STORAGESUBTYPE="" URAM="0" VARIABLE="storemerge26_i" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="storemerge25_i_fu_1861_p3" SOURCE="../neuron_predictor_fixptClass.hpp:245" STORAGESUBTYPE="" URAM="0" VARIABLE="storemerge25_i" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="" OPTYPE="select" PRAGMA="" RTLNAME="storemerge1443_0_0_023_i_fu_1869_p3" SOURCE="../neuron_predictor_fixptClass.hpp:245" STORAGESUBTYPE="" URAM="0" VARIABLE="storemerge1443_0_0_023_i" VISIBLE="false"/>
             </BindNodes>
         </Module>
     </ModuleInformation>
@@ -288,7 +332,7 @@
                 <hwRef type="port" interface="residual_ap_vld" name="residual_ap_vld" usage="control" direction="out"/>
             </hwRefs>
         </Arg>
-        <Arg ArgName="predicted" index="3" direction="out" srcType="ap_int&lt;12&gt;&amp;" srcSize="16">
+        <Arg ArgName="predicted" index="3" direction="out" srcType="ap_int&lt;11&gt;&amp;" srcSize="16">
             <hwRefs>
                 <hwRef type="port" interface="predicted" name="predicted" usage="data" direction="out"/>
                 <hwRef type="port" interface="predicted_ap_vld" name="predicted_ap_vld" usage="control" direction="out"/>
@@ -365,7 +409,7 @@
                 <constraint constraint_type="pragma interface" mode="ap_none" register_option="0" argName="residual"/>
             </constraints>
         </Interface>
-        <Interface InterfaceName="predicted" type="data" busTypeName="data" protocol="ap_vld" mode="master" dataWidth="12">
+        <Interface InterfaceName="predicted" type="data" busTypeName="data" protocol="ap_vld" mode="master" dataWidth="11">
             <portMaps>
                 <portMap portMapName="predicted">DATA</portMap>
             </portMaps>
@@ -382,7 +426,7 @@
             <item name="Other Ports">
                 <table>
                     <keys size="4">Port, Mode, Direction, Bitwidth</keys>
-                    <column name="predicted">ap_vld, out, 12</column>
+                    <column name="predicted">ap_vld, out, 11</column>
                     <column name="reset_rsvd">ap_none, in, 1</column>
                     <column name="residual">ap_vld, out, 10</column>
                     <column name="x_in">ap_none, in, 11</column>
@@ -406,7 +450,7 @@
                     <column name="x_in">in, ap_int&lt;11&gt;</column>
                     <column name="reset_rsvd">in, bool</column>
                     <column name="residual">out, ap_int&lt;10&gt;&amp;</column>
-                    <column name="predicted">out, ap_int&lt;12&gt;&amp;</column>
+                    <column name="predicted">out, ap_int&lt;11&gt;&amp;</column>
                 </table>
             </item>
             <item name="SW-to-HW Mapping">
@@ -424,26 +468,11 @@
     </ReportSWInterface>
     <ResolutionUrl key="ZZZ">docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&amp;url=ug1448-hls-guidance&amp;resourceid=ZZZ.html</ResolutionUrl>
     <PragmaReport>
-        <Pragma type="unroll" status="valid" location="../neuron_predictor_fixptClass.hpp:52" parentFunction="neuron_predictor_fixpt" variable="" isDirective="0" options=""/>
-        <Pragma type="array_partition" status="invalid" location="../neuron_predictor_fixptClass.hpp:64" parentFunction="neuron_predictor_fixpt" variable="x_hist" isDirective="0" options="variable=x_hist complete dim=1">
-            <Msg msg_id="" msg_severity="ERROR" msg_body="Not implemented"/>
-        </Pragma>
-        <Pragma type="array_partition" status="invalid" location="../neuron_predictor_fixptClass.hpp:65" parentFunction="neuron_predictor_fixpt" variable="w" isDirective="0" options="variable=w complete dim=1">
-            <Msg msg_id="" msg_severity="ERROR" msg_body="Not implemented"/>
-        </Pragma>
-        <Pragma type="array_partition" status="invalid" location="../neuron_predictor_fixptClass.hpp:69" parentFunction="neuron_predictor_fixpt" variable="prod" isDirective="0" options="variable=prod complete dim=1">
-            <Msg msg_id="" msg_severity="ERROR" msg_body="Not implemented"/>
-        </Pragma>
-        <Pragma type="unroll" status="valid" location="../neuron_predictor_fixptClass.hpp:74" parentFunction="neuron_predictor_fixpt" variable="" isDirective="0" options=""/>
-        <Pragma type="bind_op" status="valid" location="../neuron_predictor_fixptClass.hpp:78" parentFunction="neuron_predictor_fixpt" variable="prod" isDirective="0" options="variable=prod op=mul impl=dsp"/>
-        <Pragma type="bind_op" status="valid" location="../neuron_predictor_fixptClass.hpp:89" parentFunction="neuron_predictor_fixpt" variable="acc" isDirective="0" options="variable=acc op=add impl=fabric"/>
-        <Pragma type="unroll" status="valid" location="../neuron_predictor_fixptClass.hpp:105" parentFunction="neuron_predictor_fixpt" variable="" isDirective="0" options=""/>
-        <Pragma type="bind_op" status="valid" location="../neuron_predictor_fixptClass.hpp:109" parentFunction="neuron_predictor_fixpt" variable="grad" isDirective="0" options="variable=grad op=mul impl=dsp"/>
-        <Pragma type="unroll" status="valid" location="../neuron_predictor_fixptClass.hpp:119" parentFunction="neuron_predictor_fixpt" variable="" isDirective="0" options=""/>
-        <Pragma type="array_partition" status="implemented" location="../neuron_predictor_fixpt_wrapper.cpp:16" parentFunction="neuron_predictor_fixpt_wrapper" variable="inst.w" isDirective="0" options="dim=1 type=complete variable=inst.w"/>
-        <Pragma type="unroll" status="implemented" location="../neuron_predictor_fixptClass.hpp:52" parentFunction="neuron_predictor_fixptclass::neuron_predictor_fixpt" variable="" isDirective="0" options=""/>
-        <Pragma type="unroll" status="implemented" location="../neuron_predictor_fixptClass.hpp:74" parentFunction="neuron_predictor_fixptclass::neuron_predictor_fixpt" variable="" isDirective="0" options=""/>
-        <Pragma type="unroll" status="implemented" location="../neuron_predictor_fixptClass.hpp:105" parentFunction="neuron_predictor_fixptclass::neuron_predictor_fixpt" variable="" isDirective="0" options=""/>
-        <Pragma type="unroll" status="implemented" location="../neuron_predictor_fixptClass.hpp:119" parentFunction="neuron_predictor_fixptclass::neuron_predictor_fixpt" variable="" isDirective="0" options=""/>
+        <Pragma type="pipeline" status="valid" location="../neuron_predictor_fixptClass.hpp:143" parentFunction="neuron_predictor_fixpt" variable="" isDirective="0" options="ii=1"/>
+        <Pragma type="latency" status="valid" location="hls_config.cfg:9" parentFunction="neuron_predictor_fixpt_wrapper" variable="" isDirective="1" options="max=10 min=1"/>
+        <Pragma type="pipeline" status="valid" location="hls_config.cfg:8" parentFunction="neuron_predictor_fixpt_wrapper" variable="" isDirective="1" options="ii=1"/>
     </PragmaReport>
+    <AutoPragmaReport>
+        <AutoPragma type="array_partition" parentFunction="neuron_predictor_fixpt_wrapper" options="dim=1 type=complete variable=inst.x_hist" pragmaLocId="../neuron_predictor_fixpt_wrapper.cpp:12:0" pragmaLocOpt="neuron_predictor_fixpt_wrapper/inst.x_hist" srcTcl="config_array_partition -complete_threshold 4" srcIni="syn.array_partition.complete_threshold=4" srcPragmaType="" srcPragmaLoc="syn.array_partition.complete_threshold=4" srcPragmaSource="config" srcPragmaSourceDesc="syn.array_partition.complete_threshold=4" srcIsDirective="0" srcIsSlxDirective="0" srcIsCsimDirective="0" directiveIni="syn.directive.array_partition=neuron_predictor_fixpt_wrapper/inst.x_hist dim=1 type=complete variable=inst.x_hist" variable="inst.x_hist" varLoc="../neuron_predictor_fixpt_wrapper.cpp:12"/>
+    </AutoPragmaReport>
 </profile>

@@ -2,7 +2,7 @@
 
 `timescale 1 ns / 1 ps
 
- (* use_dsp = "yes" , DowngradeIPIdentifiedWarnings="yes" *) module neuron_predictor_fixpt_wrapper_mul_11s_10s_21_1_1(din0, din1, dout);
+ (* DowngradeIPIdentifiedWarnings="yes" *) module neuron_predictor_fixpt_wrapper_mul_11s_10s_21_1_1(din0, din1, dout);
 parameter ID = 1;
 parameter NUM_STAGE = 0;
 parameter din0_WIDTH = 14;

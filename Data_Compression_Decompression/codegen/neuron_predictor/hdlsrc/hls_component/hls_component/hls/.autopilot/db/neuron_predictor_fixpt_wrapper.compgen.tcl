@@ -1,14 +1,32 @@
 # This script segment is generated automatically by AutoPilot
 
-set name neuron_predictor_fixpt_wrapper_mul_14s_11s_25_1_1
+set name neuron_predictor_fixpt_wrapper_mul_11s_10s_21_1_1
 if {${::AESL::PGuard_rtl_comp_handler}} {
-	::AP::rtl_comp_handler $name BINDTYPE {op} TYPE {mul} IMPL {dsp} LATENCY 0 ALLOW_PRAGMA 1
+	::AP::rtl_comp_handler $name BINDTYPE {op} TYPE {mul} IMPL {auto} LATENCY 0 ALLOW_PRAGMA 1
 }
 
 
-set name neuron_predictor_fixpt_wrapper_mul_11s_10s_21_1_1
+set name neuron_predictor_fixpt_wrapper_mul_14s_11s_23_1_1
 if {${::AESL::PGuard_rtl_comp_handler}} {
-	::AP::rtl_comp_handler $name BINDTYPE {op} TYPE {mul} IMPL {dsp} LATENCY 0 ALLOW_PRAGMA 1
+	::AP::rtl_comp_handler $name BINDTYPE {op} TYPE {mul} IMPL {auto} LATENCY 0 ALLOW_PRAGMA 1
+}
+
+
+set name neuron_predictor_fixpt_wrapper_mul_14s_11s_19_1_1
+if {${::AESL::PGuard_rtl_comp_handler}} {
+	::AP::rtl_comp_handler $name BINDTYPE {op} TYPE {mul} IMPL {auto} LATENCY 0 ALLOW_PRAGMA 1
+}
+
+
+set name neuron_predictor_fixpt_wrapper_mul_14s_11s_21_1_1
+if {${::AESL::PGuard_rtl_comp_handler}} {
+	::AP::rtl_comp_handler $name BINDTYPE {op} TYPE {mul} IMPL {auto} LATENCY 0 ALLOW_PRAGMA 1
+}
+
+
+set name neuron_predictor_fixpt_wrapper_mul_14s_11s_22_1_1
+if {${::AESL::PGuard_rtl_comp_handler}} {
+	::AP::rtl_comp_handler $name BINDTYPE {op} TYPE {mul} IMPL {auto} LATENCY 0 ALLOW_PRAGMA 1
 }
 
 
@@ -23,7 +41,7 @@ set axilite_register_dict [dict create]
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 11 \
+    id 14 \
     name x_in \
     type other \
     dir I \
@@ -38,7 +56,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 12 \
+    id 15 \
     name reset_rsvd \
     type other \
     dir I \
@@ -53,7 +71,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 13 \
+    id 16 \
     name residual \
     type other \
     dir O \
@@ -68,7 +86,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 14 \
+    id 17 \
     name predicted \
     type other \
     dir O \
@@ -76,7 +94,7 @@ eval "cg_default_interface_gen_dc { \
     sync_rst true \
     corename dc_predicted \
     op interface \
-    ports { predicted { O 12 vector } predicted_ap_vld { O 1 bit } } \
+    ports { predicted { O 11 vector } predicted_ap_vld { O 1 bit } } \
 } "
 }
 

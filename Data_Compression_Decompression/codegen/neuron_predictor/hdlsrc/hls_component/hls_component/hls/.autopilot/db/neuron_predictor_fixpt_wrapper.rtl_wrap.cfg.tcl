@@ -41,7 +41,7 @@ set DataType "void"
 set Port [list $PortName $Interface $DataType $Pointer $Dims $Const    $Volatile $ArrayOpt]
 lappend PortList $Port
 set PortName "predicted"
-set BitWidth "12"
+set BitWidth "11"
 set ArrayOpt ""
 set Const "0"
 set Volatile "1"

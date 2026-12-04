@@ -6,29 +6,29 @@
     "def_use_depth": 1,
     "file": "neuron_predictor_fixpt_wrapper.cpp",
     "fileloc": 13,
-    "instructions": 5,
-    "memory_accesses": 0,
+    "instructions": 3,
+    "memory_accesses": 1,
     "name": "neuron_predictor_fixpt_wrapper",
-    "total_instructions": 365
+    "total_instructions": 537
   },
   "1": {
-    "basicblocks": 106,
+    "basicblocks": 138,
     "calls": "",
-    "control_depth": 0,
-    "def_use_depth": 4,
+    "control_depth": 2,
+    "def_use_depth": 6,
     "file": "neuron_predictor_fixptClass.hpp",
-    "fileloc": 33,
-    "instructions": 360,
+    "fileloc": 72,
+    "instructions": 534,
     "loads": {
-      "G": 22,
-      "L": 7
+      "G": 71,
+      "L": 2
     },
-    "memory_accesses": 0,
+    "memory_accesses": 215,
     "name": "neuron_predictor_fixpt",
     "stores": {
-      "G": 20,
-      "L": 6
+      "G": 138,
+      "L": 4
     },
-    "total_instructions": 360
+    "total_instructions": 534
   }
 }

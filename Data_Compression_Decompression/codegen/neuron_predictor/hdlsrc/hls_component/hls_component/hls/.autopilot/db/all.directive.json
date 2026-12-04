@@ -8,6 +8,54 @@
     "insert_position": "",
     "label": "",
     "pragma": {
+      "name": "LATENCY",
+      "option": [
+        {
+          "name": "max",
+          "value": "10"
+        },
+        {
+          "name": "min",
+          "value": "1"
+        }
+      ]
+    },
+    "slx": false,
+    "sourceFile": "/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hls_component/hls_config.cfg",
+    "sourceLine": 9,
+    "success": true
+  },
+  {
+    "csim": false,
+    "functionLabel": "",
+    "functionName": "neuron_predictor_fixpt_wrapper",
+    "id": 1,
+    "ifcond": "",
+    "insert_position": "",
+    "label": "",
+    "pragma": {
+      "name": "PIPELINE",
+      "option": [
+        {
+          "name": "II",
+          "value": "1"
+        }
+      ]
+    },
+    "slx": false,
+    "sourceFile": "/home/exotic/HLS_Thesis/Data_Compression_Decompression/codegen/neuron_predictor/hdlsrc/hls_component/hls_config.cfg",
+    "sourceLine": 8,
+    "success": true
+  },
+  {
+    "csim": false,
+    "functionLabel": "",
+    "functionName": "neuron_predictor_fixpt_wrapper",
+    "id": 2,
+    "ifcond": "",
+    "insert_position": "",
+    "label": "",
+    "pragma": {
       "name": "TOP",
       "option": [
         {
