@@ -1,0 +1,14 @@
+# ninja log v7
+9	493	1795873047000000000	build/glnxa64/rt_nonfinite.o	75cf95ae81ac006e
+26	654	1795873047000000000	build/glnxa64/cpp_mexapi_version.o	357ed9c4a9a46b03
+21	659	1795873047000000000	build/glnxa64/_coder_golomb_rice_encode_wrapper_fixpt_hdl_mex_info.o	9846c1af8789fd80
+7	790	1795873047000000000	build/glnxa64/golomb_rice_encode_wrapper_fixpt_hdl_mex_data.o	883ebd1580e5343f
+13	963	1795873047000000000	build/glnxa64/golomb_rice_encode_fixpt.o	c8fc3bd4ff25e7e3
+16	1437	1795873047000000000	build/glnxa64/_coder_golomb_rice_encode_wrapper_fixpt_hdl_mex_mex.o	a85328172f972667
+10	1734	1795873047000000000	build/glnxa64/golomb_rice_encode_wrapper_fixpt_hdl_mex_terminate.o	fe436d26aa07c7b1
+9	1743	1795873047000000000	build/glnxa64/golomb_rice_encode_wrapper_fixpt_hdl_mex_initialize.o	ca5028d3df8ff57c
+11	1767	1795873047000000000	build/glnxa64/golomb_rice_encode_wrapper_fixpt.o	46f74b1833fdb5b0
+18	1792	1795873047000000000	build/glnxa64/nullAssignment.o	efa523e1bd5e4073
+15	1807	1795873047000000000	build/glnxa64/_coder_golomb_rice_encode_wrapper_fixpt_hdl_mex_api.o	65a7771c95786bc8
+12	2159	1795873047000000000	build/glnxa64/golomb_rice_encode_fixpt_logger.o	ec9d78b73f6bd95c
+2162	2481	1795873049000000000	golomb_rice_encode_wrapper_fixpt_hdl_mex.mexa64	ee5490dddc0c43e7

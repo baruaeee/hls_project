@@ -1,0 +1,98 @@
+<!DOCTYPE HTML>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>Fixed-Point Report for adaptive_neuron</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style>
+	body { font-family: monospace; }
+	h2 { font-family: Arial, Helvetica, sans-serif; color: #990000; margin-top: 50px; }
+	table,th,td { border: 1px solid black; }
+	table { margin-top: 30px; }
+	th { align: center; font-weight: bold; }
+	tr.h { background-color: #99CCFF; }
+	tr.a { background-color: #EEEEFF; }
+	tr.b { background-color: #FFFFFF; }
+	tr.c { background-color: #FFA500; }
+	tr.a td, tr.b td { border-style: none; }
+	td.left { text-align: left; }
+	td.right { text-align: right; }
+	td.center { text-align: center; }
+	td.bold { font-weight: bold; }
+	pre { padding: 0px; margin: 0px; }
+	span { font-style: italic; }
+	.code, .code tr, .code th, .code td { border: none; border-collapse: collapse; }
+	.padd { padding-left: 5px; }
+	td.cov, th.cov { width: 50px; height: 20px; text-align: center; font-weight: bold; border-right: 2px solid black; cell-spacing: 0px; }
+	td.cov { vertical-align: top; }
+	td.black { color: #000000; font-weight: bold; padding-top: 4px; }
+	td.white { color: #FFFFFF; font-weight: bold; padding-top: 4px; }
+	.code th { font-weight: bold; border-bottom: 2px solid black; }
+</style>
+</head>
+<body>
+<h3>Generated on  2026-11-16 03:54:12</h3>
+<p>The following table shows fixed point instrumentation results</p>
+<h2>Fixed-Point Report <span>adaptive_neuron<span></h2>
+<TABLE class="code">
+<TR>
+<TH class="cov padd">Simulation Coverage</TH>
+<TH>Code</TH>
+</TR>
+<TR>
+<TD class="cov white" style="background-color: rgb(5,112,9);">100%</TD>
+<TD class="padd"><pre>function [pred_y, error_e, w_next, b_next] = adaptive_neuron(x_history, w, b, current_val, mu)
+% ADAPTIVE_NEURON Stable predictive coding neuron using Normalized LMS (NLMS).
+
+coder.hdl.literaltext("#pragma HLS ARRAY_PARTITION variable=x_history complete dim=1");
+coder.hdl.literaltext("#pragma HLS ARRAY_PARTITION variable=w complete dim=1");
+coder.hdl.literaltext("#pragma HLS PIPELINE II=1");
+
+% 1. Forward Pass: Compute prediction (y_hat = b + sum(w_i * x_i))
+pred_y = b;
+coder.hdl.loopspec('unroll');
+for i = 1:numel(x_history)
+    pred_y = pred_y + (x_history(i) * w(i));
+end
+
+% 2. Compute Prediction Error (Residual)
+error_e = current_val - pred_y;
+
+% 3. Backward Pass: Normalized LMS Adaptation (Prevents overflow/instability)
+% Small epsilon to prevent division by zero when signal is quiet
+eps_val = 1e-6; 
+norm_factor = sum(x_history.^2) + eps_val;
+
+% Update weights and bias safely
+w_next = w + (mu * error_e * x_history) / norm_factor;
+b_next = b + (mu * error_e);
+end</pre></TD>
+</TR>
+</TABLE>
+<TABLE><TR class="h"><th>Variable Name</th><th>Type</th><th>Sim Min</th><th>Sim Max</th><th>Static Min</th><th>Static Max</th><th>Whole Number</th><th>ProposedType <BR /> (Best For WL = 14)</th></TR><TR class="a">
+<TD class="left">b</TD><TD class="left">double</TD><TD class="right">-1.4915152973778023</TD><TD class="right">1.1889142130632389</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">No</TD><TD class="left">numerictype(1, 14, 12)</TD></TR>
+<TR class="b">
+<TD class="left">b_next</TD><TD class="left">double</TD><TD class="right">-1.4915152973778023</TD><TD class="right">1.1889142130632389</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">No</TD><TD class="left">numerictype(1, 14, 12)</TD></TR>
+<TR class="a">
+<TD class="left">current_val</TD><TD class="left">double</TD><TD class="right">-1</TD><TD class="right">0.9980392156862745</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">No</TD><TD class="left">numerictype(1, 14, 13)</TD></TR>
+<TR class="b">
+<TD class="left">eps_val</TD><TD class="left">double</TD><TD class="right">1e-06</TD><TD class="right">1e-06</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">No</TD><TD class="left">numerictype(0, 14, 33)</TD></TR>
+<TR class="a">
+<TD class="left">error_e</TD><TD class="left">double</TD><TD class="right">-1.4767455906011988</TD><TD class="right">0.8519042916031286</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">No</TD><TD class="left">numerictype(1, 14, 12)</TD></TR>
+<TR class="b">
+<TD class="left">i</TD><TD class="left">double</TD><TD class="right">1</TD><TD class="right">4</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 3, 0)</TD></TR>
+<TR class="a">
+<TD class="left">mu</TD><TD class="left">double</TD><TD class="right">0.5</TD><TD class="right">0.5</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">No</TD><TD class="left">numerictype(0, 14, 14)</TD></TR>
+<TR class="b">
+<TD class="left">norm_factor</TD><TD class="left">double</TD><TD class="right">1e-06</TD><TD class="right">3.402721107650904</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">No</TD><TD class="left">numerictype(0, 14, 12)</TD></TR>
+<TR class="a">
+<TD class="left">pred_y</TD><TD class="left">double</TD><TD class="right">-2.6333643551192214</TD><TD class="right">2.5026993115025777</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">No</TD><TD class="left">numerictype(1, 14, 11)</TD></TR>
+<TR class="b">
+<TD class="left">w</TD><TD class="left">double 4 x 1 </TD><TD class="right">-1.921423004818599</TD><TD class="right">6.882099658787492</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">No</TD><TD class="left">numerictype(1, 14, 10)</TD></TR>
+<TR class="a">
+<TD class="left">w_next</TD><TD class="left">double 4 x 1 </TD><TD class="right">-1.921423004818599</TD><TD class="right">6.882099658787492</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">No</TD><TD class="left">numerictype(1, 14, 10)</TD></TR>
+<TR class="b">
+<TD class="left">x_history</TD><TD class="left">double 4 x 1 </TD><TD class="right">-1</TD><TD class="right">0.9980392156862745</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">No</TD><TD class="left">numerictype(1, 14, 13)</TD></TR>
+</TABLE>
+
+</body>
+</html>

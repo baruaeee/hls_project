@@ -1,0 +1,210 @@
+<!DOCTYPE HTML>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>Fixed-Point Report for axi_golomb_rice_unpack_bitserial_fixpt</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style>
+	body { font-family: monospace; }
+	h2 { font-family: Arial, Helvetica, sans-serif; color: #990000; margin-top: 50px; }
+	table,th,td { border: 1px solid black; }
+	table { margin-top: 30px; }
+	th { align: center; font-weight: bold; }
+	tr.h { background-color: #99CCFF; }
+	tr.a { background-color: #EEEEFF; }
+	tr.b { background-color: #FFFFFF; }
+	tr.c { background-color: #FFA500; }
+	tr.a td, tr.b td { border-style: none; }
+	td.left { text-align: left; }
+	td.right { text-align: right; }
+	td.center { text-align: center; }
+	td.bold { font-weight: bold; }
+	pre { padding: 0px; margin: 0px; }
+	span { font-style: italic; }
+</style>
+</head>
+<body>
+<h3>Generated on  2026-12-20 23:14:53</h3>
+<p>The following table shows fixed point instrumentation results</p>
+<h2>Fixed-Point Report <span>axi_golomb_rice_unpack_bitserial_fixpt<span></h2>
+<pre>function [u_rec, u_valid, tready_out, saw_tlast] = ...
+    axi_golomb_rice_unpack_bitserial_fixpt(tdata_in, tvalid_in, tlast_in, k_in, reset)
+fm = get_fimath();
+
+coder.hdl.literaltext("#pragma HLS PIPELINE II=1");
+
+persistent bit_buf avail_bits last_flag
+persistent state q_cnt r_shift bit_idx k_latch
+
+S_Q   = fi(uint8(0), 0, 1, 0, fm);
+S_R   = fi(uint8(1), 0, 1, 0, fm);
+S_ESC = fi(uint8(2), 0, 2, 0, fm);
+
+if isempty(bit_buf) || logical(reset)
+    bit_buf    = fi(uint64(0), 0, 64, 0, fm);
+    avail_bits = fi(uint8(0), 0, 6, 0, fm);
+    last_flag  = false;
+    state      = fi(S_Q, 0, 2, 0, fm);
+    q_cnt      = fi(uint8(0), 0, 4, 0, fm);
+    r_shift    = fi(uint16(0), 0, 11, 0, fm);
+    bit_idx    = fi(uint8(0), 0, 4, 0, fm);
+    k_latch    = fi(uint8(0), 0, 4, 0, fm);
+end
+
+buf_n   = fi(bit_buf, 0, 64, 0, fm);
+avail_n = fi(avail_bits, 0, 6, 0, fm);
+last_n  = last_flag;
+state_n = fi(state, 0, 2, 0, fm);
+q_n     = fi(q_cnt, 0, 4, 0, fm);
+r_n     = fi(r_shift, 0, 11, 0, fm);
+idx_n   = fi(bit_idx, 0, 4, 0, fm);
+k_n     = fi(k_latch, 0, 4, 0, fm);
+u_n     = fi(uint16(0), 0, 11, 0, fm);
+vld_n   = false;
+
+if avail_n &gt; uint8(0)
+    cur_bit = fi(fi_bitand(bitshift(buf_n, -int32(63)), uint64(1)), 0, 1, 0, fm);
+    buf_n(:)   = bitshift(buf_n, 1);
+    avail_n(:) = avail_n - uint8(1);
+
+    if state == S_Q
+        if cur_bit == uint64(0)
+            q_n(:) = q_cnt + uint8(1);
+            if q_n &gt; uint8(15)
+                %F2F: No information found for converting the following block of code
+                %F2F: Start block
+                q_n(:) = uint8(15);
+                %F2F: End block
+            end
+        else
+            if q_cnt &gt;= uint8(15)
+                state_n(:) = S_ESC;
+                idx_n(:)   = uint8(0);
+                r_n(:)     = uint16(0);
+            else
+                k_n(:)     = fi_bitand(uint8(k_in), uint8(15));
+                state_n(:) = S_R;
+                idx_n(:)   = uint8(0);
+                r_n(:)     = uint16(0);
+            end
+        end
+
+    elseif state == S_R
+        r_n(:) = fi_bitor(bitshift(r_shift, 1), uint16(cur_bit));
+        if bit_idx + uint8(1) &gt;= k_latch
+            u_n(:)     = fi_bitor(bitshift(uint16(q_cnt), int32(k_latch)), r_n);
+            vld_n(:)   = true;
+            q_n(:)     = uint8(0);
+            state_n(:) = S_Q;
+        else
+            idx_n(:) = bit_idx + uint8(1);
+        end
+
+    elseif state == S_ESC
+        r_n(:) = fi_bitor(bitshift(r_shift, 1), uint16(cur_bit));
+        if bit_idx + uint8(1) &gt;= uint8(11)
+            u_n(:)     = r_n;
+            vld_n(:)   = true;
+            q_n(:)     = uint8(0);
+            state_n(:) = S_Q;
+        else
+            idx_n(:) = bit_idx + uint8(1);
+        end
+    end
+end
+
+% ---- AXI refill ----
+can_accept = (avail_bits &lt;= uint8(32)) &amp;&amp; (~last_flag);
+tready_out = can_accept;
+if logical(tvalid_in) &amp;&amp; can_accept
+    shift_left = fi(int32(32) - int32(avail_n), 0, 6, 0, fm);
+    buf_n(:)   = fi_bitor(buf_n, bitshift(uint64(uint32(tdata_in)), fi_toint(shift_left)));
+    avail_n(:) = avail_n + uint8(32);
+    if logical(tlast_in)
+        last_n(:) = true;
+    end
+end
+
+% ---- Commit ----
+bit_buf(:)    = buf_n;
+avail_bits(:) = avail_n;
+last_flag(:)  = last_n;
+state(:)      = state_n;
+q_cnt(:)      = q_n;
+r_shift(:)    = r_n;
+bit_idx(:)    = idx_n;
+k_latch(:)    = k_n;
+
+% ---- COMBINATIONAL outputs (same cycle as FSM emission) ----
+u_rec     = fi(u_n, 0, 11, 0, fm);
+u_valid   = vld_n;
+saw_tlast = last_flag;
+end</pre><TABLE><TR class="h"><th>Variable Name</th><th>Type</th><th>Sim Min</th><th>Sim Max</th></TR><TR class="a">
+<TD class="left">S_ESC</TD><TD class="left">numerictype(0, 2, 0)</TD><TD class="right">2</TD><TD class="right">2</TD></TR>
+<TR class="b">
+<TD class="left">S_Q</TD><TD class="left">numerictype(0, 1, 0)</TD><TD class="right">0</TD><TD class="right">0</TD></TR>
+<TR class="a">
+<TD class="left">S_R</TD><TD class="left">numerictype(0, 1, 0)</TD><TD class="right">1</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">avail_bits</TD><TD class="left">numerictype(0, 6, 0)</TD><TD class="right">0</TD><TD class="right">63</TD></TR>
+<TR class="a">
+<TD class="left">avail_n</TD><TD class="left">numerictype(0, 6, 0)</TD><TD class="right">0</TD><TD class="right">63</TD></TR>
+<TR class="b">
+<TD class="left">bit_buf</TD><TD class="left">numerictype(0, 64, 0)</TD><TD class="right">0</TD><TD class="right">1.836763159732597e+19</TD></TR>
+<TR class="a">
+<TD class="left">bit_idx</TD><TD class="left">numerictype(0, 4, 0)</TD><TD class="right">0</TD><TD class="right">10</TD></TR>
+<TR class="b">
+<TD class="left">buf_n</TD><TD class="left">numerictype(0, 64, 0)</TD><TD class="right">0</TD><TD class="right">1.836763159732597e+19</TD></TR>
+<TR class="a">
+<TD class="left">can_accept</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">cur_bit</TD><TD class="left">numerictype(0, 1, 0)</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">idx_n</TD><TD class="left">numerictype(0, 4, 0)</TD><TD class="right">0</TD><TD class="right">10</TD></TR>
+<TR class="b">
+<TD class="left">k_in</TD><TD class="left">numerictype(0, 4, 0)</TD><TD class="right">2</TD><TD class="right">8</TD></TR>
+<TR class="a">
+<TD class="left">k_latch</TD><TD class="left">numerictype(0, 4, 0)</TD><TD class="right">0</TD><TD class="right">8</TD></TR>
+<TR class="b">
+<TD class="left">k_n</TD><TD class="left">numerictype(0, 4, 0)</TD><TD class="right">0</TD><TD class="right">8</TD></TR>
+<TR class="a">
+<TD class="left">last_flag</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">last_n</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">q_cnt</TD><TD class="left">numerictype(0, 4, 0)</TD><TD class="right">0</TD><TD class="right">15</TD></TR>
+<TR class="b">
+<TD class="left">q_n</TD><TD class="left">numerictype(0, 4, 0)</TD><TD class="right">0</TD><TD class="right">15</TD></TR>
+<TR class="a">
+<TD class="left">r_n</TD><TD class="left">numerictype(0, 11, 0)</TD><TD class="right">0</TD><TD class="right">532</TD></TR>
+<TR class="b">
+<TD class="left">r_shift</TD><TD class="left">numerictype(0, 11, 0)</TD><TD class="right">0</TD><TD class="right">532</TD></TR>
+<TR class="a">
+<TD class="left">reset</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">saw_tlast</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">shift_left</TD><TD class="left">numerictype(0, 6, 0)</TD><TD class="right">1</TD><TD class="right">32</TD></TR>
+<TR class="b">
+<TD class="left">state</TD><TD class="left">numerictype(0, 2, 0)</TD><TD class="right">0</TD><TD class="right">2</TD></TR>
+<TR class="a">
+<TD class="left">state_n</TD><TD class="left">numerictype(0, 2, 0)</TD><TD class="right">0</TD><TD class="right">2</TD></TR>
+<TR class="b">
+<TD class="left">tdata_in</TD><TD class="left">numerictype(0, 32, 0)</TD><TD class="right">0</TD><TD class="right">4107993924</TD></TR>
+<TR class="a">
+<TD class="left">tlast_in</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">tready_out</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">tvalid_in</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">u_n</TD><TD class="left">numerictype(0, 11, 0)</TD><TD class="right">0</TD><TD class="right">648</TD></TR>
+<TR class="a">
+<TD class="left">u_rec</TD><TD class="left">numerictype(0, 11, 0)</TD><TD class="right">0</TD><TD class="right">648</TD></TR>
+<TR class="b">
+<TD class="left">u_valid</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">vld_n</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+</TABLE>
+
+</body>
+</html>

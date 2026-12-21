@@ -1,0 +1,4 @@
+
+Warnings: 
+
+File: /MATLAB Drive/Dat_Comp_Decomp/Comp-Decomp-reverse-test/AXI_Encoder_decoder/AXI-UnPacker/v7_modular/bit_feeder_stage1.m, line : 21, column : 18. Expression 'shl_cons = avail_u8' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.

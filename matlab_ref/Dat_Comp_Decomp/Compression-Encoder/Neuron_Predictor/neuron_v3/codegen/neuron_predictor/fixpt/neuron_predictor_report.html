@@ -1,0 +1,110 @@
+<!DOCTYPE HTML>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>Fixed-Point Report for neuron_predictor</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style>
+	body { font-family: monospace; }
+	h2 { font-family: Arial, Helvetica, sans-serif; color: #990000; margin-top: 50px; }
+	table,th,td { border: 1px solid black; }
+	table { margin-top: 30px; }
+	th { align: center; font-weight: bold; }
+	tr.h { background-color: #99CCFF; }
+	tr.a { background-color: #EEEEFF; }
+	tr.b { background-color: #FFFFFF; }
+	tr.c { background-color: #FFA500; }
+	tr.a td, tr.b td { border-style: none; }
+	td.left { text-align: left; }
+	td.right { text-align: right; }
+	td.center { text-align: center; }
+	td.bold { font-weight: bold; }
+	pre { padding: 0px; margin: 0px; }
+	span { font-style: italic; }
+	.code, .code tr, .code th, .code td { border: none; border-collapse: collapse; }
+	.padd { padding-left: 5px; }
+	td.cov, th.cov { width: 50px; height: 20px; text-align: center; font-weight: bold; border-right: 2px solid black; cell-spacing: 0px; }
+	td.cov { vertical-align: top; }
+	td.black { color: #000000; font-weight: bold; padding-top: 4px; }
+	td.white { color: #FFFFFF; font-weight: bold; padding-top: 4px; }
+	.code th { font-weight: bold; border-bottom: 2px solid black; }
+</style>
+</head>
+<body>
+<h3>Generated on  2026-11-16 22:46:33</h3>
+<p>The following table shows fixed point instrumentation results</p>
+<h2>Fixed-Point Report <span>neuron_predictor<span></h2>
+<TABLE class="code">
+<TR>
+<TH class="cov padd">Simulation Coverage</TH>
+<TH>Code</TH>
+</TR>
+<TR>
+<TD class="cov white" style="background-color: rgb(5,112,9);">100%</TD>
+<TD class="padd"><pre>function [residual, predicted] = neuron_predictor(x_in, reset)
+% NEURON_PREDICTOR Floating-point model compatible with HDL Coder Fixed-Point Conversion.
+
+% --- Hardware Constants ---
+NUM_TAPS = 4;
+MU = 2^-22; % Power-of-two learning rate (synthesizes as a pure bit-shift)
+
+% --- Persistent State Variables (Initialized as double for range analysis) ---
+persistent x_hist;
+persistent w;
+persistent b;
+
+</pre></TD>
+</TR>
+<TR>
+<TD class="cov black" style="background-color: rgb(255,160,118);">Once</TD>
+<TD class="padd"><pre>if isempty(x_hist) || reset
+    x_hist = repmat(double(x_in), NUM_TAPS, 1);
+    w = [1.0; 0.0; 0.0; 0.0];
+    b = 0.0;
+end</pre></TD>
+</TR>
+<TR>
+<TD class="cov white" style="background-color: rgb(5,112,9);">100%</TD>
+<TD class="padd"><pre>
+
+% --- HDL Synthesis Pragmas ---
+coder.hdl.literaltext("#pragma HLS ARRAY_PARTITION variable=x_hist complete dim=1");
+coder.hdl.literaltext("#pragma HLS ARRAY_PARTITION variable=w complete dim=1");
+coder.hdl.literaltext("#pragma HLS PIPELINE II=1");
+
+% --- 1. Forward Pass (Prediction) ---
+predicted = b + sum(x_hist .* w);
+
+% --- 2. Compute Residual Error ---
+residual = double(x_in) - predicted;
+
+% --- 3. Adaptive Weight &amp; Bias Update ---
+b = b + (residual * MU);
+w = w + (residual * x_hist * MU);
+
+% --- 4. Update Delay Line ---
+x_hist = [double(x_in); x_hist(1:end-1)];
+end</pre></TD>
+</TR>
+</TABLE>
+<TABLE><TR class="h"><th>Variable Name</th><th>Type</th><th>Sim Min</th><th>Sim Max</th><th>Static Min</th><th>Static Max</th><th>Whole Number</th><th>ProposedType <BR /> (Best For WL = 14)</th></TR><TR class="a">
+<TD class="left">MU</TD><TD class="left">double</TD><TD class="right">2.384185791015625e-07</TD><TD class="right">2.384185791015625e-07</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">No</TD><TD class="left">numerictype(0, 14, 35)</TD></TR>
+<TR class="b">
+<TD class="left">NUM_TAPS</TD><TD class="left">double</TD><TD class="right">4</TD><TD class="right">4</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 3, 0)</TD></TR>
+<TR class="a">
+<TD class="left">b</TD><TD class="left">double</TD><TD class="right">-0.00016567509217478286</TD><TD class="right">0.00020832575677123976</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">No</TD><TD class="left">numerictype(1, 14, 25)</TD></TR>
+<TR class="b">
+<TD class="left">predicted</TD><TD class="left">double</TD><TD class="right">-1018.5546775274081</TD><TD class="right">1059.278702180577</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">No</TD><TD class="left">numerictype(1, 14, 2)</TD></TR>
+<TR class="a">
+<TD class="left">reset</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="b">
+<TD class="left">residual</TD><TD class="left">double</TD><TD class="right">-237.41508731505087</TD><TD class="right">323.56107473373413</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">No</TD><TD class="left">numerictype(1, 14, 4)</TD></TR>
+<TR class="a">
+<TD class="left">w</TD><TD class="left">double 4 x 1 </TD><TD class="right">-0.29451712937519825</TD><TD class="right">1.215968195919245</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">No</TD><TD class="left">numerictype(1, 14, 12)</TD></TR>
+<TR class="b">
+<TD class="left">x_hist</TD><TD class="left">double 4 x 1 </TD><TD class="right">-1020</TD><TD class="right">1018</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(1, 11, 0)</TD></TR>
+<TR class="a">
+<TD class="left">x_in</TD><TD class="left">int32</TD><TD class="right">-1020</TD><TD class="right">1018</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(1, 11, 0)</TD></TR>
+</TABLE>
+
+</body>
+</html>

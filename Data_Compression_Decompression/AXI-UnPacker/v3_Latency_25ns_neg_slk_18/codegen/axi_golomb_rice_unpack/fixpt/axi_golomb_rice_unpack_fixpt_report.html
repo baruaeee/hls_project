@@ -1,0 +1,262 @@
+<!DOCTYPE HTML>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>Fixed-Point Report for axi_golomb_rice_unpack_fixpt</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style>
+	body { font-family: monospace; }
+	h2 { font-family: Arial, Helvetica, sans-serif; color: #990000; margin-top: 50px; }
+	table,th,td { border: 1px solid black; }
+	table { margin-top: 30px; }
+	th { align: center; font-weight: bold; }
+	tr.h { background-color: #99CCFF; }
+	tr.a { background-color: #EEEEFF; }
+	tr.b { background-color: #FFFFFF; }
+	tr.c { background-color: #FFA500; }
+	tr.a td, tr.b td { border-style: none; }
+	td.left { text-align: left; }
+	td.right { text-align: right; }
+	td.center { text-align: center; }
+	td.bold { font-weight: bold; }
+	pre { padding: 0px; margin: 0px; }
+	span { font-style: italic; }
+</style>
+</head>
+<body>
+<h3>Generated on  2026-12-06 01:54:01</h3>
+<p>The following table shows fixed point instrumentation results</p>
+<h2>Fixed-Point Report <span>axi_golomb_rice_unpack_fixpt<span></h2>
+<pre>function [q_out, r_out, u_esc_out, is_escape_out, valid_out, last_out, tready_out] = ...
+    axi_golomb_rice_unpack_fixpt(tdata_in, tvalid_in, tlast_in, k_in, reset_rsvd)
+%#codegen
+% Restructured Golomb-Rice unpacker with loop-free top-15-bit leading-zero scan.
+
+    fm = get_fimath();
+
+    Q_MAX = fi(uint8(15), 0, 4, 0, fm);
+
+    persistent bit_buf avail_bits saw_tlast
+    if isempty(bit_buf) || reset_rsvd
+        bit_buf    = fi(uint64(0), 0, 64, 0, fm);
+        avail_bits = fi(uint8(0), 0, 6, 0, fm);
+        saw_tlast  = false;
+    end
+
+    q_out         = fi(uint8(0), 0, 4, 0, fm);
+    r_out         = fi(uint8(0), 0, 8, 0, fm);
+    u_esc_out     = fi(uint16(0), 0, 11, 0, fm);
+    is_escape_out = false;
+    valid_out     = false;
+    last_out      = false;
+
+    can_accept = (avail_bits &lt;= uint8(32));
+    tready_out = can_accept;
+
+    buf_next   = fi(bit_buf, 0, 64, 0, fm);
+    avail_next = fi(avail_bits, 0, 7, 0, fm);
+    last_next  = saw_tlast;
+
+    % 1. Merge incoming 32-bit word into MSB-aligned buffer when space allows
+    if tvalid_in &amp;&amp; can_accept
+        shift_left = fi(int32(32) - int32(avail_next), 0, 6, 0, fm);
+        buf_next(:)   = fi_bitor(buf_next, bitshift(uint64(tdata_in), fi_toint(shift_left)));
+        avail_next(:) = avail_next + uint8(32);
+        if tlast_in
+            last_next(:) = true;
+        end
+    end
+
+    % 2. Flat top-15-bit scan (bits 63 down to 49) without a loop
+    if avail_next &gt; uint8(0)
+        if avail_next &gt; Q_MAX
+            max_scan = fi(Q_MAX, 0, 4, 0, fm);
+        else
+            %F2F: No information found for converting the following block of code
+            %F2F: Start block
+            max_scan = fi(avail_next, 0, 4, 0, fm);
+            %F2F: End block
+        end
+
+        % Extract top 15 bits (bits 63:49) into bits 14:0 as uint16 (0..32767)
+        top15 = fi(uint16(fi_bitand(bitshift(buf_next, -49), uint64(32767))), 0, 15, 0, fm);
+
+        % Find first '1' from MSB (bit 14 -&gt; q=0) down to LSB (bit 0 -&gt; q=14)
+        found_one = false;
+        q_cnt     = fi(max_scan, 0, 4, 0, fm);
+
+        if (max_scan &gt;= uint8(1)) &amp;&amp; (fi_bitand(top15, uint16(16384)) ~= uint16(0))
+            q_cnt(:) = uint8(0); found_one(:) = true;
+        elseif (max_scan &gt;= uint8(2)) &amp;&amp; (fi_bitand(top15, uint16(8192)) ~= uint16(0))
+            q_cnt(:) = uint8(1); found_one(:) = true;
+        elseif (max_scan &gt;= uint8(3)) &amp;&amp; (fi_bitand(top15, uint16(4096)) ~= uint16(0))
+            q_cnt(:) = uint8(2); found_one(:) = true;
+        elseif (max_scan &gt;= uint8(4)) &amp;&amp; (fi_bitand(top15, uint16(2048)) ~= uint16(0))
+            q_cnt(:) = uint8(3); found_one(:) = true;
+        elseif (max_scan &gt;= uint8(5)) &amp;&amp; (fi_bitand(top15, uint16(1024)) ~= uint16(0))
+            q_cnt(:) = uint8(4); found_one(:) = true;
+        elseif (max_scan &gt;= uint8(6)) &amp;&amp; (fi_bitand(top15, uint16(512)) ~= uint16(0))
+            q_cnt(:) = uint8(5); found_one(:) = true;
+        elseif (max_scan &gt;= uint8(7)) &amp;&amp; (fi_bitand(top15, uint16(256)) ~= uint16(0))
+            q_cnt(:) = uint8(6); found_one(:) = true;
+        elseif (max_scan &gt;= uint8(8)) &amp;&amp; (fi_bitand(top15, uint16(128)) ~= uint16(0))
+            q_cnt(:) = uint8(7); found_one(:) = true;
+        elseif (max_scan &gt;= uint8(9)) &amp;&amp; (fi_bitand(top15, uint16(64)) ~= uint16(0))
+            q_cnt(:) = uint8(8); found_one(:) = true;
+        elseif (max_scan &gt;= uint8(10)) &amp;&amp; (fi_bitand(top15, uint16(32)) ~= uint16(0))
+            %F2F: No information found for converting the following block of code
+            %F2F: Start block
+            q_cnt(:) = uint8(9); found_one(:) = true;
+%F2F: End block
+
+        elseif (max_scan &gt;= uint8(11)) &amp;&amp; (fi_bitand(top15, uint16(16)) ~= uint16(0))
+            q_cnt(:) = uint8(10); found_one(:) = true;
+        elseif (max_scan &gt;= uint8(12)) &amp;&amp; (fi_bitand(top15, uint16(8)) ~= uint16(0))
+            %F2F: No information found for converting the following block of code
+            %F2F: Start block
+            q_cnt(:) = uint8(11); found_one(:) = true;
+%F2F: End block
+
+        elseif (max_scan &gt;= uint8(13)) &amp;&amp; (fi_bitand(top15, uint16(4)) ~= uint16(0))
+            %F2F: No information found for converting the following block of code
+            %F2F: Start block
+            q_cnt(:) = uint8(12); found_one(:) = true;
+%F2F: End block
+
+        elseif (max_scan &gt;= uint8(14)) &amp;&amp; (fi_bitand(top15, uint16(2)) ~= uint16(0))
+            %F2F: No information found for converting the following block of code
+            %F2F: Start block
+            q_cnt(:) = uint8(13); found_one(:) = true;
+%F2F: End block
+
+        elseif (max_scan &gt;= uint8(15)) &amp;&amp; (fi_bitand(top15, uint16(1)) ~= uint16(0))
+            %F2F: No information found for converting the following block of code
+            %F2F: Start block
+            q_cnt(:) = uint8(14); found_one(:) = true;
+%F2F: End block
+
+        end
+
+        % 3. Escape decode (15 zeros + '1' stop bit at bit 48 + 11-bit u at bits 47:37 = 27 bits)
+        if (q_cnt == Q_MAX) &amp;&amp; (~found_one)
+            if avail_next &gt;= uint8(27)
+                stop_bit = fi_bitand(bitshift(buf_next, -48), uint64(1)) ~= uint64(0);
+                if stop_bit
+                    raw_11        = fi(fi_bitand(bitshift(buf_next, -37), uint64(2047)), 0, 10, 0, fm);
+                    q_out(:)         = Q_MAX;
+                    r_out(:)         = uint8(0);
+                    u_esc_out(:)     = uint16(raw_11);
+                    is_escape_out(:) = true;
+                    valid_out(:)     = true;
+
+                    buf_next(:)   = bitshift(buf_next, 27);
+                    avail_next(:) = avail_next - uint8(27);
+                end
+            end
+        elseif found_one
+            k_u8     = fi(fi_bitand(uint8(k_in), uint8(15)), 0, 4, 0, fm);
+            req_bits = fi(q_cnt + uint8(1) + k_u8, 0, 5, 0, fm);
+            if avail_next &gt;= req_bits
+                rem_val = fi(uint8(0), 0, 8, 0, fm);
+                if k_u8 &gt; uint8(0)
+                    rem_shift = fi(int32(64) - int32(req_bits), 0, 6, 0, fm);
+                    rem_mask  = fi(bitshift(uint64(1), int32(k_u8)) - uint64(1), 0, 8, 0, fm);
+                    rem_val(:)   = uint8(fi_bitand(bitshift(buf_next, fi_toint(fi_uminus(rem_shift))), rem_mask));
+                end
+                q_out(:)         = q_cnt;
+                r_out(:)         = rem_val;
+                u_esc_out(:)     = uint16(0);
+                is_escape_out(:) = false;
+                valid_out(:)     = true;
+
+                buf_next(:)   = bitshift(buf_next, int32(req_bits));
+                avail_next(:) = avail_next - req_bits;
+            end
+        end
+    end
+
+    % 4. Flush / last_out when tlast seen and no full codeword can complete
+    if last_next &amp;&amp; (~valid_out)
+        k_u8           = fi(fi_bitand(uint8(k_in), uint8(15)), 0, 4, 0, fm);
+        top_bit_is_one = fi_bitand(bitshift(buf_next, -63), uint64(1)) ~= uint64(0);
+        if (avail_next &lt; uint8(1)) || (top_bit_is_one &amp;&amp; (avail_next &lt; (uint8(1) + k_u8)))
+            %F2F: No information found for converting the following block of code
+            %F2F: Start block
+            last_out(:)  = true;
+            last_next(:) = false;
+            %F2F: End block
+        end
+    end
+
+    bit_buf(:)    = buf_next;
+    avail_bits(:) = avail_next;
+    saw_tlast(:)  = last_next;
+end</pre><TABLE><TR class="h"><th>Variable Name</th><th>Type</th><th>Sim Min</th><th>Sim Max</th></TR><TR class="a">
+<TD class="left">Q_MAX</TD><TD class="left">numerictype(0, 4, 0)</TD><TD class="right">15</TD><TD class="right">15</TD></TR>
+<TR class="b">
+<TD class="left">avail_bits</TD><TD class="left">numerictype(0, 6, 0)</TD><TD class="right">0</TD><TD class="right">59</TD></TR>
+<TR class="a">
+<TD class="left">avail_next</TD><TD class="left">numerictype(0, 7, 0)</TD><TD class="right">0</TD><TD class="right">64</TD></TR>
+<TR class="b">
+<TD class="left">bit_buf</TD><TD class="left">numerictype(0, 64, 0)</TD><TD class="right">0</TD><TD class="right">1.809425237016576e+19</TD></TR>
+<TR class="a">
+<TD class="left">buf_next</TD><TD class="left">numerictype(0, 64, 0)</TD><TD class="right">0</TD><TD class="right">1.809425237016576e+19</TD></TR>
+<TR class="b">
+<TD class="left">can_accept</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">found_one</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">is_escape_out</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">k_in</TD><TD class="left">numerictype(0, 4, 0)</TD><TD class="right">0</TD><TD class="right">8</TD></TR>
+<TR class="b">
+<TD class="left">k_u8</TD><TD class="left">numerictype(0, 4, 0)</TD><TD class="right">0</TD><TD class="right">8</TD></TR>
+<TR class="a">
+<TD class="left">last_next</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">last_out</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">0</TD></TR>
+<TR class="a">
+<TD class="left">max_scan</TD><TD class="left">numerictype(0, 4, 0)</TD><TD class="right">15</TD><TD class="right">15</TD></TR>
+<TR class="b">
+<TD class="left">q_cnt</TD><TD class="left">numerictype(0, 4, 0)</TD><TD class="right">0</TD><TD class="right">15</TD></TR>
+<TR class="a">
+<TD class="left">q_out</TD><TD class="left">numerictype(0, 4, 0)</TD><TD class="right">0</TD><TD class="right">15</TD></TR>
+<TR class="b">
+<TD class="left">r_out</TD><TD class="left">numerictype(0, 8, 0)</TD><TD class="right">0</TD><TD class="right">241</TD></TR>
+<TR class="a">
+<TD class="left">raw_11</TD><TD class="left">numerictype(0, 10, 0)</TD><TD class="right">532</TD><TD class="right">532</TD></TR>
+<TR class="b">
+<TD class="left">rem_mask</TD><TD class="left">numerictype(0, 8, 0)</TD><TD class="right">3</TD><TD class="right">255</TD></TR>
+<TR class="a">
+<TD class="left">rem_shift</TD><TD class="left">numerictype(0, 6, 0)</TD><TD class="right">47</TD><TD class="right">60</TD></TR>
+<TR class="b">
+<TD class="left">rem_val</TD><TD class="left">numerictype(0, 8, 0)</TD><TD class="right">0</TD><TD class="right">241</TD></TR>
+<TR class="a">
+<TD class="left">req_bits</TD><TD class="left">numerictype(0, 5, 0)</TD><TD class="right">4</TD><TD class="right">17</TD></TR>
+<TR class="b">
+<TD class="left">reset_rsvd</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">saw_tlast</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">shift_left</TD><TD class="left">numerictype(0, 6, 0)</TD><TD class="right">0</TD><TD class="right">32</TD></TR>
+<TR class="a">
+<TD class="left">stop_bit</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">tdata_in</TD><TD class="left">numerictype(0, 32, 0)</TD><TD class="right">0</TD><TD class="right">4107993924</TD></TR>
+<TR class="a">
+<TD class="left">tlast_in</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">top15</TD><TD class="left">numerictype(0, 15, 0)</TD><TD class="right">0</TD><TD class="right">32141</TD></TR>
+<TR class="a">
+<TD class="left">top_bit_is_one</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">0</TD></TR>
+<TR class="b">
+<TD class="left">tready_out</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">tvalid_in</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">u_esc_out</TD><TD class="left">numerictype(0, 11, 0)</TD><TD class="right">0</TD><TD class="right">532</TD></TR>
+<TR class="a">
+<TD class="left">valid_out</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+</TABLE>
+
+</body>
+</html>

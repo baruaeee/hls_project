@@ -1,0 +1,4 @@
+
+Warnings: 
+
+File: /MATLAB Drive/Dat_Comp_Decomp/Comp-Decomp-reverse-test/AXI_Encoder_decoder/AXI-UnPacker/V12/lzc_tree15.m, line : 6, column : 11. Expression 'b(15) = false;' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.

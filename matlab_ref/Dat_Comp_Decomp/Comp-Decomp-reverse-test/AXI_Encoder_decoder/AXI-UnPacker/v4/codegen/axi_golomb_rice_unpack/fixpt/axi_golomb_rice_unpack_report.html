@@ -1,0 +1,301 @@
+<!DOCTYPE HTML>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>Fixed-Point Report for axi_golomb_rice_unpack</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style>
+	body { font-family: monospace; }
+	h2 { font-family: Arial, Helvetica, sans-serif; color: #990000; margin-top: 50px; }
+	table,th,td { border: 1px solid black; }
+	table { margin-top: 30px; }
+	th { align: center; font-weight: bold; }
+	tr.h { background-color: #99CCFF; }
+	tr.a { background-color: #EEEEFF; }
+	tr.b { background-color: #FFFFFF; }
+	tr.c { background-color: #FFA500; }
+	tr.a td, tr.b td { border-style: none; }
+	td.left { text-align: left; }
+	td.right { text-align: right; }
+	td.center { text-align: center; }
+	td.bold { font-weight: bold; }
+	pre { padding: 0px; margin: 0px; }
+	span { font-style: italic; }
+	.code, .code tr, .code th, .code td { border: none; border-collapse: collapse; }
+	.padd { padding-left: 5px; }
+	td.cov, th.cov { width: 50px; height: 20px; text-align: center; font-weight: bold; border-right: 2px solid black; cell-spacing: 0px; }
+	td.cov { vertical-align: top; }
+	td.black { color: #000000; font-weight: bold; padding-top: 4px; }
+	td.white { color: #FFFFFF; font-weight: bold; padding-top: 4px; }
+	.code th { font-weight: bold; border-bottom: 2px solid black; }
+</style>
+</head>
+<body>
+<h3>Generated on  2026-12-06 13:37:50</h3>
+<p>The following table shows fixed point instrumentation results</p>
+<h2>Fixed-Point Report <span>axi_golomb_rice_unpack<span></h2>
+<TABLE class="code">
+<TR>
+<TH class="cov padd">Simulation Coverage</TH>
+<TH>Code</TH>
+</TR>
+<TR>
+<TD class="cov white" style="background-color: rgb(5,112,9);">100%</TD>
+<TD class="padd"><pre>function [q_out, r_out, u_esc_out, is_escape_out, valid_out, last_out, tready_out] = ...
+    axi_golomb_rice_unpack(tdata_in, tvalid_in, tlast_in, k_in, reset_rsvd)
+%#codegen
+% Golomb-Rice unpacker with direct bit-slice extraction and narrow remainder logic.
+
+    Q_MAX = uint8(15);
+
+    persistent bit_buf avail_bits saw_tlast
+</pre></TD>
+</TR>
+<TR>
+<TD class="cov black" style="background-color: rgb(255,160,118);">Once</TD>
+<TD class="padd"><pre>    if isempty(bit_buf) || reset_rsvd
+        bit_buf    = uint64(0);
+        avail_bits = uint8(0);
+        saw_tlast  = false;
+    end</pre></TD>
+</TR>
+<TR>
+<TD class="cov white" style="background-color: rgb(5,112,9);">100%</TD>
+<TD class="padd"><pre>
+
+    q_out         = uint8(0);
+    r_out         = uint8(0);
+    u_esc_out     = uint16(0);
+    is_escape_out = false;
+    valid_out     = false;
+    last_out      = false;
+
+    can_accept = (avail_bits &lt;= uint8(32));
+    tready_out = can_accept;
+
+    buf_next   = bit_buf;
+    avail_next = avail_bits;
+    last_next  = saw_tlast;
+
+    % 1. Merge incoming 32-bit word into MSB-aligned 64-bit buffer
+</pre></TD>
+</TR>
+<TR>
+<TD class="cov black" style="background-color: rgb(233,241,227);">1%</TD>
+<TD class="padd"><pre>    if tvalid_in &amp;&amp; can_accept
+        shift_left = int32(32) - int32(avail_next);
+        word_u64   = uint64(tdata_in);
+        buf_next   = bitor(buf_next, bitshift(word_u64, shift_left));
+        avail_next = avail_next + uint8(32);
+</pre></TD>
+</TR>
+<TR>
+<TD class="cov white" style="background-color: rgb(157,38,35);">0%</TD>
+<TD class="padd"><pre>        if tlast_in
+            last_next = true;
+        end</pre></TD>
+</TR>
+<TR>
+<TD class="cov black" style="background-color: rgb(233,241,227);">1%</TD>
+<TD class="padd"><pre>
+    end</pre></TD>
+</TR>
+<TR>
+<TD class="cov white" style="background-color: rgb(5,112,9);">100%</TD>
+<TD class="padd"><pre>
+
+    % 2. Extract top-15 unary bits (63:49), stop bit (48), and escape field (47:37)
+    if avail_next &gt; uint8(0)
+        if avail_next &gt; Q_MAX
+            max_scan = Q_MAX;
+        else
+            max_scan = avail_next;
+        end
+
+        top15    = uint16(bitand(bitshift(buf_next, -49), uint64(32767)));
+        stop_bit = bitand(bitshift(buf_next, -48), uint64(1)) ~= uint64(0);
+        esc_11   = uint16(bitand(bitshift(buf_next, -37), uint64(2047)));
+
+        found_one = false;
+        q_cnt     = max_scan;
+
+        if (max_scan &gt;= uint8(1))  &amp;&amp; (bitand(top15, uint16(16384)) ~= uint16(0)); q_cnt = uint8(0);  found_one = true;
+        elseif (max_scan &gt;= uint8(2))  &amp;&amp; (bitand(top15, uint16(8192))  ~= uint16(0)); q_cnt = uint8(1);  found_one = true;
+        elseif (max_scan &gt;= uint8(3))  &amp;&amp; (bitand(top15, uint16(4096))  ~= uint16(0)); q_cnt = uint8(2);  found_one = true;
+        elseif (max_scan &gt;= uint8(4))  &amp;&amp; (bitand(top15, uint16(2048))  ~= uint16(0)); q_cnt = uint8(3);  found_one = true;
+        elseif (max_scan &gt;= uint8(5))  &amp;&amp; (bitand(top15, uint16(1024))  ~= uint16(0)); q_cnt = uint8(4);  found_one = true;
+        elseif (max_scan &gt;= uint8(6))  &amp;&amp; (bitand(top15, uint16(512))   ~= uint16(0)); q_cnt = uint8(5);  found_one = true;
+        elseif (max_scan &gt;= uint8(7))  &amp;&amp; (bitand(top15, uint16(256))   ~= uint16(0)); q_cnt = uint8(6);  found_one = true;
+        elseif (max_scan &gt;= uint8(8))  &amp;&amp; (bitand(top15, uint16(128))   ~= uint16(0)); q_cnt = uint8(7);  found_one = true;
+        elseif (max_scan &gt;= uint8(9))  &amp;&amp; (bitand(top15, uint16(64))    ~= uint16(0)); q_cnt = uint8(8);  found_one = true;
+        elseif (max_scan &gt;= uint8(10)) &amp;&amp; (bitand(top15, uint16(32))    ~= uint16(0)); q_cnt = uint8(9);  found_one = true;
+        elseif (max_scan &gt;= uint8(11)) &amp;&amp; (bitand(top15, uint16(16))    ~= uint16(0)); q_cnt = uint8(10); found_one = true;
+        elseif (max_scan &gt;= uint8(12)) &amp;&amp; (bitand(top15, uint16(8))     ~= uint16(0)); q_cnt = uint8(11); found_one = true;
+        elseif (max_scan &gt;= uint8(13)) &amp;&amp; (bitand(top15, uint16(4))     ~= uint16(0)); q_cnt = uint8(12); found_one = true;
+        elseif (max_scan &gt;= uint8(14)) &amp;&amp; (bitand(top15, uint16(2))     ~= uint16(0)); q_cnt = uint8(13); found_one = true;
+        elseif (max_scan &gt;= uint8(15)) &amp;&amp; (bitand(top15, uint16(1))     ~= uint16(0)); q_cnt = uint8(14); found_one = true;
+        end
+
+        % 3. Escape codeword (27 bits) or normal Golomb-Rice codeword (q + 1 + k bits)
+        if (q_cnt == Q_MAX) &amp;&amp; (~found_one)
+            if (avail_next &gt;= uint8(27)) &amp;&amp; stop_bit
+                q_out         = Q_MAX;
+                r_out         = uint8(0);
+                u_esc_out     = esc_11;
+                is_escape_out = true;
+                valid_out     = true;
+
+                buf_next   = bitshift(buf_next, 27);
+                avail_next = avail_next - uint8(27);
+            end
+        elseif found_one
+            k_u8     = bitand(uint8(k_in), uint8(15));
+            req_bits = q_cnt + uint8(1) + k_u8;
+            if avail_next &gt;= req_bits
+                r_out         = extract_remainder_u8(buf_next, req_bits, k_u8);
+                q_out         = q_cnt;
+                u_esc_out     = uint16(0);
+                is_escape_out = false;
+                valid_out     = true;
+
+                buf_next   = bitshift(buf_next, int32(req_bits));
+                avail_next = avail_next - req_bits;
+            end
+        end
+    end
+
+    % 4. Flush / last_out when tlast seen and no full codeword can complete
+</pre></TD>
+</TR>
+<TR>
+<TD class="cov white" style="background-color: rgb(21,121,24);">93%</TD>
+<TD class="padd"><pre>    if last_next &amp;&amp; (~valid_out)
+        k_u8           = bitand(uint8(k_in), uint8(15));
+        top_bit_is_one = bitand(bitshift(buf_next, -63), uint64(1)) ~= uint64(0);
+</pre></TD>
+</TR>
+<TR>
+<TD class="cov white" style="background-color: rgb(157,38,35);">0%</TD>
+<TD class="padd"><pre>        if (avail_next &lt; uint8(1)) || (top_bit_is_one &amp;&amp; (avail_next &lt; (uint8(1) + k_u8)))
+            last_out  = true;
+            last_next = false;
+        end</pre></TD>
+</TR>
+<TR>
+<TD class="cov white" style="background-color: rgb(21,121,24);">93%</TD>
+<TD class="padd"><pre>
+    end</pre></TD>
+</TR>
+<TR>
+<TD class="cov white" style="background-color: rgb(5,112,9);">100%</TD>
+<TD class="padd"><pre>
+
+    bit_buf    = buf_next;
+    avail_bits = avail_next;
+    saw_tlast  = last_next;
+end</pre></TD>
+</TR>
+</TABLE>
+<TABLE><TR class="h"><th>Variable Name</th><th>Type</th><th>Sim Min</th><th>Sim Max</th><th>Static Min</th><th>Static Max</th><th>Whole Number</th><th>ProposedType <BR /> (Best For WL = 14)</th></TR><TR class="a">
+<TD class="left">Q_MAX</TD><TD class="left">uint8</TD><TD class="right">15</TD><TD class="right">15</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 4, 0)</TD></TR>
+<TR class="b">
+<TD class="left">avail_bits</TD><TD class="left">uint8</TD><TD class="right">0</TD><TD class="right">59</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 6, 0)</TD></TR>
+<TR class="a">
+<TD class="left">avail_next</TD><TD class="left">uint8</TD><TD class="right">0</TD><TD class="right">64</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 7, 0)</TD></TR>
+<TR class="b">
+<TD class="left">bit_buf</TD><TD class="left">uint64</TD><TD class="right">0</TD><TD class="right">1.809425237016576e+19</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 64, 0)</TD></TR>
+<TR class="a">
+<TD class="left">buf_next</TD><TD class="left">uint64</TD><TD class="right">0</TD><TD class="right">1.809425237016576e+19</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 64, 0)</TD></TR>
+<TR class="b">
+<TD class="left">can_accept</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="a">
+<TD class="left">esc_11</TD><TD class="left">uint16</TD><TD class="right">0</TD><TD class="right">2033</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 11, 0)</TD></TR>
+<TR class="b">
+<TD class="left">found_one</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="a">
+<TD class="left">is_escape_out</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="b">
+<TD class="left">k_in</TD><TD class="left">uint8</TD><TD class="right">0</TD><TD class="right">8</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 4, 0)</TD></TR>
+<TR class="a">
+<TD class="left">k_u8</TD><TD class="left">uint8</TD><TD class="right">0</TD><TD class="right">8</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 4, 0)</TD></TR>
+<TR class="b">
+<TD class="left">last_next</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="a">
+<TD class="left">last_out</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">0</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="b">
+<TD class="left">max_scan</TD><TD class="left">uint8</TD><TD class="right">15</TD><TD class="right">15</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 4, 0)</TD></TR>
+<TR class="a">
+<TD class="left">q_cnt</TD><TD class="left">uint8</TD><TD class="right">0</TD><TD class="right">15</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 4, 0)</TD></TR>
+<TR class="b">
+<TD class="left">q_out</TD><TD class="left">uint8</TD><TD class="right">0</TD><TD class="right">15</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 4, 0)</TD></TR>
+<TR class="a">
+<TD class="left">r_out</TD><TD class="left">uint8</TD><TD class="right">0</TD><TD class="right">241</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 8, 0)</TD></TR>
+<TR class="b">
+<TD class="left">req_bits</TD><TD class="left">uint8</TD><TD class="right">4</TD><TD class="right">17</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 5, 0)</TD></TR>
+<TR class="a">
+<TD class="left">reset_rsvd</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="b">
+<TD class="left">saw_tlast</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="a">
+<TD class="left">shift_left</TD><TD class="left">int32</TD><TD class="right">0</TD><TD class="right">32</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 6, 0)</TD></TR>
+<TR class="b">
+<TD class="left">stop_bit</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="a">
+<TD class="left">tdata_in</TD><TD class="left">uint32</TD><TD class="right">0</TD><TD class="right">4107993924</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 32, 0)</TD></TR>
+<TR class="b">
+<TD class="left">tlast_in</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="a">
+<TD class="left">top15</TD><TD class="left">uint16</TD><TD class="right">0</TD><TD class="right">32141</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 15, 0)</TD></TR>
+<TR class="b">
+<TD class="left">top_bit_is_one</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">0</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="a">
+<TD class="left">tready_out</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="b">
+<TD class="left">tvalid_in</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="a">
+<TD class="left bold">u_esc_out*</TD><TD class="left">uint16</TD><TD class="right">0</TD><TD class="right">532</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 11, 0)</TD></TR>
+<TR class="b">
+<TD class="left">valid_out</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="a">
+<TD class="left">word_u64</TD><TD class="left">uint64</TD><TD class="right">2097162</TD><TD class="right">4107993924</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 32, 0)</TD></TR>
+</TABLE>
+
+<h2>Fixed-Point Report <span>extract_remainder_u8<span></h2>
+<TABLE class="code">
+<TR>
+<TH class="cov padd">Simulation Coverage</TH>
+<TH>Code</TH>
+</TR>
+<TR>
+<TD class="cov white" style="background-color: rgb(5,112,9);">100%</TD>
+<TD class="padd"><pre>function rem_u8 = extract_remainder_u8(buf_u64, req_bits_u8, k_u8)
+%#codegen
+% Extracts k-bit remainder immediately following (q_cnt + 1) unary bits.
+    rem_u8 = uint8(0);
+    if k_u8 &gt; uint8(0)
+        shift_right = int32(64) - int32(req_bits_u8);
+        shifted_u64 = bitshift(buf_u64, -shift_right);
+        % Remainder is at most 8 bits wide; mask in 16-bit domain before narrowing
+        k_mask_u16  = bitshift(uint16(1), int32(k_u8)) - uint16(1);
+        rem_u8      = uint8(bitand(uint16(bitand(shifted_u64, uint64(255))), k_mask_u16));
+    end
+end</pre></TD>
+</TR>
+</TABLE>
+<TABLE><TR class="h"><th>Variable Name</th><th>Type</th><th>Sim Min</th><th>Sim Max</th><th>Static Min</th><th>Static Max</th><th>Whole Number</th><th>ProposedType <BR /> (Best For WL = 14)</th></TR><TR class="a">
+<TD class="left">buf_u64</TD><TD class="left">uint64</TD><TD class="right">9007242204413952</TD><TD class="right">1.809425237016576e+19</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 64, 0)</TD></TR>
+<TR class="b">
+<TD class="left">k_mask_u16</TD><TD class="left">uint16</TD><TD class="right">3</TD><TD class="right">255</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 8, 0)</TD></TR>
+<TR class="a">
+<TD class="left">k_u8</TD><TD class="left">uint8</TD><TD class="right">2</TD><TD class="right">8</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 4, 0)</TD></TR>
+<TR class="b">
+<TD class="left">rem_u8</TD><TD class="left">uint8</TD><TD class="right">0</TD><TD class="right">241</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 8, 0)</TD></TR>
+<TR class="a">
+<TD class="left">req_bits_u8</TD><TD class="left">uint8</TD><TD class="right">4</TD><TD class="right">17</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 5, 0)</TD></TR>
+<TR class="b">
+<TD class="left">shift_right</TD><TD class="left">int32</TD><TD class="right">47</TD><TD class="right">60</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 6, 0)</TD></TR>
+<TR class="a">
+<TD class="left">shifted_u64</TD><TD class="left">uint64</TD><TD class="right">4</TD><TD class="right">497</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 9, 0)</TD></TR>
+</TABLE>
+
+</body>
+</html>

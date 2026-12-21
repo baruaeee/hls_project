@@ -1,0 +1,4 @@
+
+Warnings: 
+
+File: /MATLAB Drive/Dat_Comp_Decomp/Comp-Decomp-reverse-test/AXI_Encoder_decoder/AXI-UnPacker/V13/axi_golomb_rice_unpack_bitserial.m, line : 43, column : 21. Expression 'q_n = uint8(15)' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.

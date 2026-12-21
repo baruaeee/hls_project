@@ -1,0 +1,204 @@
+<!DOCTYPE HTML>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>Fixed-Point Report for bit_feeder_stage1</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style>
+	body { font-family: monospace; }
+	h2 { font-family: Arial, Helvetica, sans-serif; color: #990000; margin-top: 50px; }
+	table,th,td { border: 1px solid black; }
+	table { margin-top: 30px; }
+	th { align: center; font-weight: bold; }
+	tr.h { background-color: #99CCFF; }
+	tr.a { background-color: #EEEEFF; }
+	tr.b { background-color: #FFFFFF; }
+	tr.c { background-color: #FFA500; }
+	tr.a td, tr.b td { border-style: none; }
+	td.left { text-align: left; }
+	td.right { text-align: right; }
+	td.center { text-align: center; }
+	td.bold { font-weight: bold; }
+	pre { padding: 0px; margin: 0px; }
+	span { font-style: italic; }
+	.code, .code tr, .code th, .code td { border: none; border-collapse: collapse; }
+	.padd { padding-left: 5px; }
+	td.cov, th.cov { width: 50px; height: 20px; text-align: center; font-weight: bold; border-right: 2px solid black; cell-spacing: 0px; }
+	td.cov { vertical-align: top; }
+	td.black { color: #000000; font-weight: bold; padding-top: 4px; }
+	td.white { color: #FFFFFF; font-weight: bold; padding-top: 4px; }
+	.code th { font-weight: bold; border-bottom: 2px solid black; }
+</style>
+</head>
+<body>
+<h3>Generated on  2026-12-17 17:00:21</h3>
+<p>The following table shows fixed point instrumentation results</p>
+<h2>Fixed-Point Report <span>bit_feeder_stage1<span></h2>
+<TABLE class="code">
+<TR>
+<TH class="cov padd">Simulation Coverage</TH>
+<TH>Code</TH>
+</TR>
+<TR>
+<TD class="cov white" style="background-color: rgb(5,112,9);">100%</TD>
+<TD class="padd"><pre>function [msb_window_32, avail_out, tready_out, end_of_stream] = bit_feeder_stage1( ...
+    tdata_in, tvalid_in, tlast_in, consume_bits, consume_valid, reset)
+% BIT_FEEDER_STAGE1 Registered-tready 64-bit MSB-aligned bit feeder for 100 MHz Zynq-7010.
+
+persistent buf64 avail_u8 eof_latched;
+
+</pre></TD>
+</TR>
+<TR>
+<TD class="cov black" style="background-color: rgb(166,203,163);">30%</TD>
+<TD class="padd"><pre>if isempty(buf64) || reset
+    buf64       = uint64(0);
+    avail_u8    = uint8(0);
+    eof_latched = false;
+end</pre></TD>
+</TR>
+<TR>
+<TD class="cov white" style="background-color: rgb(5,112,9);">100%</TD>
+<TD class="padd"><pre>
+
+% Backpressure directly from registered state before this cycle's accept
+can_accept    = (~eof_latched) &amp;&amp; (avail_u8 &lt;= uint8(32));
+tready_out    = can_accept;
+word_accepted = tvalid_in &amp;&amp; can_accept;
+
+req_bits = uint8(consume_bits);
+</pre></TD>
+</TR>
+<TR>
+<TD class="cov black" style="background-color: rgb(166,203,163);">30%</TD>
+<TD class="padd"><pre>if consume_valid &amp;&amp; (req_bits &gt; uint8(0))
+</pre></TD>
+</TR>
+<TR>
+<TD class="cov white" style="background-color: rgb(157,38,35);">0%</TD>
+<TD class="padd"><pre>    if req_bits &gt; avail_u8
+        shl_cons = avail_u8;
+</pre></TD>
+</TR>
+<TR>
+<TD class="cov black" style="background-color: rgb(166,203,163);">30%</TD>
+<TD class="padd"><pre>    else
+        shl_cons = req_bits;
+    end
+else
+    shl_cons = uint8(0);
+end
+
+% Parallel availability branches from registered avail_u8
+rem_no_acc   = avail_u8 - shl_cons;
+rem_with_acc = (avail_u8 + uint8(32)) - shl_cons;
+
+if word_accepted
+    avail_next = rem_with_acc;
+</pre></TD>
+</TR>
+<TR>
+<TD class="cov white" style="background-color: rgb(74,151,75);">70%</TD>
+<TD class="padd"><pre>else
+    avail_next = rem_no_acc;
+end</pre></TD>
+</TR>
+<TR>
+<TD class="cov white" style="background-color: rgb(5,112,9);">100%</TD>
+<TD class="padd"><pre>
+
+% 1. Consume bits via left shift on 64-bit buffer
+buf_after_cons = bitshift(buf64, int32(shl_cons));
+
+% 2. Insert incoming 32-bit word at bit position (32 - rem_no_acc), range 0..32
+eof_next = eof_latched;
+</pre></TD>
+</TR>
+<TR>
+<TD class="cov black" style="background-color: rgb(166,203,163);">30%</TD>
+<TD class="padd"><pre>if word_accepted
+    ins_pos  = uint8(32) - rem_no_acc;
+    w64_pos  = bitshift(uint64(uint32(tdata_in)), int32(ins_pos));
+    buf_next = bitor(buf_after_cons, w64_pos);
+</pre></TD>
+</TR>
+<TR>
+<TD class="cov white" style="background-color: rgb(157,38,35);">0%</TD>
+<TD class="padd"><pre>    if tlast_in
+        eof_next = true;
+    end
+</pre></TD>
+</TR>
+<TR>
+<TD class="cov white" style="background-color: rgb(74,151,75);">70%</TD>
+<TD class="padd"><pre>else
+    buf_next = buf_after_cons;
+end</pre></TD>
+</TR>
+<TR>
+<TD class="cov white" style="background-color: rgb(5,112,9);">100%</TD>
+<TD class="padd"><pre>
+
+buf64       = buf_next;
+avail_u8    = avail_next;
+eof_latched = eof_next;
+
+msb_window_32 = uint32(bitshift(buf64, -32));
+avail_out     = avail_u8;
+end_of_stream = eof_latched &amp;&amp; (avail_u8 == uint8(0));
+end</pre></TD>
+</TR>
+</TABLE>
+<TABLE><TR class="h"><th>Variable Name</th><th>Type</th><th>Sim Min</th><th>Sim Max</th><th>Static Min</th><th>Static Max</th><th>Whole Number</th><th>ProposedType <BR /> (Best For WL = 14)</th></TR><TR class="a">
+<TD class="left">avail_next</TD><TD class="left">uint8</TD><TD class="right">0</TD><TD class="right">64</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 7, 0)</TD></TR>
+<TR class="b">
+<TD class="left">avail_out</TD><TD class="left">uint8</TD><TD class="right">0</TD><TD class="right">64</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 7, 0)</TD></TR>
+<TR class="a">
+<TD class="left">avail_u8</TD><TD class="left">uint8</TD><TD class="right">0</TD><TD class="right">64</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 7, 0)</TD></TR>
+<TR class="b">
+<TD class="left">buf64</TD><TD class="left">uint64</TD><TD class="right">0</TD><TD class="right">1.6045690981097406e+19</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 64, 0)</TD></TR>
+<TR class="a">
+<TD class="left">buf_after_cons</TD><TD class="left">uint64</TD><TD class="right">0</TD><TD class="right">1.3758215386640155e+19</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 64, 0)</TD></TR>
+<TR class="b">
+<TD class="left">buf_next</TD><TD class="left">uint64</TD><TD class="right">0</TD><TD class="right">1.6045690981097406e+19</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 64, 0)</TD></TR>
+<TR class="a">
+<TD class="left">can_accept</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="b">
+<TD class="left">consume_bits</TD><TD class="left">uint8</TD><TD class="right">0</TD><TD class="right">16</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 5, 0)</TD></TR>
+<TR class="a">
+<TD class="left">consume_valid</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="b">
+<TD class="left">end_of_stream</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="a">
+<TD class="left">eof_latched</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="b">
+<TD class="left">eof_next</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="a">
+<TD class="left">ins_pos</TD><TD class="left">uint8</TD><TD class="right">0</TD><TD class="right">32</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 6, 0)</TD></TR>
+<TR class="b">
+<TD class="left">msb_window_32</TD><TD class="left">uint32</TD><TD class="right">0</TD><TD class="right">3735928559</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 32, 0)</TD></TR>
+<TR class="a">
+<TD class="left">rem_no_acc</TD><TD class="left">uint8</TD><TD class="right">0</TD><TD class="right">64</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 7, 0)</TD></TR>
+<TR class="b">
+<TD class="left">rem_with_acc</TD><TD class="left">uint8</TD><TD class="right">32</TD><TD class="right">96</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 7, 0)</TD></TR>
+<TR class="a">
+<TD class="left">req_bits</TD><TD class="left">uint8</TD><TD class="right">0</TD><TD class="right">16</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 5, 0)</TD></TR>
+<TR class="b">
+<TD class="left">reset</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="a">
+<TD class="left">shl_cons</TD><TD class="left">uint8</TD><TD class="right">0</TD><TD class="right">16</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 5, 0)</TD></TR>
+<TR class="b">
+<TD class="left">tdata_in</TD><TD class="left">uint32</TD><TD class="right">0</TD><TD class="right">4294967295</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 32, 0)</TD></TR>
+<TR class="a">
+<TD class="left">tlast_in</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="b">
+<TD class="left">tready_out</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="a">
+<TD class="left">tvalid_in</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="b">
+<TD class="left">w64_pos</TD><TD class="left">uint64</TD><TD class="right">305419896</TD><TD class="right">1.6045690981097406e+19</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 64, 0)</TD></TR>
+<TR class="a">
+<TD class="left">word_accepted</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+</TABLE>
+
+</body>
+</html>

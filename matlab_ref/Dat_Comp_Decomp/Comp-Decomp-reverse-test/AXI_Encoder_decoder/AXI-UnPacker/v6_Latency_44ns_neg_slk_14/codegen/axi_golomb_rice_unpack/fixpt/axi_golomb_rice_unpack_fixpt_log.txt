@@ -1,0 +1,13 @@
+
+Warnings: 
+
+File: /MATLAB Drive/Dat_Comp_Decomp/Comp-Decomp-reverse-test/AXI_Encoder_decoder/AXI-UnPacker/v6/axi_golomb_rice_unpack.m, line : 149, column : 31. Expression 'lo_sh = uint8(64) - req_u8;' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.
+File: /MATLAB Drive/Dat_Comp_Decomp/Comp-Decomp-reverse-test/AXI_Encoder_decoder/AXI-UnPacker/v6/axi_golomb_rice_unpack.m, line : 150, column : 31. Expression 'r_o   = uint8(bitand(bitshift(lo_in, -int8(lo_sh)), rem_mask));' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.
+File: /MATLAB Drive/Dat_Comp_Decomp/Comp-Decomp-reverse-test/AXI_Encoder_decoder/AXI-UnPacker/v6/axi_golomb_rice_unpack.m, line : 178, column : 20. Expression 'lo_out = data_u32' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.
+File: /MATLAB Drive/Dat_Comp_Decomp/Comp-Decomp-reverse-test/AXI_Encoder_decoder/AXI-UnPacker/v6/axi_golomb_rice_unpack.m, line : 187, column : 17. Expression 'last_o  = true' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.
+File: /MATLAB Drive/Dat_Comp_Decomp/Comp-Decomp-reverse-test/AXI_Encoder_decoder/AXI-UnPacker/v6/axi_golomb_rice_unpack.m, line : 188, column : 17. Expression 'lst_out = false' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.
+File: /MATLAB Drive/Dat_Comp_Decomp/Comp-Decomp-reverse-test/AXI_Encoder_decoder/AXI-UnPacker/v6/axi_golomb_rice_unpack.m, line : 198, column : 16. Expression 'hi_out = bitshift(lo_in, int8(n_drop - uint8(32)))' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.
+File: /MATLAB Drive/Dat_Comp_Decomp/Comp-Decomp-reverse-test/AXI_Encoder_decoder/AXI-UnPacker/v6/axi_golomb_rice_unpack.m, line : 199, column : 16. Expression 'lo_out = uint32(0)' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.
+Messages: 
+
+File: /MATLAB Drive/Dat_Comp_Decomp/Comp-Decomp-reverse-test/AXI_Encoder_decoder/AXI-UnPacker/v6/axi_golomb_rice_unpack.m, line : 149, column : 43. Could not find range for expression: 'fi_signed(uint8(64)) - req_u8'

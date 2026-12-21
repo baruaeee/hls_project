@@ -1,0 +1,380 @@
+<!DOCTYPE HTML>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>Fixed-Point Report for axi_golomb_rice_unpack_fast_fixpt</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style>
+	body { font-family: monospace; }
+	h2 { font-family: Arial, Helvetica, sans-serif; color: #990000; margin-top: 50px; }
+	table,th,td { border: 1px solid black; }
+	table { margin-top: 30px; }
+	th { align: center; font-weight: bold; }
+	tr.h { background-color: #99CCFF; }
+	tr.a { background-color: #EEEEFF; }
+	tr.b { background-color: #FFFFFF; }
+	tr.c { background-color: #FFA500; }
+	tr.a td, tr.b td { border-style: none; }
+	td.left { text-align: left; }
+	td.right { text-align: right; }
+	td.center { text-align: center; }
+	td.bold { font-weight: bold; }
+	pre { padding: 0px; margin: 0px; }
+	span { font-style: italic; }
+</style>
+</head>
+<body>
+<h3>Generated on  2026-12-20 14:35:58</h3>
+<p>The following table shows fixed point instrumentation results</p>
+<h2>Fixed-Point Report <span>axi_golomb_rice_unpack_fast_fixpt<span></h2>
+<pre>function [u_rec, u_valid, tready_out, saw_tlast] = ...
+    axi_golomb_rice_unpack_fast_fixpt(tdata_in, tvalid_in, tlast_in, k_in, reset)
+% Decoupled-reservoir Golomb-Rice unpacker with clean D1-&gt;D2 valid/k
+% pipeline registers and single-shot consume handshake.
+
+fm = get_fimath();
+
+coder.hdl.literaltext("#pragma HLS PIPELINE II=1");
+
+persistent res_buf res_bits last_latched
+persistent d1_win d1_avail d1_q d1_found d1_k d1_valid
+persistent out_u out_vld pending_consume pending_cons_vld
+
+if isempty(res_buf) || logical(reset)
+    res_buf          = fi(uint64(0), 0, 64, 0, fm);
+    res_bits         = fi(uint8(0), 0, 7, 0, fm);
+    last_latched     = false;
+    d1_win           = fi(uint32(0), 0, 32, 0, fm);
+    d1_avail         = fi(uint8(0), 0, 7, 0, fm);
+    d1_q             = fi(uint8(0), 0, 4, 0, fm);
+    d1_found         = false;
+    d1_k             = fi(uint8(0), 0, 4, 0, fm);
+    d1_valid         = false;
+    out_u            = fi(uint32(0), 0, 11, 0, fm);
+    out_vld          = false;
+    pending_consume  = fi(uint8(0), 0, 5, 0, fm);
+    pending_cons_vld = false;
+end
+
+% --- 1. Reservoir state update (consume previous decode + optional AXI push) ---
+buf_w  = fi(res_buf, 0, 64, 0, fm);
+bits_w = fi(res_bits, 0, 7, 0, fm);
+last_w = last_latched;
+
+consumed_now = false;
+if pending_cons_vld
+    c = fi(pending_consume, 0, 5, 0, fm);
+    if (c &gt; uint8(0)) &amp;&amp; (c &lt;= bits_w)
+        buf_w(:)        = bitshift(buf_w, int32(c));
+        bits_w(:)       = bits_w - c;
+        consumed_now(:) = true;
+    end
+end
+
+can_push   = (bits_w &lt;= uint8(32)) &amp;&amp; (~last_w);
+tready_out = can_push;
+
+pushed_now = false;
+if logical(tvalid_in) &amp;&amp; can_push
+    shift_r    = fi(uint8(32) - bits_w, 0, 6, 0, fm); % 0..32
+    word64     = fi(bitshift(uint64(uint32(tdata_in)), int32(shift_r)), 0, 54, 0, fm);
+    buf_w(:)      = fi_bitor(buf_w, word64);
+    bits_w(:)     = bits_w + uint8(32);
+    pushed_now(:) = true;
+    if logical(tlast_in)
+        last_w(:) = true;
+    end
+end
+
+% --- 2. Stage D2: single-shot extraction from D1 ---
+next_u      = fi(uint32(0), 0, 11, 0, fm);
+next_vld    = false;
+next_cons   = fi(uint8(0), 0, 5, 0, fm);
+next_cons_v = false;
+d2_consumed = false;
+
+if d1_valid
+    k_d2 = fi(fi_bitand(d1_k, uint8(15)), 0, 4, 0, fm);
+    if d1_found
+        req_bits = fi(d1_q + uint8(1) + k_d2, 0, 5, 0, fm);
+        if (req_bits &lt;= uint8(32)) &amp;&amp; (d1_avail &gt;= req_bits)
+            rem_val = fi(uint16(0), 0, 8, 0, fm);
+            if k_d2 &gt; uint8(0)
+                sh_r    = fi(int32(32) - int32(req_bits), 0, 5, 0, fm);
+                mask_k  = fi(bitshift(uint32(1), int32(k_d2)) - uint32(1), 0, 8, 0, fm);
+                rem_val(:) = uint16(fi_bitand(bitshift(d1_win, fi_toint(fi_uminus(sh_r))), mask_k));
+            end
+            next_u(:)      = fi_bitor(bitshift(uint32(d1_q), int32(k_d2)), uint32(rem_val));
+            next_vld(:)    = true;
+            next_cons(:)   = req_bits;
+            next_cons_v(:) = true;
+            d2_consumed(:) = true;
+        end
+    elseif d1_avail &gt;= uint8(27)
+        stop_bit = fi(fi_bitand(bitshift(d1_win, int32(-16)), uint32(1)), 0, 1, 0, fm);
+        if stop_bit == uint32(1)
+            raw_11      = fi(fi_bitand(bitshift(d1_win, int32(-5)), uint32(2047)), 0, 11, 0, fm);
+            next_u(:)      = uint32(raw_11);
+            next_vld(:)    = true;
+            next_cons(:)   = uint8(27);
+            next_cons_v(:) = true;
+            d2_consumed(:) = true;
+        end
+    end
+end
+
+% --- 3. Stage D1: scan reservoir top window ---
+win_now   = fi(uint32(bitshift(buf_w, -32)), 0, 32, 0, fm);
+avail_now = fi(bits_w, 0, 7, 0, fm);
+
+bits15 = false(1, 15);
+for i_iter = 0:14
+    i = fi(i_iter, 0, 4, 0, fm);
+    m = fi(bitshift(uint32(1), uint32(fi(31, 0, 5, 0, fm) - i)), 0, 32, 0, fm);
+    bits15(i + fi(1, 0, 1, 0, fm)) = (fi_bitand(win_now, m) ~= uint32(0));
+end
+[fmo_1, fmo_2] = lzc_tree15(bits15);
+found_now = fmo_1;
+q_now = fi(fmo_2, 0, 4, 0, fm);
+
+% Only load a new D1 entry when D2 is not holding a pending consume and
+% either D1 was just consumed, empty, or the reservoir gained new bits.
+can_load_d1 = (~pending_cons_vld) &amp;&amp; (~next_cons_v) &amp;&amp; ...
+              (avail_now &gt; uint8(0)) &amp;&amp; ...
+              (d2_consumed || consumed_now || pushed_now || (~d1_valid));
+
+% --- 4. Outputs &amp; state commit ---
+u_rec     = fi(out_u, 0, 11, 0, fm);
+u_valid   = out_vld;
+saw_tlast = last_w;
+
+res_buf(:)      = buf_w;
+res_bits(:)     = bits_w;
+last_latched(:) = last_w;
+
+if can_load_d1
+    d1_win(:)   = win_now;
+    d1_avail(:) = avail_now;
+    d1_q(:)     = q_now;
+    d1_found(:) = found_now;
+    d1_k(:)     = fi_bitand(uint8(k_in), uint8(15));
+    d1_valid(:) = true;
+elseif d2_consumed || consumed_now
+    d1_valid(:) = false;
+end
+
+out_u(:)            = next_u;
+out_vld(:)          = next_vld;
+pending_consume(:)  = next_cons;
+pending_cons_vld(:) = next_cons_v;
+end</pre><TABLE><TR class="h"><th>Variable Name</th><th>Type</th><th>Sim Min</th><th>Sim Max</th></TR><TR class="a">
+<TD class="left">avail_now</TD><TD class="left">numerictype(0, 7, 0)</TD><TD class="right">29</TD><TD class="right">64</TD></TR>
+<TR class="b">
+<TD class="left">bits15</TD><TD class="left">logical 1 x 15 </TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">bits_w</TD><TD class="left">numerictype(0, 7, 0)</TD><TD class="right">0</TD><TD class="right">64</TD></TR>
+<TR class="b">
+<TD class="left">buf_w</TD><TD class="left">numerictype(0, 64, 0)</TD><TD class="right">0</TD><TD class="right">1.809425237016576e+19</TD></TR>
+<TR class="a">
+<TD class="left">c</TD><TD class="left">numerictype(0, 5, 0)</TD><TD class="right">4</TD><TD class="right">27</TD></TR>
+<TR class="b">
+<TD class="left">can_load_d1</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">can_push</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">consumed_now</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">d1_avail</TD><TD class="left">numerictype(0, 7, 0)</TD><TD class="right">0</TD><TD class="right">64</TD></TR>
+<TR class="b">
+<TD class="left">d1_found</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">d1_k</TD><TD class="left">numerictype(0, 4, 0)</TD><TD class="right">0</TD><TD class="right">8</TD></TR>
+<TR class="b">
+<TD class="left">d1_q</TD><TD class="left">numerictype(0, 4, 0)</TD><TD class="right">0</TD><TD class="right">15</TD></TR>
+<TR class="a">
+<TD class="left">d1_valid</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">d1_win</TD><TD class="left">numerictype(0, 32, 0)</TD><TD class="right">0</TD><TD class="right">4212896425</TD></TR>
+<TR class="a">
+<TD class="left">d2_consumed</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">fmo_1</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">fmo_2</TD><TD class="left">numerictype(0, 4, 0)</TD><TD class="right">0</TD><TD class="right">15</TD></TR>
+<TR class="b">
+<TD class="left">found_now</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">i</TD><TD class="left">numerictype(0, 4, 0)</TD><TD class="right">0</TD><TD class="right">14</TD></TR>
+<TR class="b">
+<TD class="left">i_iter</TD><TD class="left">double</TD><TD class="right">0</TD><TD class="right">14</TD></TR>
+<TR class="a">
+<TD class="left">k_d2</TD><TD class="left">numerictype(0, 4, 0)</TD><TD class="right">2</TD><TD class="right">8</TD></TR>
+<TR class="b">
+<TD class="left">k_in</TD><TD class="left">numerictype(0, 4, 0)</TD><TD class="right">2</TD><TD class="right">8</TD></TR>
+<TR class="a">
+<TD class="left">last_latched</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">last_w</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">m</TD><TD class="left">numerictype(0, 32, 0)</TD><TD class="right">131072</TD><TD class="right">2147483648</TD></TR>
+<TR class="b">
+<TD class="left">mask_k</TD><TD class="left">numerictype(0, 8, 0)</TD><TD class="right">3</TD><TD class="right">255</TD></TR>
+<TR class="a">
+<TD class="left">next_cons</TD><TD class="left">numerictype(0, 5, 0)</TD><TD class="right">0</TD><TD class="right">27</TD></TR>
+<TR class="b">
+<TD class="left">next_cons_v</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">next_u</TD><TD class="left">numerictype(0, 11, 0)</TD><TD class="right">0</TD><TD class="right">648</TD></TR>
+<TR class="b">
+<TD class="left">next_vld</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">out_u</TD><TD class="left">numerictype(0, 11, 0)</TD><TD class="right">0</TD><TD class="right">648</TD></TR>
+<TR class="b">
+<TD class="left">out_vld</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">pending_cons_vld</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">pending_consume</TD><TD class="left">numerictype(0, 5, 0)</TD><TD class="right">0</TD><TD class="right">27</TD></TR>
+<TR class="a">
+<TD class="left">pushed_now</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">q_now</TD><TD class="left">numerictype(0, 4, 0)</TD><TD class="right">0</TD><TD class="right">15</TD></TR>
+<TR class="a">
+<TD class="left">raw_11</TD><TD class="left">numerictype(0, 11, 0)</TD><TD class="right">532</TD><TD class="right">532</TD></TR>
+<TR class="b">
+<TD class="left">rem_val</TD><TD class="left">numerictype(0, 8, 0)</TD><TD class="right">0</TD><TD class="right">241</TD></TR>
+<TR class="a">
+<TD class="left">req_bits</TD><TD class="left">numerictype(0, 5, 0)</TD><TD class="right">4</TD><TD class="right">17</TD></TR>
+<TR class="b">
+<TD class="left">res_bits</TD><TD class="left">numerictype(0, 7, 0)</TD><TD class="right">0</TD><TD class="right">64</TD></TR>
+<TR class="a">
+<TD class="left">res_buf</TD><TD class="left">numerictype(0, 64, 0)</TD><TD class="right">0</TD><TD class="right">1.809425237016576e+19</TD></TR>
+<TR class="b">
+<TD class="left">reset</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">saw_tlast</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">sh_r</TD><TD class="left">numerictype(0, 5, 0)</TD><TD class="right">15</TD><TD class="right">28</TD></TR>
+<TR class="a">
+<TD class="left">shift_r</TD><TD class="left">numerictype(0, 6, 0)</TD><TD class="right">0</TD><TD class="right">32</TD></TR>
+<TR class="b">
+<TD class="left">stop_bit</TD><TD class="left">numerictype(0, 1, 0)</TD><TD class="right">1</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">tdata_in</TD><TD class="left">numerictype(0, 32, 0)</TD><TD class="right">0</TD><TD class="right">4107993924</TD></TR>
+<TR class="b">
+<TD class="left">tlast_in</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">tready_out</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">tvalid_in</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">u_rec</TD><TD class="left">numerictype(0, 11, 0)</TD><TD class="right">0</TD><TD class="right">648</TD></TR>
+<TR class="b">
+<TD class="left">u_valid</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">win_now</TD><TD class="left">numerictype(0, 32, 0)</TD><TD class="right">0</TD><TD class="right">4212896425</TD></TR>
+<TR class="b">
+<TD class="left">word64</TD><TD class="left">numerictype(0, 54, 0)</TD><TD class="right">71977222</TD><TD class="right">9007242204413952</TD></TR>
+</TABLE>
+
+<h2>Fixed-Point Report <span>lzc_tree15<span></h2>
+<pre>function [found, idx] = lzc_tree15(bits15)
+fm = get_fimath();
+
+coder.inline('always');
+% Balanced 15-bit leading-one detector (index 0 = MSB bits15(1), 14 = bits15(15))
+b = logical(bits15(:)');
+if numel(b) &lt; 15
+    %F2F: No information found for converting the following block of code
+    %F2F: Start block
+    b(15) = false;
+    %F2F: End block
+end
+
+% Level 1: pairs (7 pairs + 1 singleton)
+v1 = false(1, 8);
+i1 = fi(zeros(1, 8, 'uint8'), 0, 4, 0, fm);
+for p_iter = 0:6
+    p = fi(p_iter, 0, 3, 0, fm);
+    hi = b(fi(2, 0, 2, 0, fm)*p + fi(1, 0, 1, 0, fm));
+    lo = b(fi(2, 0, 2, 0, fm)*p + fi(2, 0, 2, 0, fm));
+    v1(p + fi(1, 0, 1, 0, fm)) = hi || lo;
+    if hi
+        i1(p + fi(1, 0, 1, 0, fm)) = uint8(fi(2, 0, 2, 0, fm)*p);
+    else
+        i1(p + fi(1, 0, 1, 0, fm)) = uint8(fi(2, 0, 2, 0, fm)*p + fi(1, 0, 1, 0, fm));
+    end
+end
+v1(8) = b(15);
+i1(8) = uint8(14);
+
+% Level 2: 4 groups
+v2 = false(1, 4);
+i2 = fi(zeros(1, 4, 'uint8'), 0, 4, 0, fm);
+for p_iter = 0:3
+    p = fi(p_iter, 0, 3, 0, fm);
+    if v1(fi(2, 0, 2, 0, fm)*p + fi(1, 0, 1, 0, fm))
+        v2(p + fi(1, 0, 1, 0, fm)) = true;
+        i2(p + fi(1, 0, 1, 0, fm)) = i1(fi(2, 0, 2, 0, fm)*p + fi(1, 0, 1, 0, fm));
+    else
+        v2(p + fi(1, 0, 1, 0, fm)) = v1(fi(2, 0, 2, 0, fm)*p + fi(2, 0, 2, 0, fm));
+        i2(p + fi(1, 0, 1, 0, fm)) = i1(fi(2, 0, 2, 0, fm)*p + fi(2, 0, 2, 0, fm));
+    end
+end
+
+% Level 3: 2 groups
+v3 = false(1, 2);
+i3 = fi(zeros(1, 2, 'uint8'), 0, 4, 0, fm);
+for p_iter = 0:1
+    p = fi(p_iter, 0, 3, 0, fm);
+    if v2(fi(2, 0, 2, 0, fm)*p + fi(1, 0, 1, 0, fm))
+        v3(p + fi(1, 0, 1, 0, fm)) = true;
+        i3(p + fi(1, 0, 1, 0, fm)) = i2(fi(2, 0, 2, 0, fm)*p + fi(1, 0, 1, 0, fm));
+    else
+        v3(p + fi(1, 0, 1, 0, fm)) = v2(fi(2, 0, 2, 0, fm)*p + fi(2, 0, 2, 0, fm));
+        i3(p + fi(1, 0, 1, 0, fm)) = i2(fi(2, 0, 2, 0, fm)*p + fi(2, 0, 2, 0, fm));
+    end
+end
+
+% Level 4: final root
+if v3(1)
+    found = true;
+    idx   = fi(i3(1), 0, 4, 0, fm);
+elseif v3(2)
+    found = true;
+    idx   = fi(i3(2), 0, 4, 0, fm);
+else
+    found = false;
+    idx   = fi(uint8(15), 0, 4, 0, fm);
+end
+end</pre><TABLE><TR class="h"><th>Variable Name</th><th>Type</th><th>Sim Min</th><th>Sim Max</th></TR><TR class="a">
+<TD class="left">b</TD><TD class="left">logical 1 x 15 </TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">bits15</TD><TD class="left">logical 1 x 15 </TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">found</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">hi</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">i1</TD><TD class="left">numerictype(0, 4, 0) 1 x 8 </TD><TD class="right">0</TD><TD class="right">14</TD></TR>
+<TR class="b">
+<TD class="left">i2</TD><TD class="left">numerictype(0, 4, 0) 1 x 4 </TD><TD class="right">0</TD><TD class="right">14</TD></TR>
+<TR class="a">
+<TD class="left">i3</TD><TD class="left">numerictype(0, 4, 0) 1 x 2 </TD><TD class="right">0</TD><TD class="right">14</TD></TR>
+<TR class="b">
+<TD class="left">idx</TD><TD class="left">numerictype(0, 4, 0)</TD><TD class="right">0</TD><TD class="right">15</TD></TR>
+<TR class="a">
+<TD class="left">lo</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">p</TD><TD class="left">numerictype(0, 3, 0)</TD><TD class="right">0</TD><TD class="right">6</TD></TR>
+<TR class="a">
+<TD class="left">p_iter</TD><TD class="left">double</TD><TD class="right">0</TD><TD class="right">6</TD></TR>
+<TR class="b">
+<TD class="left">v1</TD><TD class="left">logical 1 x 8 </TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">v2</TD><TD class="left">logical 1 x 4 </TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">v3</TD><TD class="left">logical 1 x 2 </TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+</TABLE>
+
+</body>
+</html>

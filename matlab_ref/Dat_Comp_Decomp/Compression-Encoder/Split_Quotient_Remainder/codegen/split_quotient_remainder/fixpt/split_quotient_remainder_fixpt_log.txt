@@ -1,0 +1,7 @@
+
+Warnings: 
+
+File: /MATLAB Drive/Dat_Comp_Decomp/Split_Quotient_Remainder/split_quotient_remainder.m, line : 11, column : 15. Expression 'q_out = u_val' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.
+File: /MATLAB Drive/Dat_Comp_Decomp/Split_Quotient_Remainder/split_quotient_remainder.m, line : 12, column : 15. Expression 'r_out = 0' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.
+File: /MATLAB Drive/Dat_Comp_Decomp/Split_Quotient_Remainder/split_quotient_remainder.m, line : 14, column : 15. Expression 'q_out = floor(u_val * 0.5)' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.
+File: /MATLAB Drive/Dat_Comp_Decomp/Split_Quotient_Remainder/split_quotient_remainder.m, line : 15, column : 15. Expression 'r_out = u_val - (q_out * 2)' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.

@@ -1,0 +1,1092 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MF0 version="1.1" packageUris="http://schema.mathworks.com/mf0/hdlcoder_apps_wfa_dm/R2026b">
+  <mlhdlcoder.wfa.dm.Project type="mlhdlcoder.wfa.dm.Project" uuid="7f05e271-69ab-4e8f-8dd1-9e2de93b6dba">
+    <currentTestBench>tb_golomb_rice_encode</currentTestBench>
+    <fixptVarInfo type="mlhdlcoder.wfa.dm.FixptInfo" uuid="099ba883-410f-4e6f-b7c1-6a26e694cb0f">
+      <category>LOCAL</category>
+      <funcSpecializationName>golomb_rice_encode</funcSpecializationName>
+      <functionId>golomb_rice_encode</functionId>
+      <id>golomb_rice_encode#Q_MAX#-1</id>
+      <name>Q_MAX</name>
+      <optimizeForWholeNumber>true</optimizeForWholeNumber>
+      <proposedTypeUpdatedAt>1795896066.6647</proposedTypeUpdatedAt>
+      <specializationId>-1</specializationId>
+      <proposedType type="mlhdlcoder.wfa.dm.NumericType" uuid="cae295b5-010e-42be-8406-0b1205cd0b85">
+        <wordLength>4.0</wordLength>
+      </proposedType>
+    </fixptVarInfo>
+    <fixptVarInfo type="mlhdlcoder.wfa.dm.FixptInfo" uuid="5d44bdc7-ebb5-4d6f-bc07-93855b257805">
+      <category>PERSISTENT</category>
+      <funcSpecializationName>golomb_rice_encode</funcSpecializationName>
+      <functionId>golomb_rice_encode</functionId>
+      <id>golomb_rice_encode#bit_count#-1</id>
+      <name>bit_count</name>
+      <optimizeForWholeNumber>true</optimizeForWholeNumber>
+      <proposedTypeUpdatedAt>1795896066.6669</proposedTypeUpdatedAt>
+      <specializationId>-1</specializationId>
+      <proposedType type="mlhdlcoder.wfa.dm.NumericType" uuid="44baf216-d435-4da9-b23e-715687568ced">
+        <wordLength>5.0</wordLength>
+      </proposedType>
+    </fixptVarInfo>
+    <fixptVarInfo type="mlhdlcoder.wfa.dm.FixptInfo" uuid="9e472e34-8d72-4b99-8aa5-33ecd27f9456">
+      <category>PERSISTENT</category>
+      <funcSpecializationName>golomb_rice_encode</funcSpecializationName>
+      <functionId>golomb_rice_encode</functionId>
+      <id>golomb_rice_encode#buf_hi#-1</id>
+      <name>buf_hi</name>
+      <optimizeForWholeNumber>true</optimizeForWholeNumber>
+      <proposedTypeUpdatedAt>1795896066.6689</proposedTypeUpdatedAt>
+      <specializationId>-1</specializationId>
+      <proposedType type="mlhdlcoder.wfa.dm.NumericType" uuid="19fa51ba-a2ba-402a-abe7-b434c306cc77">
+        <wordLength>32.0</wordLength>
+      </proposedType>
+    </fixptVarInfo>
+    <fixptVarInfo type="mlhdlcoder.wfa.dm.FixptInfo" uuid="67343838-70c5-4b65-bb19-2a375311c680">
+      <category>PERSISTENT</category>
+      <funcSpecializationName>golomb_rice_encode</funcSpecializationName>
+      <functionId>golomb_rice_encode</functionId>
+      <id>golomb_rice_encode#buf_lo#-1</id>
+      <name>buf_lo</name>
+      <optimizeForWholeNumber>true</optimizeForWholeNumber>
+      <proposedTypeUpdatedAt>1795896066.6711</proposedTypeUpdatedAt>
+      <specializationId>-1</specializationId>
+      <proposedType type="mlhdlcoder.wfa.dm.NumericType" uuid="4a2884bf-6975-4657-a2f1-cf0e8b189bff">
+        <wordLength>1.0</wordLength>
+      </proposedType>
+    </fixptVarInfo>
+    <fixptVarInfo type="mlhdlcoder.wfa.dm.FixptInfo" uuid="5da68a6e-ca85-4cdb-b1bc-b710a083265c">
+      <category>LOCAL</category>
+      <funcSpecializationName>golomb_rice_encode</funcSpecializationName>
+      <functionId>golomb_rice_encode</functionId>
+      <id>golomb_rice_encode#code_len#-1</id>
+      <name>code_len</name>
+      <optimizeForWholeNumber>true</optimizeForWholeNumber>
+      <proposedTypeUpdatedAt>1795896066.6731</proposedTypeUpdatedAt>
+      <specializationId>-1</specializationId>
+      <proposedType type="mlhdlcoder.wfa.dm.NumericType" uuid="6277bec7-e4d0-40f4-9749-9b4287dd4324">
+        <wordLength>5.0</wordLength>
+      </proposedType>
+    </fixptVarInfo>
+    <fixptVarInfo type="mlhdlcoder.wfa.dm.FixptInfo" uuid="8639300d-3f7a-47a9-8981-273f77ac6eb7">
+      <category>LOCAL</category>
+      <funcSpecializationName>golomb_rice_encode</funcSpecializationName>
+      <functionId>golomb_rice_encode</functionId>
+      <id>golomb_rice_encode#code_val#-1</id>
+      <name>code_val</name>
+      <optimizeForWholeNumber>true</optimizeForWholeNumber>
+      <proposedTypeUpdatedAt>1795896066.675</proposedTypeUpdatedAt>
+      <specializationId>-1</specializationId>
+      <proposedType type="mlhdlcoder.wfa.dm.NumericType" uuid="41e4b0c4-1390-4ddb-86a9-1e701388281c">
+        <wordLength>12.0</wordLength>
+      </proposedType>
+    </fixptVarInfo>
+    <fixptVarInfo type="mlhdlcoder.wfa.dm.FixptInfo" uuid="4b22a4df-9f9a-4d2d-a512-100d9c7e0b84">
+      <category>LOCAL</category>
+      <funcSpecializationName>golomb_rice_encode</funcSpecializationName>
+      <functionId>golomb_rice_encode</functionId>
+      <id>golomb_rice_encode#hi_part#-1</id>
+      <name>hi_part</name>
+      <optimizeForWholeNumber>true</optimizeForWholeNumber>
+      <proposedTypeUpdatedAt>1795896066.6771</proposedTypeUpdatedAt>
+      <specializationId>-1</specializationId>
+      <proposedType type="mlhdlcoder.wfa.dm.NumericType" uuid="e959e99f-9ece-4caf-a8e0-d9edf3dcc38c">
+        <wordLength>7.0</wordLength>
+      </proposedType>
+    </fixptVarInfo>
+    <fixptVarInfo type="mlhdlcoder.wfa.dm.FixptInfo" uuid="e998e71c-6c1f-457e-9a79-d6057ad4c62c">
+      <category>INPUT</category>
+      <funcSpecializationName>golomb_rice_encode</funcSpecializationName>
+      <functionId>golomb_rice_encode</functionId>
+      <id>golomb_rice_encode#k_in#-1</id>
+      <logData>true</logData>
+      <name>k_in</name>
+      <optimizeForWholeNumber>true</optimizeForWholeNumber>
+      <proposedTypeUpdatedAt>1795896066.6789</proposedTypeUpdatedAt>
+      <specializationId>-1</specializationId>
+      <proposedType type="mlhdlcoder.wfa.dm.NumericType" uuid="72fa919b-2b60-4ccc-ba16-ade80f6784aa">
+        <wordLength>4.0</wordLength>
+      </proposedType>
+    </fixptVarInfo>
+    <fixptVarInfo type="mlhdlcoder.wfa.dm.FixptInfo" uuid="a2b6955f-0bb8-4ade-9bc4-00cd094b762f">
+      <category>LOCAL</category>
+      <funcSpecializationName>golomb_rice_encode</funcSpecializationName>
+      <functionId>golomb_rice_encode</functionId>
+      <id>golomb_rice_encode#k_u8#-1</id>
+      <name>k_u8</name>
+      <optimizeForWholeNumber>true</optimizeForWholeNumber>
+      <proposedTypeUpdatedAt>1795896066.6808</proposedTypeUpdatedAt>
+      <specializationId>-1</specializationId>
+      <proposedType type="mlhdlcoder.wfa.dm.NumericType" uuid="ea1f1b5c-e952-41ad-a3c3-22dfaae491d1">
+        <wordLength>4.0</wordLength>
+      </proposedType>
+    </fixptVarInfo>
+    <fixptVarInfo type="mlhdlcoder.wfa.dm.FixptInfo" uuid="f57b7704-fbbd-4da0-98b9-dd3c99987088">
+      <category>LOCAL</category>
+      <funcSpecializationName>golomb_rice_encode</funcSpecializationName>
+      <functionId>golomb_rice_encode</functionId>
+      <id>golomb_rice_encode#left_pad#-1</id>
+      <name>left_pad</name>
+      <optimizeForWholeNumber>true</optimizeForWholeNumber>
+      <proposedTypeUpdatedAt>1795896066.6828</proposedTypeUpdatedAt>
+      <specializationId>-1</specializationId>
+      <proposedType type="mlhdlcoder.wfa.dm.NumericType" uuid="0e41751c-549d-4438-9eb1-093e05b426bb">
+        <wordLength>5.0</wordLength>
+      </proposedType>
+    </fixptVarInfo>
+    <fixptVarInfo type="mlhdlcoder.wfa.dm.FixptInfo" uuid="2d814230-cb30-40eb-b6bf-d44d1cdccac2">
+      <category>LOCAL</category>
+      <funcSpecializationName>golomb_rice_encode</funcSpecializationName>
+      <functionId>golomb_rice_encode</functionId>
+      <id>golomb_rice_encode#lo_mask#-1</id>
+      <name>lo_mask</name>
+      <optimizeForWholeNumber>true</optimizeForWholeNumber>
+      <proposedTypeUpdatedAt>1795896066.6846</proposedTypeUpdatedAt>
+      <specializationId>-1</specializationId>
+      <proposedType type="mlhdlcoder.wfa.dm.NumericType" uuid="a9245fc1-f8a5-49e7-ba10-2ee24f2e9441">
+        <wordLength>8.0</wordLength>
+      </proposedType>
+    </fixptVarInfo>
+    <fixptVarInfo type="mlhdlcoder.wfa.dm.FixptInfo" uuid="8d5ad140-b421-4877-80bf-7ad46effb35b">
+      <category>LOCAL</category>
+      <funcSpecializationName>golomb_rice_encode</funcSpecializationName>
+      <functionId>golomb_rice_encode</functionId>
+      <id>golomb_rice_encode#lo_shift#-1</id>
+      <name>lo_shift</name>
+      <optimizeForWholeNumber>true</optimizeForWholeNumber>
+      <proposedTypeUpdatedAt>1795896066.6867</proposedTypeUpdatedAt>
+      <specializationId>-1</specializationId>
+      <proposedType type="mlhdlcoder.wfa.dm.NumericType" uuid="51422e78-b376-44f2-8a6c-6cdeb5d80f7c">
+        <wordLength>5.0</wordLength>
+      </proposedType>
+    </fixptVarInfo>
+    <fixptVarInfo type="mlhdlcoder.wfa.dm.FixptInfo" uuid="df0bf8bb-bfd0-4f33-a231-3e9c26d966bc">
+      <category>LOCAL</category>
+      <funcSpecializationName>golomb_rice_encode</funcSpecializationName>
+      <functionId>golomb_rice_encode</functionId>
+      <id>golomb_rice_encode#next_hi#-1</id>
+      <name>next_hi</name>
+      <optimizeForWholeNumber>true</optimizeForWholeNumber>
+      <proposedTypeUpdatedAt>1795896066.6885</proposedTypeUpdatedAt>
+      <specializationId>-1</specializationId>
+      <proposedType type="mlhdlcoder.wfa.dm.NumericType" uuid="ca1ecce5-7600-4257-81d4-0235998b61a9">
+        <wordLength>32.0</wordLength>
+      </proposedType>
+    </fixptVarInfo>
+    <fixptVarInfo type="mlhdlcoder.wfa.dm.FixptInfo" uuid="5fbc3362-8110-47a3-8e30-0d6cb4eee945">
+      <category>LOCAL</category>
+      <funcSpecializationName>golomb_rice_encode</funcSpecializationName>
+      <functionId>golomb_rice_encode</functionId>
+      <id>golomb_rice_encode#next_lo#-1</id>
+      <name>next_lo</name>
+      <optimizeForWholeNumber>true</optimizeForWholeNumber>
+      <proposedTypeUpdatedAt>1795896066.6905</proposedTypeUpdatedAt>
+      <specializationId>-1</specializationId>
+      <proposedType type="mlhdlcoder.wfa.dm.NumericType" uuid="25416290-c4f1-4f4e-b858-f9b028bbb9cb">
+        <wordLength>32.0</wordLength>
+      </proposedType>
+    </fixptVarInfo>
+    <fixptVarInfo type="mlhdlcoder.wfa.dm.FixptInfo" uuid="cebc45e2-4ce9-4079-b8eb-6fc017b2f974">
+      <category>INPUT</category>
+      <funcSpecializationName>golomb_rice_encode</funcSpecializationName>
+      <functionId>golomb_rice_encode</functionId>
+      <id>golomb_rice_encode#q_in#-1</id>
+      <logData>true</logData>
+      <name>q_in</name>
+      <optimizeForWholeNumber>true</optimizeForWholeNumber>
+      <proposedTypeUpdatedAt>1795896066.6923</proposedTypeUpdatedAt>
+      <specializationId>-1</specializationId>
+      <proposedType type="mlhdlcoder.wfa.dm.NumericType" uuid="707109b2-07e1-4205-8d8c-ed18ef72aefc">
+        <wordLength>7.0</wordLength>
+      </proposedType>
+    </fixptVarInfo>
+    <fixptVarInfo type="mlhdlcoder.wfa.dm.FixptInfo" uuid="c659998e-3235-4222-af9f-bc50b215a772">
+      <category>LOCAL</category>
+      <funcSpecializationName>golomb_rice_encode</funcSpecializationName>
+      <functionId>golomb_rice_encode</functionId>
+      <id>golomb_rice_encode#q_u8#-1</id>
+      <name>q_u8</name>
+      <optimizeForWholeNumber>true</optimizeForWholeNumber>
+      <proposedTypeUpdatedAt>1795896066.6942</proposedTypeUpdatedAt>
+      <specializationId>-1</specializationId>
+      <proposedType type="mlhdlcoder.wfa.dm.NumericType" uuid="9e34febe-0db1-42e9-96e0-caee06f5f555">
+        <wordLength>7.0</wordLength>
+      </proposedType>
+    </fixptVarInfo>
+    <fixptVarInfo type="mlhdlcoder.wfa.dm.FixptInfo" uuid="ddecb9ff-7a0c-4206-9099-b066ee2a37f4">
+      <category>INPUT</category>
+      <funcSpecializationName>golomb_rice_encode</funcSpecializationName>
+      <functionId>golomb_rice_encode</functionId>
+      <id>golomb_rice_encode#r_in#-1</id>
+      <logData>true</logData>
+      <name>r_in</name>
+      <optimizeForWholeNumber>true</optimizeForWholeNumber>
+      <proposedTypeUpdatedAt>1795896066.6959</proposedTypeUpdatedAt>
+      <specializationId>-1</specializationId>
+      <proposedType type="mlhdlcoder.wfa.dm.NumericType" uuid="1eace812-209e-4804-b81a-503bda9c6904">
+        <wordLength>8.0</wordLength>
+      </proposedType>
+    </fixptVarInfo>
+    <fixptVarInfo type="mlhdlcoder.wfa.dm.FixptInfo" uuid="c197b89e-5194-4e7c-9b7f-f9856c2f474c">
+      <category>LOCAL</category>
+      <funcSpecializationName>golomb_rice_encode</funcSpecializationName>
+      <functionId>golomb_rice_encode</functionId>
+      <id>golomb_rice_encode#r_u8#-1</id>
+      <name>r_u8</name>
+      <optimizeForWholeNumber>true</optimizeForWholeNumber>
+      <proposedTypeUpdatedAt>1795896066.6977</proposedTypeUpdatedAt>
+      <specializationId>-1</specializationId>
+      <proposedType type="mlhdlcoder.wfa.dm.NumericType" uuid="6b4bd022-9cfd-4e80-a0c1-c10c2a817211">
+        <wordLength>8.0</wordLength>
+      </proposedType>
+    </fixptVarInfo>
+    <fixptVarInfo type="mlhdlcoder.wfa.dm.FixptInfo" uuid="ff696b58-2e5f-4d03-a585-172004aa5642">
+      <category>LOCAL</category>
+      <funcSpecializationName>golomb_rice_encode</funcSpecializationName>
+      <functionId>golomb_rice_encode</functionId>
+      <id>golomb_rice_encode#rem_bits#-1</id>
+      <name>rem_bits</name>
+      <optimizeForWholeNumber>true</optimizeForWholeNumber>
+      <proposedTypeUpdatedAt>1795896066.6997</proposedTypeUpdatedAt>
+      <specializationId>-1</specializationId>
+      <proposedType type="mlhdlcoder.wfa.dm.NumericType" uuid="fbfb9937-6ee1-4b96-a364-dde24802f4a3">
+        <wordLength>4.0</wordLength>
+      </proposedType>
+    </fixptVarInfo>
+    <fixptVarInfo type="mlhdlcoder.wfa.dm.FixptInfo" uuid="c2f4436b-41f0-40e5-9e77-a6bb9bfe8203">
+      <category>INPUT</category>
+      <funcSpecializationName>golomb_rice_encode</funcSpecializationName>
+      <functionId>golomb_rice_encode</functionId>
+      <id>golomb_rice_encode#reset#-1</id>
+      <logData>true</logData>
+      <name>reset</name>
+      <optimizeForWholeNumber>true</optimizeForWholeNumber>
+      <proposedTypeUpdatedAt>1795896066.7017</proposedTypeUpdatedAt>
+      <specializationId>-1</specializationId>
+      <proposedType type="mlhdlcoder.wfa.dm.NumericType" uuid="e14a5b2d-e8e8-4e6c-b50a-3c99ecc6b380">
+        <wordLength>1.0</wordLength>
+      </proposedType>
+    </fixptVarInfo>
+    <fixptVarInfo type="mlhdlcoder.wfa.dm.FixptInfo" uuid="d7bff881-10fd-41ef-9383-6bbcf6ffcb86">
+      <category>LOCAL</category>
+      <funcSpecializationName>golomb_rice_encode</funcSpecializationName>
+      <functionId>golomb_rice_encode</functionId>
+      <id>golomb_rice_encode#spill_bits#-1</id>
+      <name>spill_bits</name>
+      <optimizeForWholeNumber>true</optimizeForWholeNumber>
+      <proposedTypeUpdatedAt>1795896066.7035</proposedTypeUpdatedAt>
+      <specializationId>-1</specializationId>
+      <proposedType type="mlhdlcoder.wfa.dm.NumericType" uuid="0cde224a-6553-4abb-a87c-43a0e73d5e4d">
+        <wordLength>7.0</wordLength>
+      </proposedType>
+    </fixptVarInfo>
+    <fixptVarInfo type="mlhdlcoder.wfa.dm.FixptInfo" uuid="150f2cba-2806-487a-9c8e-d6ce8bb0e21d">
+      <category>LOCAL</category>
+      <funcSpecializationName>golomb_rice_encode</funcSpecializationName>
+      <functionId>golomb_rice_encode</functionId>
+      <id>golomb_rice_encode#spill_cnt#-1</id>
+      <name>spill_cnt</name>
+      <optimizeForWholeNumber>true</optimizeForWholeNumber>
+      <proposedTypeUpdatedAt>1795896066.7054</proposedTypeUpdatedAt>
+      <specializationId>-1</specializationId>
+      <proposedType type="mlhdlcoder.wfa.dm.NumericType" uuid="3e16adb0-de93-4b65-bd4f-7359f6b11e11">
+        <wordLength>4.0</wordLength>
+      </proposedType>
+    </fixptVarInfo>
+    <fixptVarInfo type="mlhdlcoder.wfa.dm.FixptInfo" uuid="6d40d05f-c43e-42d7-bdf3-9e100d4d63c9">
+      <category>OUTPUT</category>
+      <funcSpecializationName>golomb_rice_encode</funcSpecializationName>
+      <functionId>golomb_rice_encode</functionId>
+      <id>golomb_rice_encode#tdata_out#-1</id>
+      <logData>true</logData>
+      <name>tdata_out</name>
+      <optimizeForWholeNumber>true</optimizeForWholeNumber>
+      <proposedTypeUpdatedAt>1795896066.7073</proposedTypeUpdatedAt>
+      <specializationId>-1</specializationId>
+      <proposedType type="mlhdlcoder.wfa.dm.NumericType" uuid="15833930-ee1f-4c05-99e6-f91e7ef63625">
+        <wordLength>32.0</wordLength>
+      </proposedType>
+    </fixptVarInfo>
+    <fixptVarInfo type="mlhdlcoder.wfa.dm.FixptInfo" uuid="426cd8a9-191e-483b-9433-ec1d5a3379d7">
+      <category>INPUT</category>
+      <funcSpecializationName>golomb_rice_encode</funcSpecializationName>
+      <functionId>golomb_rice_encode</functionId>
+      <id>golomb_rice_encode#tlast_in#-1</id>
+      <logData>true</logData>
+      <name>tlast_in</name>
+      <optimizeForWholeNumber>true</optimizeForWholeNumber>
+      <proposedTypeUpdatedAt>1795896066.7093</proposedTypeUpdatedAt>
+      <specializationId>-1</specializationId>
+      <proposedType type="mlhdlcoder.wfa.dm.NumericType" uuid="6fde2921-cf3f-4151-8716-607e1c9eb886">
+        <wordLength>1.0</wordLength>
+      </proposedType>
+    </fixptVarInfo>
+    <fixptVarInfo type="mlhdlcoder.wfa.dm.FixptInfo" uuid="369c04d7-b544-4f6d-b553-deeba12d5ec2">
+      <category>OUTPUT</category>
+      <funcSpecializationName>golomb_rice_encode</funcSpecializationName>
+      <functionId>golomb_rice_encode</functionId>
+      <id>golomb_rice_encode#tlast_out#-1</id>
+      <logData>true</logData>
+      <name>tlast_out</name>
+      <optimizeForWholeNumber>true</optimizeForWholeNumber>
+      <proposedTypeUpdatedAt>1795896066.7111</proposedTypeUpdatedAt>
+      <specializationId>-1</specializationId>
+      <proposedType type="mlhdlcoder.wfa.dm.NumericType" uuid="f55d951d-a4ef-48c1-9dcf-2da958e7292a">
+        <wordLength>1.0</wordLength>
+      </proposedType>
+    </fixptVarInfo>
+    <fixptVarInfo type="mlhdlcoder.wfa.dm.FixptInfo" uuid="d9e1fd9b-f99c-4d14-96e4-ffd5b6b0c663">
+      <category>LOCAL</category>
+      <funcSpecializationName>golomb_rice_encode</funcSpecializationName>
+      <functionId>golomb_rice_encode</functionId>
+      <id>golomb_rice_encode#total_bits#-1</id>
+      <name>total_bits</name>
+      <optimizeForWholeNumber>true</optimizeForWholeNumber>
+      <proposedTypeUpdatedAt>1795896066.7131</proposedTypeUpdatedAt>
+      <specializationId>-1</specializationId>
+      <proposedType type="mlhdlcoder.wfa.dm.NumericType" uuid="1e7bfd76-fd0d-4ade-8f51-4cd16c336b4f">
+        <wordLength>6.0</wordLength>
+      </proposedType>
+    </fixptVarInfo>
+    <fixptVarInfo type="mlhdlcoder.wfa.dm.FixptInfo" uuid="a9be93a0-ef50-484b-b56a-8f3e57814b04">
+      <category>OUTPUT</category>
+      <funcSpecializationName>golomb_rice_encode</funcSpecializationName>
+      <functionId>golomb_rice_encode</functionId>
+      <id>golomb_rice_encode#tvalid_out#-1</id>
+      <logData>true</logData>
+      <name>tvalid_out</name>
+      <optimizeForWholeNumber>true</optimizeForWholeNumber>
+      <proposedTypeUpdatedAt>1795896066.7151</proposedTypeUpdatedAt>
+      <specializationId>-1</specializationId>
+      <proposedType type="mlhdlcoder.wfa.dm.NumericType" uuid="1d01e4b7-8cfa-413a-955d-e987149af350">
+        <wordLength>1.0</wordLength>
+      </proposedType>
+    </fixptVarInfo>
+    <fixptVarInfo type="mlhdlcoder.wfa.dm.FixptInfo" uuid="93edd90a-9f19-4fd6-b51f-fcc5ea03d88c">
+      <category>INPUT</category>
+      <funcSpecializationName>golomb_rice_encode</funcSpecializationName>
+      <functionId>golomb_rice_encode</functionId>
+      <id>golomb_rice_encode#u_in#-1</id>
+      <logData>true</logData>
+      <name>u_in</name>
+      <optimizeForWholeNumber>true</optimizeForWholeNumber>
+      <proposedTypeUpdatedAt>1795876037.8849</proposedTypeUpdatedAt>
+      <specializationId>-1</specializationId>
+      <proposedType type="mlhdlcoder.wfa.dm.NumericType" uuid="fb1feedc-d7f0-4197-9ca6-2e5aed520a46">
+        <isDirty>true</isDirty>
+        <wordLength>11.0</wordLength>
+      </proposedType>
+    </fixptVarInfo>
+    <fixptVarInfo type="mlhdlcoder.wfa.dm.FixptInfo" uuid="0800ad12-3bed-4453-80e0-d2d20c880eb6">
+      <category>LOCAL</category>
+      <funcSpecializationName>golomb_rice_encode</funcSpecializationName>
+      <functionId>golomb_rice_encode</functionId>
+      <id>golomb_rice_encode#u_u16#-1</id>
+      <name>u_u16</name>
+      <optimizeForWholeNumber>true</optimizeForWholeNumber>
+      <proposedTypeUpdatedAt>1795896066.7186</proposedTypeUpdatedAt>
+      <specializationId>-1</specializationId>
+      <proposedType type="mlhdlcoder.wfa.dm.NumericType" uuid="2fe27fc0-47cd-4909-bc89-29a4cfe73b92">
+        <wordLength>10.0</wordLength>
+      </proposedType>
+    </fixptVarInfo>
+    <inputArgs type="mlhdlcoder.wfa.dm.InferredInfo" uuid="b1e96297-9992-4bb6-8aae-a430591f98b1">
+      <id>#arg1</id>
+      <name>q_in</name>
+      <inferredType type="mlhdlcoder.wfa.dm.VariableType" uuid="27fd22bd-9122-4977-a712-80abffee4af3">
+        <className>uint8</className>
+        <dimensions>1</dimensions>
+        <dimensions>1</dimensions>
+      </inferredType>
+    </inputArgs>
+    <inputArgs type="mlhdlcoder.wfa.dm.InferredInfo" uuid="1e146624-1b5e-4071-9fa7-feab3fea42c1">
+      <id>#arg2</id>
+      <name>r_in</name>
+      <inferredType type="mlhdlcoder.wfa.dm.VariableType" uuid="16daaba9-df0b-4af9-b856-25cc52f870b8">
+        <className>uint8</className>
+        <dimensions>1</dimensions>
+        <dimensions>1</dimensions>
+      </inferredType>
+    </inputArgs>
+    <inputArgs type="mlhdlcoder.wfa.dm.InferredInfo" uuid="5ca05b10-b177-4608-b3e3-3f0cda9096b2">
+      <id>#arg3</id>
+      <name>k_in</name>
+      <inferredType type="mlhdlcoder.wfa.dm.VariableType" uuid="cc47b1c9-bada-4d0c-a6f0-707d6d632f8a">
+        <className>uint8</className>
+        <dimensions>1</dimensions>
+        <dimensions>1</dimensions>
+      </inferredType>
+    </inputArgs>
+    <inputArgs type="mlhdlcoder.wfa.dm.InferredInfo" uuid="4b7ae22e-eb8b-4bb8-abb2-30868663892f">
+      <id>#arg4</id>
+      <name>u_in</name>
+      <inferredType type="mlhdlcoder.wfa.dm.VariableType" uuid="431c8fdb-0d5b-4dc8-90cc-3bb6a1ddf1fa">
+        <className>uint16</className>
+        <dimensions>1</dimensions>
+        <dimensions>1</dimensions>
+      </inferredType>
+    </inputArgs>
+    <inputArgs type="mlhdlcoder.wfa.dm.InferredInfo" uuid="ac70e55d-8434-4744-b0d6-92cf2cda3421">
+      <id>#arg5</id>
+      <name>tlast_in</name>
+      <inferredType type="mlhdlcoder.wfa.dm.VariableType" uuid="1d9d02b8-6a3f-45e0-b0a6-df0df1e8976a">
+        <className>logical</className>
+        <dimensions>1</dimensions>
+        <dimensions>1</dimensions>
+      </inferredType>
+    </inputArgs>
+    <inputArgs type="mlhdlcoder.wfa.dm.InferredInfo" uuid="a2c45ccb-4cb7-4499-ad8b-df6c89ce5b7a">
+      <id>#arg6</id>
+      <name>reset</name>
+      <inferredType type="mlhdlcoder.wfa.dm.VariableType" uuid="02257f9d-5278-441d-b792-404e3e0cb438">
+        <className>logical</className>
+        <dimensions>1</dimensions>
+        <dimensions>1</dimensions>
+      </inferredType>
+    </inputArgs>
+    <name>encoder</name>
+    <taskInfo type="mlhdlcoder.wfa.dm.TaskInfo" uuid="28714f2d-449e-4b29-9f9e-b8b284cbb1b3">
+      <lastStatus>DEFAULT</lastStatus>
+      <taskId>CODE_GENERATION</taskId>
+    </taskInfo>
+    <taskInfo type="mlhdlcoder.wfa.dm.TaskInfo" uuid="7a66de46-9dc9-41ba-b0e4-0cb8cf680a61">
+      <lastStatus>DEFAULT</lastStatus>
+      <taskId>DEFINE_INPUT_TYPES</taskId>
+    </taskInfo>
+    <taskInfo type="mlhdlcoder.wfa.dm.TaskInfo" uuid="f290f50c-9e02-4b23-a635-70ebd3a9fd7f">
+      <lastStatus>DEFAULT</lastStatus>
+      <taskId>FIXED_POINT</taskId>
+    </taskInfo>
+    <taskInfo type="mlhdlcoder.wfa.dm.TaskInfo" uuid="98332c95-923c-4281-92da-f7ae6d9e49b9">
+      <lastStatus>DEFAULT</lastStatus>
+      <taskId>GENERATE_SIMULATE_TB</taskId>
+    </taskInfo>
+    <taskInfo type="mlhdlcoder.wfa.dm.TaskInfo" uuid="7c225cb6-d4b9-4143-9afb-b674fe513899">
+      <lastStatus>DEFAULT</lastStatus>
+      <taskId>LOGIC_SYNTHESIS</taskId>
+    </taskInfo>
+    <taskInfo type="mlhdlcoder.wfa.dm.TaskInfo" uuid="b2625bac-d564-4937-98f7-f52ecf9b5ca6">
+      <lastStatus>DEFAULT</lastStatus>
+      <taskId>SELECT_TARGET</taskId>
+    </taskInfo>
+    <taskInfo type="mlhdlcoder.wfa.dm.TaskInfo" uuid="1c6eca40-7abd-497a-a006-06b6c5eec8f1">
+      <lastSkipStatus>true</lastSkipStatus>
+      <lastStatus>DEFAULT</lastStatus>
+      <taskId>SYNTHESIS</taskId>
+    </taskInfo>
+    <taskInfo type="mlhdlcoder.wfa.dm.TaskInfo" uuid="77966dfc-c37a-40fa-80d0-e52da4e15033">
+      <lastStatus>DEFAULT</lastStatus>
+      <taskId>WORKFLOW_ADVISOR</taskId>
+    </taskInfo>
+    <testBenches type="mlhdlcoder.wfa.dm.TestBenchInfo" uuid="aff4c9cd-b18c-4f63-9102-7cde498fcb23">
+      <name>tb_golomb_rice_encode</name>
+      <filePath type="mlhdlcoder.wfa.dm.FilePath" uuid="da9d4392-d18d-4a3d-b53a-209ceb23d117">
+        <extension>.m</extension>
+        <name>tb_golomb_rice_encode.m</name>
+        <path>${PROJECT_ROOT}/tb_golomb_rice_encode.m</path>
+        <type>RELATIVE</type>
+      </filePath>
+    </testBenches>
+    <directory type="mlhdlcoder.wfa.dm.FolderPath" uuid="b492c85f-c4e7-4213-b987-4fed001cebd3">
+      <path>/MATLAB Drive/Dat_Comp_Decomp/Encoder/v3_fixPt_PipeL_Latency_2clk</path>
+    </directory>
+    <entryPoint type="mlhdlcoder.wfa.dm.FunctionInfo" uuid="7a63ff85-53bd-406b-91ba-402f70eca498">
+      <name>golomb_rice_encode</name>
+      <filePath type="mlhdlcoder.wfa.dm.FilePath" uuid="96cf62b4-0c07-4e83-8518-73afde8b767c">
+        <extension>.m</extension>
+        <name>golomb_rice_encode.m</name>
+        <path>${PROJECT_ROOT}/golomb_rice_encode.m</path>
+        <type>RELATIVE</type>
+      </filePath>
+    </entryPoint>
+    <fimath type="mlhdlcoder.wfa.dm.FiMath" uuid="6735ea97-d0cc-475e-9c15-138f7d270868">
+      <OverflowAction>Wrap</OverflowAction>
+      <ProductFractionLength>30.0</ProductFractionLength>
+      <ProductMode>FullPrecision</ProductMode>
+      <ProductWordLength>32.0</ProductWordLength>
+      <RoundingMethod>Floor</RoundingMethod>
+      <SumFractionLength>30.0</SumFractionLength>
+      <SumMode>FullPrecision</SumMode>
+      <SumWordLength>32.0</SumWordLength>
+    </fimath>
+    <fixptSettings type="mlhdlcoder.wfa.dm.FixptSettings" uuid="c7e835e0-7927-4b5d-9879-600308a8bf04">
+      <entries type="mlhdlcoder.wfa.dm.Setting" uuid="404a0c73-b668-4d58-b6ed-f97cd6158f29">
+        <boolValue>true</boolValue>
+        <key>ComputeCodeCoverage</key>
+        <type>logical</type>
+      </entries>
+      <entries type="mlhdlcoder.wfa.dm.Setting" uuid="b0245233-ce52-4761-b469-3b635c1a1f9e">
+        <key>ComputeDerivedRanges</key>
+        <type>logical</type>
+      </entries>
+      <entries type="mlhdlcoder.wfa.dm.Setting" uuid="9a48e511-74ed-484f-9bfb-dc430f23a577">
+        <boolValue>true</boolValue>
+        <key>ComputeSimulationRanges</key>
+        <type>logical</type>
+      </entries>
+      <entries type="mlhdlcoder.wfa.dm.Setting" uuid="58feea99-3891-414c-a77b-7f82d19496f7">
+        <doubleValue>4.0</doubleValue>
+        <key>DefaultFractionLength</key>
+        <type>double</type>
+      </entries>
+      <entries type="mlhdlcoder.wfa.dm.Setting" uuid="28475580-a47e-45e0-bb51-955497044cad">
+        <key>DefaultSignedness</key>
+        <stringValue>Automatic</stringValue>
+        <type>char</type>
+      </entries>
+      <entries type="mlhdlcoder.wfa.dm.Setting" uuid="61ad0bf5-c697-43b0-b4d9-4c3b74d04df2">
+        <doubleValue>14.0</doubleValue>
+        <key>DefaultWordLength</key>
+        <type>double</type>
+      </entries>
+      <entries type="mlhdlcoder.wfa.dm.Setting" uuid="191fa42f-712f-422e-9e9b-0eed92337b5b">
+        <key>DetectFixptOverflows</key>
+        <type>logical</type>
+      </entries>
+      <entries type="mlhdlcoder.wfa.dm.Setting" uuid="8a566b80-8b15-4891-b53b-09e6c0aa86f4">
+        <key>FixPtFileNameSuffix</key>
+        <stringValue>_fixpt</stringValue>
+        <type>char</type>
+      </entries>
+      <entries type="mlhdlcoder.wfa.dm.Setting" uuid="6c4380be-9f7f-432e-a291-65b204d9e1ff">
+        <key>HighlightPotentialDataTypeIssues</key>
+        <type>logical</type>
+      </entries>
+      <entries type="mlhdlcoder.wfa.dm.Setting" uuid="04c0a2b6-1299-4160-99b9-c1ca57d98815">
+        <key>HistogramLogging</key>
+        <type>logical</type>
+      </entries>
+      <entries type="mlhdlcoder.wfa.dm.Setting" uuid="724d9ad6-a292-4d63-8a96-2c5858c42862">
+        <boolValue>true</boolValue>
+        <key>IsJSUIMode</key>
+        <type>logical</type>
+      </entries>
+      <entries type="mlhdlcoder.wfa.dm.Setting" uuid="ea94b983-e0a5-44f6-8a1b-75b19c68a3f0">
+        <key>LaunchNumericTypesReport</key>
+        <type>logical</type>
+      </entries>
+      <entries type="mlhdlcoder.wfa.dm.Setting" uuid="cd3ecba5-e328-4f12-a36b-4bc3b0cb42ab">
+        <key>LogIOForComparisonPlotting</key>
+        <type>logical</type>
+      </entries>
+      <entries type="mlhdlcoder.wfa.dm.Setting" uuid="3a34743f-4bc1-4eb3-b763-8bfe1ad5f0c1">
+        <boolValue>true</boolValue>
+        <key>OptimizeWholeNumber</key>
+        <type>logical</type>
+      </entries>
+      <entries type="mlhdlcoder.wfa.dm.Setting" uuid="67f89f38-d95a-4197-81b9-a88f847b578c">
+        <key>PlotFunction</key>
+        <type>empty</type>
+      </entries>
+      <entries type="mlhdlcoder.wfa.dm.Setting" uuid="9cc2a69b-a030-4387-be5f-7158acd3629f">
+        <key>PlotWithSimulationDataInspector</key>
+        <type>logical</type>
+      </entries>
+      <entries type="mlhdlcoder.wfa.dm.Setting" uuid="142cf154-a73e-4639-b1e8-dfae9f8a7015">
+        <boolValue>true</boolValue>
+        <key>ProposeFractionLengthsForDefaultWordLength</key>
+        <type>logical</type>
+      </entries>
+      <entries type="mlhdlcoder.wfa.dm.Setting" uuid="803adad6-a3d1-4c41-b25a-e023502de56b">
+        <key>ProposeTargetContainerTypes</key>
+        <type>logical</type>
+      </entries>
+      <entries type="mlhdlcoder.wfa.dm.Setting" uuid="3ecf86cc-9f7c-47ef-89a4-fa681b1f4604">
+        <key>ProposeTypesUsing</key>
+        <stringValue>BothSimulationAndDerivedRanges</stringValue>
+        <type>char</type>
+      </entries>
+      <entries type="mlhdlcoder.wfa.dm.Setting" uuid="a94b57a9-0d9b-4823-b6e4-9fe9527cd35b">
+        <key>ProposeWordLengthsForDefaultFractionLength</key>
+        <type>logical</type>
+      </entries>
+      <entries type="mlhdlcoder.wfa.dm.Setting" uuid="eab194a2-ac3c-4d38-b3ab-925e270d4bc7">
+        <key>SafetyMargin</key>
+        <type>double</type>
+      </entries>
+      <entries type="mlhdlcoder.wfa.dm.Setting" uuid="932dc846-cdc1-4523-b309-1540c58043f0">
+        <key>StaticAnalysisQuickMode</key>
+        <type>logical</type>
+      </entries>
+      <entries type="mlhdlcoder.wfa.dm.Setting" uuid="b7664b3b-55a0-4299-b510-39473ad2c53a">
+        <doubleValue>inf</doubleValue>
+        <key>StaticAnalysisTimeoutMinutes</key>
+        <type>double</type>
+      </entries>
+      <entries type="mlhdlcoder.wfa.dm.Setting" uuid="d7f5413c-943a-4070-abdc-8efd9dba933e">
+        <key>TestBenchName</key>
+        <type>empty</type>
+      </entries>
+      <entries type="mlhdlcoder.wfa.dm.Setting" uuid="30ef942b-f7fd-4712-b553-994838c61dc5">
+        <key>TestNumerics</key>
+        <type>logical</type>
+      </entries>
+      <entries type="mlhdlcoder.wfa.dm.Setting" uuid="bf2e08bf-b411-411c-b302-467a860a6dbd">
+        <key>TypesTable</key>
+        <type>empty</type>
+      </entries>
+      <entries type="mlhdlcoder.wfa.dm.Setting" uuid="ac321008-7639-42c7-9955-47222485220d">
+        <key>UseManualRanges</key>
+        <type>logical</type>
+      </entries>
+      <entries type="mlhdlcoder.wfa.dm.Setting" uuid="5a6030c0-c580-4485-bc08-13d74289b517">
+        <key>fimath</key>
+        <stringValue>fimath(&apos;RoundingMethod&apos;, &apos;Floor&apos;, &apos;OverflowAction&apos;, &apos;Wrap&apos;, &apos;ProductMode&apos;, &apos;FullPrecision&apos;, &apos;MaxProductWordLength&apos;, 128, &apos;SumMode&apos;, &apos;FullPrecision&apos;, &apos;MaxSumWordLength&apos;, 128)</stringValue>
+        <type>char</type>
+      </entries>
+    </fixptSettings>
+    <latestWorkflow type="mlhdlcoder.wfa.dm.Workflow" uuid="7f473edd-784b-47ad-8204-f8c0d88297be">
+      <id>HLS#Generic ASIC/FPGA</id>
+      <settings type="mlhdlcoder.wfa.dm.HlsSettings" uuid="d59167ab-7c5c-42e6-ae92-0bbf239769cf">
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="b5f19e73-ab67-45a2-954f-12914378e2df">
+          <key>BitstreamBuildMode</key>
+          <stringValue>Internal</stringValue>
+          <type>char</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="bbe0626d-0bc4-42b0-8a5c-c9f22afc9a02">
+          <key>BuildBitstream</key>
+          <type>logical</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="46581312-0839-44e7-adbd-702315da1dad">
+          <key>BuildSpecifiedDirectory</key>
+          <type>empty</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="7e7cc217-92ef-454c-80da-cd87b63f60b5">
+          <boolValue>true</boolValue>
+          <key>CheckConformance</key>
+          <type>logical</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="208924ae-300b-4b6f-b951-53bdfa6475d1">
+          <key>CodeReplacementLibrary</key>
+          <stringValue>None</stringValue>
+          <type>char</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="90fcf98e-6b49-4784-a580-61447dff9ae2">
+          <key>ComplexImagPostfix</key>
+          <stringValue>_im</stringValue>
+          <type>char</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="d0d09ecb-139b-4265-ab4d-89cf74bcbeb3">
+          <key>ComplexRealPostfix</key>
+          <stringValue>_re</stringValue>
+          <type>char</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="581a5f11-4d39-45b1-8203-ef4767d27eef">
+          <key>CreateEmbeddedSystemProject</key>
+          <type>logical</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="053a50e6-deb8-47ab-9927-1db1d72d0426">
+          <key>CustomTclFile</key>
+          <type>empty</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="08a9fc3e-f767-455f-ae21-640240f100d2">
+          <boolValue>true</boolValue>
+          <key>DateComment</key>
+          <type>logical</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="05493d3a-65db-43bd-a536-b3d338ea075d">
+          <key>DeepLearningConfig</key>
+          <type>empty</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="1196956e-b838-4a35-a693-29caa46f60ef">
+          <key>Description</key>
+          <stringValue>class HlsConfig: HLS configuration objects.</stringValue>
+          <type>char</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="4f809e94-0d1a-4821-a1fe-c82cf9e68ce8">
+          <key>DesignFunctionName</key>
+          <type>empty</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="8ed7b6a2-c2b4-41c1-ba3c-4b634b774d41">
+          <key>EmbeddedSystemTool</key>
+          <stringValue>Xilinx PlanAhead with Embedded Design</stringValue>
+          <type>char</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="909b9b33-161e-4f75-81f0-aeca2ab9f6e1">
+          <key>EmbeddedToolProjFolder</key>
+          <stringValue>codegen/pa_prj</stringValue>
+          <type>char</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="ac169e2f-26aa-447a-92d0-279ca255c4c1">
+          <boolValue>true</boolValue>
+          <key>EnableTraceability</key>
+          <type>logical</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="7fd9d8ba-c560-40b5-9d8c-bfc70bbdb440">
+          <key>ExecutionMode</key>
+          <stringValue>Free running</stringValue>
+          <type>char</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="4867392c-1bc4-40bd-8f06-ac5772d962a5">
+          <key>FPToleranceStrategy</key>
+          <stringValue>Relative Error</stringValue>
+          <type>char</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="71a0f547-5198-486d-8a88-5885fa60f131">
+          <doubleValue>1e-07</doubleValue>
+          <key>FPToleranceValue</key>
+          <type>double</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="ab2b3910-a999-4dfc-8351-1c5bcd68d08f">
+          <key>FrameToSampleConversion</key>
+          <type>logical</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="c7edc99e-58b1-43b6-9611-99044936b515">
+          <key>GenerateCodeReplacementReport</key>
+          <type>logical</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="8ae65dae-e854-43db-940a-1fb0f47457ca">
+          <boolValue>true</boolValue>
+          <key>GenerateComments</key>
+          <type>logical</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="ad13aa73-ef87-4343-be04-cb1064ac011c">
+          <boolValue>true</boolValue>
+          <key>GenerateHLSCode</key>
+          <type>logical</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="6e8663c1-a5e7-49f0-aa20-eaa7c8d53a56">
+          <key>GenerateHLSCodeRegions</key>
+          <type>logical</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="2209e8f8-f02e-40fd-9d80-0591c6dceecf">
+          <boolValue>true</boolValue>
+          <key>GenerateHLSTestBench</key>
+          <type>logical</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="f1928aa3-72c9-4350-a035-60cd97b28b11">
+          <key>GenerateHostInterfaceScript</key>
+          <type>logical</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="7c28f764-bdf0-405d-bce6-f76447e65443">
+          <key>GenerateReport</key>
+          <type>logical</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="265a115c-7170-4ae1-920c-07fd017ba9a0">
+          <key>GenerateResourceReport</key>
+          <type>logical</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="2847ff9f-0e60-4603-80b0-20d9ca917b73">
+          <key>GpuConfig</key>
+          <type>empty</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="0817e235-e191-4624-888c-77a08af2705e">
+          <key>HLSTestBenchStimulus</key>
+          <stringValue>HLS Test bench stimulus</stringValue>
+          <type>char</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="87d023bd-8970-48e7-8c6a-41008091955b">
+          <key>IPAddress</key>
+          <stringValue>192.168.1.101</stringValue>
+          <type>char</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="8bed3e39-a662-4fc6-ab65-49a0e3e35dd8">
+          <key>IPCoreName</key>
+          <type>empty</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="2efa914b-1cf4-4e63-8669-86cfd3444c47">
+          <key>IPCoreNameSpecified</key>
+          <type>empty</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="56f2d231-5e3e-4476-8914-1a21f5ded5c5">
+          <key>IPCoreVendorName</key>
+          <type>empty</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="cb15d956-8aaa-49b2-ad65-bca068c8f1c0">
+          <key>IPCoreVersion</key>
+          <type>empty</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="9558b115-4ff5-4da1-8198-c6b9eab5e2d1">
+          <key>IPCoreVersionSpecified</key>
+          <type>empty</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="2f57b19a-0305-4326-8535-794bcceaf773">
+          <key>InitializeBlockRAM</key>
+          <type>logical</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="622a02a6-d63d-4902-bd1f-4edb2f3bf96b">
+          <key>InstantiateFunctions</key>
+          <type>logical</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="a3787b02-b0e4-490e-b6fc-f890df97bf4d">
+          <boolValue>true</boolValue>
+          <key>IsJSUIMode</key>
+          <type>logical</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="7c4936fe-5c9d-4c65-ad0b-fa624e275da6">
+          <key>LaunchConformanceReport</key>
+          <type>logical</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="44403f7d-d7a4-470f-90db-5fc595983358">
+          <key>LaunchReport</key>
+          <type>logical</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="5f2f78bf-75ec-45cd-8229-b8be7660655b">
+          <key>MATLABSourceComments</key>
+          <type>logical</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="2d08f65c-488d-46f9-8f73-5249169bf48f">
+          <key>MapPersistentVarsToRAM</key>
+          <type>logical</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="ad7c5f9d-0170-4397-b9c3-37239c162afd">
+          <key>ModulePrefix</key>
+          <type>empty</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="596ffd7b-c31b-450a-b038-d65b517b3185">
+          <key>Name</key>
+          <stringValue>HlsConfig</stringValue>
+          <type>char</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="f318b387-c129-4d88-8243-1bc4d37ec61f">
+          <key>ProgramTargetDevice</key>
+          <type>logical</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="2b89ffef-9ec0-4de6-8208-cf25f47c88d9">
+          <key>ProgrammingMethod</key>
+          <stringValue>Download</stringValue>
+          <type>char</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="5bbea31f-f397-4249-8e5e-42264660543b">
+          <key>ProjectDirectory</key>
+          <stringValue>/MATLAB Drive/Dat_Comp_Decomp/Encoder/v3_fixPt_PipeL_Latency_2clk</stringValue>
+          <type>char</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="da47399a-e785-442e-84b7-54ccce2f141a">
+          <key>RAMThreshold</key>
+          <stringValue>256</stringValue>
+          <type>char</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="51bae18d-7bad-4bf3-8a6b-b773aed2ecd1">
+          <key>ReferenceDesign</key>
+          <type>empty</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="39ce6531-d6bc-4eda-9751-602c68f953eb">
+          <key>ReferenceDesignPath</key>
+          <type>empty</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="accac569-2fe4-49b8-81bd-2e94814b37e1">
+          <key>ReportInfoVarName</key>
+          <type>empty</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="ac95d804-605a-4e3f-8048-b3dfb75d8427">
+          <key>ReservedWordPostfix</key>
+          <stringValue>_rsvd</stringValue>
+          <type>char</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="f3d7ed9e-757c-41da-bcd9-73a94f86e4e7">
+          <boolValue>true</boolValue>
+          <key>ReuseCommonOperations</key>
+          <type>logical</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="f75814e5-8d64-4dcd-ad8f-5f840c139e69">
+          <key>RowMajor</key>
+          <type>logical</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="78df9278-0a3a-4579-b011-d35f8d3cefdc">
+          <key>SSHPassword</key>
+          <stringValue>root</stringValue>
+          <type>char</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="83f7fecc-6e55-4bc4-8b0c-57ec0c497353">
+          <key>SSHUsername</key>
+          <stringValue>root</stringValue>
+          <type>char</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="8b26c1aa-a89c-41fc-a0c2-235dd4ef9838">
+          <boolValue>true</boolValue>
+          <key>SaturateOnIntegerOverflow</key>
+          <type>logical</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="8f64c99f-ae9b-448d-bc5a-1c0c29a5fd49">
+          <key>SimulateGeneratedCode</key>
+          <type>logical</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="40049889-d12f-461b-b5d5-f7c14a3c24e1">
+          <int64Value>-1</int64Value>
+          <key>SimulationIterationLimit</key>
+          <type>int64</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="878f8db4-205c-412c-aa00-5c6bc72826b0">
+          <key>SimulationTool</key>
+          <stringValue>Xilinx Vitis HLS</stringValue>
+          <type>char</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="e958a495-df37-465f-9586-4f43a6fd1d8b">
+          <key>SynthesisTool</key>
+          <stringValue>Xilinx Vitis HLS</stringValue>
+          <type>char</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="2cfc470c-9849-44c9-b976-3f85e05ca79d">
+          <key>SynthesisToolChipFamily</key>
+          <stringValue>Zynq</stringValue>
+          <type>char</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="d43239d4-96f7-4b85-872e-757fadb76dd5">
+          <key>SynthesisToolDeviceName</key>
+          <stringValue>xc7z010i</stringValue>
+          <type>char</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="14f06695-4402-48d0-893e-82b1d9054ffd">
+          <key>SynthesisToolPackageName</key>
+          <stringValue>clg225</stringValue>
+          <type>char</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="b80b413d-4f22-4c3f-a831-ee94e5475767">
+          <key>SynthesisToolSpeedValue</key>
+          <stringValue>-1L</stringValue>
+          <type>char</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="d039731e-0894-4046-ac79-e8a44fc4a038">
+          <key>SynthesizeGeneratedCode</key>
+          <type>logical</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="459414b6-ddc8-4741-ad57-4d77e9700464">
+          <key>TargetFrequency</key>
+          <type>double</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="567bfbe6-6d56-4811-85a0-421daaf35bf6">
+          <key>TargetLanguage</key>
+          <stringValue>SystemC</stringValue>
+          <type>char</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="484847bb-8a30-433b-9454-9c897ec4ad1f">
+          <key>TargetPlatform</key>
+          <type>empty</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="51da3a17-2c7f-4649-9cc8-0f2d8efad1c2">
+          <key>TestBenchName</key>
+          <type>empty</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="9db3a15d-c3e4-4193-ab71-80fc7be6c315">
+          <key>UseBuildSpecifiedDirectory</key>
+          <type>logical</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="b356497e-3a20-4119-bdc3-f3890a2f7cab">
+          <key>UseFiAccelForTestBench</key>
+          <type>logical</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="37f574a8-05b9-42e6-8b7a-90e43880b1a5">
+          <key>UserComment</key>
+          <type>empty</type>
+        </entries>
+        <entries type="mlhdlcoder.wfa.dm.Setting" uuid="b8b4c6d4-49c0-4653-a0a6-7a33ce1514ac">
+          <key>Workflow</key>
+          <stringValue>Generic ASIC/FPGA</stringValue>
+          <type>char</type>
+        </entries>
+      </settings>
+    </latestWorkflow>
+    <metadata type="mlhdlcoder.wfa.dm.ProjectMetadata" uuid="aadfe344-6487-45e3-ac49-f6543d75d6c3">
+      <client>hdlcoder</client>
+      <modifiedBy>R2026b</modifiedBy>
+      <modifiedOn>2026-11-29 14:32:57.0099</modifiedOn>
+      <platform>Linux64-bit</platform>
+      <version>24.04.5 LTS (Noble Numbat)</version>
+    </metadata>
+    <targetInfo type="mlhdlcoder.wfa.dm.TargetInfo" uuid="785fa2f6-6c71-421f-bcc7-e7baf4a47968">
+      <parameters type="mlhdlcoder.wfa.dm.TargetInfoParameter" uuid="17f85aa1-b01c-48ee-8272-3715cb6f97ab">
+        <choices></choices>
+        <name>ReferenceDesign</name>
+        <optionID>ReferenceDesign</optionID>
+      </parameters>
+      <parameters type="mlhdlcoder.wfa.dm.TargetInfoParameter" uuid="716ff7ec-f97c-4d31-b3b8-6e967d52fcce">
+        <choices>No synthesis tool specified</choices>
+        <choices>Cadence Stratus HLS</choices>
+        <choices>Xilinx Vitis HLS</choices>
+        <name>SynthesisTool</name>
+        <optionID>Tool</optionID>
+        <selected>Xilinx Vitis HLS</selected>
+      </parameters>
+      <parameters type="mlhdlcoder.wfa.dm.TargetInfoParameter" uuid="5326fa39-a1ff-4f40-8410-ed9362e8f6a1">
+        <choices>Artix UltraScale+</choices>
+        <choices>Artix7</choices>
+        <choices>Kintex UltraScale+</choices>
+        <choices>Kintex7</choices>
+        <choices>KintexU</choices>
+        <choices>Spartan7</choices>
+        <choices>Versal AI Core</choices>
+        <choices>Versal AI Edge</choices>
+        <choices>Versal Premium</choices>
+        <choices>Versal Prime</choices>
+        <choices>Virtex UltraScale+</choices>
+        <choices>Virtex UltraScale+ 58G</choices>
+        <choices>Virtex UltraScale+ HBM</choices>
+        <choices>Virtex7</choices>
+        <choices>VirtexU</choices>
+        <choices>Zynq</choices>
+        <choices>Zynq UltraScale+</choices>
+        <choices>Zynq UltraScale+ RFSoC</choices>
+        <name>SynthesisToolChipFamily</name>
+        <optionID>Family</optionID>
+        <selected>Zynq</selected>
+      </parameters>
+      <parameters type="mlhdlcoder.wfa.dm.TargetInfoParameter" uuid="fe0d410b-8884-4282-acd9-86eb8386276b">
+        <choices>xa7z010</choices>
+        <choices>xa7z020</choices>
+        <choices>xa7z030</choices>
+        <choices>xc7z007s</choices>
+        <choices>xc7z010</choices>
+        <choices>xc7z010i</choices>
+        <choices>xc7z012s</choices>
+        <choices>xc7z014s</choices>
+        <choices>xc7z015</choices>
+        <choices>xc7z015i</choices>
+        <choices>xc7z020</choices>
+        <choices>xc7z020i</choices>
+        <choices>xc7z030</choices>
+        <choices>xc7z030i</choices>
+        <choices>xc7z035</choices>
+        <choices>xc7z035i</choices>
+        <choices>xc7z045</choices>
+        <choices>xc7z045i</choices>
+        <choices>xc7z100</choices>
+        <choices>xc7z100i</choices>
+        <choices>xq7z020</choices>
+        <choices>xq7z030</choices>
+        <choices>xq7z045</choices>
+        <choices>xq7z100</choices>
+        <name>SynthesisToolDeviceName</name>
+        <optionID>Device</optionID>
+        <selected>xc7z010i</selected>
+      </parameters>
+      <parameters type="mlhdlcoder.wfa.dm.TargetInfoParameter" uuid="88542ee9-9ac3-443d-8939-c33aaee42c2f">
+        <choices>clg225</choices>
+        <choices>clg400</choices>
+        <name>SynthesisToolPackageName</name>
+        <optionID>Package</optionID>
+        <selected>clg225</selected>
+      </parameters>
+      <parameters type="mlhdlcoder.wfa.dm.TargetInfoParameter" uuid="16beac92-8e40-4f81-8b3e-58da57b52b64">
+        <choices>-1L</choices>
+        <name>SynthesisToolSpeedValue</name>
+        <optionID>Speed</optionID>
+        <selected>-1L</selected>
+      </parameters>
+      <parameters type="mlhdlcoder.wfa.dm.TargetInfoParameter" uuid="dc9a7930-2580-47f8-bb96-80ba0ec6f671">
+        <choices>0</choices>
+        <name>TargetFrequency</name>
+        <optionID>TargetFrequency</optionID>
+        <selected>0</selected>
+      </parameters>
+      <parameters type="mlhdlcoder.wfa.dm.TargetInfoParameter" uuid="61122550-68a5-44e3-870e-4e12a479cf62">
+        <choices></choices>
+        <name>TargetPlatform</name>
+        <optionID>Board</optionID>
+      </parameters>
+      <parameters type="mlhdlcoder.wfa.dm.TargetInfoParameter" uuid="6ac90dbf-5d82-491b-9856-c4e868b8c520">
+        <choices>Generic ASIC/FPGA</choices>
+        <choices>IP Core Generation</choices>
+        <name>Workflow</name>
+        <optionID>Workflow</optionID>
+        <selected>Generic ASIC/FPGA</selected>
+      </parameters>
+      <codegenWorkflow type="mlhdlcoder.wfa.dm.TargetInfoParameter" uuid="b019fd6b-8e8e-4a05-b875-f89b15ccccfb">
+        <choices>HDL</choices>
+        <choices>HLS</choices>
+        <name>CodegenWorkflow</name>
+        <optionID>CodegenWorkflow</optionID>
+        <selected>HLS</selected>
+      </codegenWorkflow>
+    </targetInfo>
+  </mlhdlcoder.wfa.dm.Project>
+</MF0>
