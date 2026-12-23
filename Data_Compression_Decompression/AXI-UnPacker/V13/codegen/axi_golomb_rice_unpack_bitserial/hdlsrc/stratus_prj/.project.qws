@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE QtCreatorSession>
+<!-- Written by Stratus IDE 4.6.2, 2026-12-23T15:11:53. -->
+<qtcreator>
+ <data>
+  <variable>CascadeSetActive</variable>
+  <value type="bool">false</value>
+ </data>
+ <data>
+  <variable>Color</variable>
+  <value type="QString">#666666</value>
+ </data>
+ <data>
+  <variable>EditorSettings</variable>
+  <value type="QByteArray">AAAAD0VkaXRvck1hbmFnZXJWNAAAAAEAAAEeAC8AaABvAG0AZQAvAGUAeABvAHQAaQBjAC8ASABMAFMAXwBUAGgAZQBzAGkAcwAvAEQAYQB0AGEAXwBDAG8AbQBwAHIAZQBzAHMAaQBvAG4AXwBEAGUAYwBvAG0AcAByAGUAcwBzAGkAbwBuAC8AQQBYAEkALQBVAG4AUABhAGMAawBlAHIALwBWADEAMwAvAGMAbwBkAGUAZwBlAG4ALwBhAHgAaQBfAGcAbwBsAG8AbQBiAF8AcgBpAGMAZQBfAHUAbgBwAGEAYwBrAF8AYgBpAHQAcwBlAHIAaQBhAGwALwBoAGQAbABzAHIAYwAvAHMAdAByAGEAdAB1AHMAXwBwAHIAagAvAHAAcgBvAGoAZQBjAHQALgB0AGMAbAAAAAwAAAAAGAAAAAEAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAEAAAEeAC8AaABvAG0AZQAvAGUAeABvAHQAaQBjAC8ASABMAFMAXwBUAGgAZQBzAGkAcwAvAEQAYQB0AGEAXwBDAG8AbQBwAHIAZQBzAHMAaQBvAG4AXwBEAGUAYwBvAG0AcAByAGUAcwBzAGkAbwBuAC8AQQBYAEkALQBVAG4AUABhAGMAawBlAHIALwBWADEAMwAvAGMAbwBkAGUAZwBlAG4ALwBhAHgAaQBfAGcAbwBsAG8AbQBiAF8AcgBpAGMAZQBfAHUAbgBwAGEAYwBrAF8AYgBpAHQAcwBlAHIAaQBhAGwALwBoAGQAbABzAHIAYwAvAHMAdAByAGEAdAB1AHMAXwBwAHIAagAvAHAAcgBvAGoAZQBjAHQALgB0AGMAbAAAABYAcAByAG8AagBlAGMAdAAuAHQAYwBsAAAAFENvcmUuUGxhaW5UZXh0RWRpdG9yAAABewAAAA1jdXJyZW50ZWRpdG9yAAABHgAvAGgAbwBtAGUALwBlAHgAbwB0AGkAYwAvAEgATABTAF8AVABoAGUAcwBpAHMALwBEAGEAdABhAF8AQwBvAG0AcAByAGUAcwBzAGkAbwBuAF8ARABlAGMAbwBtAHAAcgBlAHMAcwBpAG8AbgAvAEEAWABJAC0AVQBuAFAAYQBjAGsAZQByAC8AVgAxADMALwBjAG8AZABlAGcAZQBuAC8AYQB4AGkAXwBnAG8AbABvAG0AYgBfAHIAaQBjAGUAXwB1AG4AcABhAGMAawBfAGIAaQB0AHMAZQByAGkAYQBsAC8AaABkAGwAcwByAGMALwBzAHQAcgBhAHQAdQBzAF8AcAByAGoALwBwAHIAbwBqAGUAYwB0AC4AdABjAGwAAAAoAEMAbwByAGUALgBQAGwAYQBpAG4AVABlAHgAdABFAGQAaQB0AG8AcgAAABgAAAABAAAAAAAAAAAAAAABAAAAAAAAAAA=</value>
+ </data>
+ <data>
+  <variable>ProjectDependencies</variable>
+  <valuemap type="QVariantMap"/>
+ </data>
+ <data>
+  <variable>ProjectList</variable>
+  <valuelist type="QVariantList">
+   <value type="QString">/home/exotic/HLS_Thesis/Data_Compression_Decompression/AXI-UnPacker/V13/codegen/axi_golomb_rice_unpack_bitserial/hdlsrc/stratus_prj/stratus_prj.pro</value>
+   <value type="QString">/home/exotic/HLS_Thesis/Data_Compression_Decompression/AXI-UnPacker/V13/codegen/axi_golomb_rice_unpack_bitserial/hdlsrc/stratus_prj/project.tcl</value>
+  </valuelist>
+ </data>
+ <data>
+  <variable>StartupProject</variable>
+  <value type="QString">/home/exotic/HLS_Thesis/Data_Compression_Decompression/AXI-UnPacker/V13/codegen/axi_golomb_rice_unpack_bitserial/hdlsrc/stratus_prj/project.tcl</value>
+ </data>
+ <data>
+  <variable>value-ActiveMode</variable>
+  <value type="QString">Analysis</value>
+ </data>
+ <data>
+  <variable>value-Breakpoints</variable>
+  <valuelist type="QVariantList"/>
+ </data>
+ <data>
+  <variable>value-DefaultFormats</variable>
+  <valuemap type="QVariantMap"/>
+ </data>
+ <data>
+  <variable>value-IndividualFormats</variable>
+  <valuemap type="QVariantMap"/>
+ </data>
+ <data>
+  <variable>value-ProjectTree.ExpandData</variable>
+  <valuelist type="QVariantList">
+   <valuelist type="QVariantList">
+    <value type="QString">/home/exotic/HLS_Thesis/Data_Compression_Decompression/AXI-UnPacker/V13/codegen/axi_golomb_rice_unpack_bitserial/hdlsrc/stratus_prj</value>
+    <value type="QString">stratus_prj</value>
+   </valuelist>
+   <valuelist type="QVariantList">
+    <value type="QString">/home/exotic/HLS_Thesis/Data_Compression_Decompression/AXI-UnPacker/V13/codegen/axi_golomb_rice_unpack_bitserial/hdlsrc/stratus_prj</value>
+    <value type="QString">Other files</value>
+   </valuelist>
+   <valuelist type="QVariantList">
+    <value type="QString">/home/exotic/HLS_Thesis/Data_Compression_Decompression/AXI-UnPacker/V13/codegen/axi_golomb_rice_unpack_bitserial/hdlsrc/stratus_prj</value>
+    <value type="QString">Sources</value>
+   </valuelist>
+  </valuelist>
+ </data>
+ <data>
+  <variable>value-Watchers</variable>
+  <valuelist type="QVariantList"/>
+ </data>
+ <data>
+  <variable>valueKeys</variable>
+  <valuelist type="QVariantList">
+   <value type="QString">ActiveMode</value>
+   <value type="QString">Breakpoints</value>
+   <value type="QString">DefaultFormats</value>
+   <value type="QString">IndividualFormats</value>
+   <value type="QString">ProjectTree.ExpandData</value>
+   <value type="QString">Watchers</value>
+  </valuelist>
+ </data>
+</qtcreator>

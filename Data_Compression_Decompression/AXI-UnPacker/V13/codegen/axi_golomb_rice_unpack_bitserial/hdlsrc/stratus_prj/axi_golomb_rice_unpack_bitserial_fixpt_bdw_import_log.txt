@@ -1,0 +1,10 @@
+INFO: Searching /run/media/exotic/Cadence/Installed/STRATUS_24.01.001 for template
+INFO: Processing template tb.cc
+INFO: Processing template tb.h
+INFO: Processing template axi_golomb_rice_unpack_bitserial_fixpt.cc
+INFO: Processing template axi_golomb_rice_unpack_bitserial_fixpt.h
+INFO: Processing template system.cc
+INFO: Processing template system.h
+INFO: Processing template project.tcl
+INFO: Generating memory library memlib.
+INFO: Import successful
