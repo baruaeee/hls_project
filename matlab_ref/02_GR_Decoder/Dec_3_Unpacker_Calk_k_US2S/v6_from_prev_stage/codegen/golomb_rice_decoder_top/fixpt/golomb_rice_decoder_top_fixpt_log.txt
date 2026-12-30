@@ -1,0 +1,5 @@
+
+Warnings: 
+
+File: /MATLAB Drive/02_GR_Decoder/Dec_3_Unpacker_Calk_k_US2S/v6_from_prev_stage/axi_golomb_rice_unpack_bitserial.m, line : 51, column : 25. Expression 'q_n = uint8(15)' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.
+File: /MATLAB Drive/02_GR_Decoder/Dec_3_Unpacker_Calk_k_US2S/v6_from_prev_stage/axi_golomb_rice_unpack_bitserial.m, line : 61, column : 35. Expression 'k_clamped = uint8(8)' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.

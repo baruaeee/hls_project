@@ -1,0 +1,861 @@
+<!DOCTYPE HTML>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>Fixed-Point Report for full_decoder_with_neuron_top_fixpt</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style>
+	body { font-family: monospace; }
+	h2 { font-family: Arial, Helvetica, sans-serif; color: #990000; margin-top: 50px; }
+	table,th,td { border: 1px solid black; }
+	table { margin-top: 30px; }
+	th { align: center; font-weight: bold; }
+	tr.h { background-color: #99CCFF; }
+	tr.a { background-color: #EEEEFF; }
+	tr.b { background-color: #FFFFFF; }
+	tr.c { background-color: #FFA500; }
+	tr.a td, tr.b td { border-style: none; }
+	td.left { text-align: left; }
+	td.right { text-align: right; }
+	td.center { text-align: center; }
+	td.bold { font-weight: bold; }
+	pre { padding: 0px; margin: 0px; }
+	span { font-style: italic; }
+</style>
+</head>
+<body>
+<h3>Generated on  2026-12-29 21:19:52</h3>
+<p>The following table shows fixed point instrumentation results</p>
+<h2>Fixed-Point Report <span>neuron_decompressor<span></h2>
+<pre>function [x_rec, predicted] = neuron_decompressor(residual_in, predicted_in, reset)
+% NEURON_DECOMPRESSOR Pipelined LMS predictive coding decompressor (II = 1).
+% Reconstructs x_rec = predicted_in + residual_in and updates internal LMS
+% weights and bias identically to neuron_predictor.m.
+
+    fm = get_fimath();
+
+    NUM_TAPS  = fi(4, 0, 3, 0, fm);
+    SCALE_UP  = fi(4096, 0, 13, 0, fm);    % 2^12
+    INV_SCALE = fi(1/4096, 0, 14, 25, fm);  % 2^-12 (synthesizes to &gt;&gt; 12 wire slice)
+    MU_STEP   = fi(1/4096, 0, 14, 25, fm);  % 2^-12 (synthesizes to &gt;&gt; 12 wire slice)
+    W_MAX     = fi(16384, 0, 15, 0, fm);   % Clamp weights in Q12 (+/- 4.0)
+    B_MAX     = fi(32768, 0, 16, 0, fm);   % Clamp bias
+
+    persistent x_hist w b;
+    persistent b_next_reg b_next_valid;
+    persistent w_upd_reg b_upd_reg x_for_mac_0 x_for_mac_1 x_for_mac_2 x_for_mac_3 x_rec_for_mac mac_src_valid;
+    persistent p1_reg p2_reg p3_reg p4_reg b_for_prod_reg x_for_prod_reg res_for_prod_reg grad_x_prod_0 grad_x_prod_1 grad_x_prod_2 grad_x_prod_3 prod_valid;
+    persistent sum01_reg sum23_reg b_for_sum_reg x_for_sum_reg res_for_sum_reg grad_x_sum_0 grad_x_sum_1 grad_x_sum_2 grad_x_sum_3 sum_valid;
+    persistent res_reg grad_x_res_0 grad_x_res_1 grad_x_res_2 grad_x_res_3 res_valid;
+    persistent w_delta_reg b_delta_reg delta_valid;
+
+    res_val  = fi(double(residual_in), 1, 10, 0, fm);
+    pred_val = fi(double(predicted_in), 1, 11, 0, fm);
+    x_curr   = fi(pred_val + res_val, 1, 11, 0, fm);
+
+    if isempty(x_hist) || reset
+        x_hist           = fi(zeros(fi_toint(NUM_TAPS), 1), 1, 11, 0, fm);
+        w                = fi(zeros(fi_toint(NUM_TAPS), 1), 1, 14, 0, fm);
+        w(1)             = SCALE_UP; % 1.0 in Q12
+        b                = fi(0, 1, 12, 0, fm);
+
+        b_next_reg       = fi(0, 1, 12, 0, fm);
+        b_next_valid     = false;
+
+        w_upd_reg        = fi(zeros(fi_toint(NUM_TAPS), 1), 1, 14, 0, fm);
+        w_upd_reg(1)     = SCALE_UP; % 1.0 in Q12
+        b_upd_reg        = fi(0, 1, 12, 0, fm);
+        x_for_mac_0      = fi(0, 1, 11, 0, fm);
+        x_for_mac_1      = fi(0, 1, 11, 0, fm);
+        x_for_mac_2      = fi(0, 1, 11, 0, fm);
+        x_for_mac_3      = fi(0, 1, 11, 0, fm);
+        x_rec_for_mac    = fi(0, 1, 11, 0, fm);
+        mac_src_valid    = false;
+
+        p1_reg           = fi(0, 1, 24, 0, fm);
+        p2_reg           = fi(0, 1, 21, 0, fm);
+        p3_reg           = fi(0, 1, 22, 0, fm);
+        p4_reg           = fi(0, 1, 22, 0, fm);
+        b_for_prod_reg   = fi(0, 1, 12, 0, fm);
+        x_for_prod_reg   = fi(0, 1, 11, 0, fm);
+        res_for_prod_reg = fi(0, 1, 10, 0, fm);
+        grad_x_prod_0    = fi(0, 1, 11, 0, fm);
+        grad_x_prod_1    = fi(0, 1, 11, 0, fm);
+        grad_x_prod_2    = fi(0, 1, 11, 0, fm);
+        grad_x_prod_3    = fi(0, 1, 11, 0, fm);
+        prod_valid       = false;
+
+        sum01_reg        = fi(0, 1, 23, 0, fm);
+        sum23_reg        = fi(0, 1, 23, 0, fm);
+        b_for_sum_reg    = fi(0, 1, 12, 0, fm);
+        x_for_sum_reg    = fi(0, 1, 11, 0, fm);
+        res_for_sum_reg  = fi(0, 1, 11, 0, fm);
+        grad_x_sum_0     = fi(0, 1, 11, 0, fm);
+        grad_x_sum_1     = fi(0, 1, 11, 0, fm);
+        grad_x_sum_2     = fi(0, 1, 11, 0, fm);
+        grad_x_sum_3     = fi(0, 1, 11, 0, fm);
+        sum_valid        = false;
+
+        res_reg          = fi(0, 1, 11, 0, fm);
+        grad_x_res_0     = fi(0, 1, 11, 0, fm);
+        grad_x_res_1     = fi(0, 1, 11, 0, fm);
+        grad_x_res_2     = fi(0, 1, 11, 0, fm);
+        grad_x_res_3     = fi(0, 1, 11, 0, fm);
+        res_valid        = false;
+
+        w_delta_reg      = fi(zeros(fi_toint(NUM_TAPS), 1), 1, 8, 0, fm);
+        b_delta_reg      = fi(0, 1, 10, 0, fm);
+        delta_valid      = false;
+    end
+
+    coder.hdl.literaltext("#pragma HLS PIPELINE II=1");
+
+    predicted = fi(0, 1, 11, 0, fm);
+    x_rec     = fi(0, 1, 11, 0, fm);
+
+    % --- Stage 0: Commit pre-clamped b_next_reg ---
+    if b_next_valid
+        b(:) = b_next_reg;
+    end
+
+    % --- Stage 1: Compute clamped b_next_reg &amp; commit weights w ---
+    if delta_valid
+        b_next_reg(:)   = max(min(b + b_delta_reg, B_MAX), fi_uminus(B_MAX));
+        b_next_valid(:) = true;
+        for i = fi(1, 0, 1, 0, fm):NUM_TAPS
+            w(i) = max(min(w(i) + w_delta_reg(i), W_MAX), fi_uminus(W_MAX));
+        end
+    else
+        b_next_reg(:)   = 0;
+        b_next_valid(:) = false;
+    end
+
+    % --- Stage 2: Compute LMS gradient deltas from registered res_reg ---
+    if res_valid
+        b_delta_reg(:)    = floor((res_reg * SCALE_UP) * MU_STEP);
+        w_delta_reg(1) = floor((res_reg * grad_x_res_0) * MU_STEP);
+        w_delta_reg(2) = floor((res_reg * grad_x_res_1) * MU_STEP);
+        w_delta_reg(3) = floor((res_reg * grad_x_res_2) * MU_STEP);
+        w_delta_reg(4) = floor((res_reg * grad_x_res_3) * MU_STEP);
+        delta_valid(:)    = true;
+    else
+        b_delta_reg(:)    = 0;
+        w_delta_reg(:)    = zeros(fi_toint(NUM_TAPS), 1);
+        delta_valid(:)    = false;
+    end
+
+    % --- Stage 3: Compute local prediction &amp; latch residual for adaptation ---
+    if sum_valid
+        acc          = fi(b_for_sum_reg + (sum01_reg + sum23_reg), 1, 23, 0, fm);
+        predicted(:)    = floor(acc * INV_SCALE);
+        x_rec(:)        = x_for_sum_reg;
+
+        res_reg(:)      = res_for_sum_reg;
+        grad_x_res_0(:) = grad_x_sum_0;
+        grad_x_res_1(:) = grad_x_sum_1;
+        grad_x_res_2(:) = grad_x_sum_2;
+        grad_x_res_3(:) = grad_x_sum_3;
+        res_valid(:)    = true;
+    else
+        res_reg(:)      = 0;
+        grad_x_res_0(:) = 0;
+        grad_x_res_1(:) = 0;
+        grad_x_res_2(:) = 0;
+        grad_x_res_3(:) = 0;
+        res_valid(:)    = false;
+    end
+
+    % --- Stage 4: Form partial sums from registered MAC products ---
+    if prod_valid
+        sum01_reg(:)       = p1_reg + p2_reg;
+        sum23_reg(:)       = p3_reg + p4_reg;
+        b_for_sum_reg(:)   = b_for_prod_reg;
+        x_for_sum_reg(:)   = x_for_prod_reg;
+        res_for_sum_reg(:) = res_for_prod_reg;
+        grad_x_sum_0(:)    = grad_x_prod_0;
+        grad_x_sum_1(:)    = grad_x_prod_1;
+        grad_x_sum_2(:)    = grad_x_prod_2;
+        grad_x_sum_3(:)    = grad_x_prod_3;
+        sum_valid(:)       = true;
+    else
+        sum01_reg(:)       = 0;
+        sum23_reg(:)       = 0;
+        b_for_sum_reg(:)   = 0;
+        x_for_sum_reg(:)   = 0;
+        res_for_sum_reg(:) = 0;
+        grad_x_sum_0(:)    = 0;
+        grad_x_sum_1(:)    = 0;
+        grad_x_sum_2(:)    = 0;
+        grad_x_sum_3(:)    = 0;
+        sum_valid(:)       = false;
+    end
+
+    % --- Stage 5: Multiply using registered w_upd_reg &amp; register products ---
+    if mac_src_valid
+        p1_reg(:)           = x_for_mac_0 * w_upd_reg(1);
+        p2_reg(:)           = x_for_mac_1 * w_upd_reg(2);
+        p3_reg(:)           = x_for_mac_2 * w_upd_reg(3);
+        p4_reg(:)           = x_for_mac_3 * w_upd_reg(4);
+        b_for_prod_reg(:)   = b_upd_reg;
+        x_for_prod_reg(:)   = x_rec_for_mac;
+        res_for_prod_reg(:) = res_val;
+        grad_x_prod_0(:)    = x_for_mac_0;
+        grad_x_prod_1(:)    = x_for_mac_1;
+        grad_x_prod_2(:)    = x_for_mac_2;
+        grad_x_prod_3(:)    = x_for_mac_3;
+        prod_valid(:)       = true;
+    else
+        p1_reg(:)           = 0;
+        p2_reg(:)           = 0;
+        p3_reg(:)           = 0;
+        p4_reg(:)           = 0;
+        b_for_prod_reg(:)   = 0;
+        x_for_prod_reg(:)   = 0;
+        res_for_prod_reg(:) = 0;
+        grad_x_prod_0(:)    = 0;
+        grad_x_prod_1(:)    = 0;
+        grad_x_prod_2(:)    = 0;
+        grad_x_prod_3(:)    = 0;
+        prod_valid(:)       = false;
+    end
+
+    % --- Stage 6: Latch w_upd_reg, b_upd_reg, and inputs for next MAC ---
+    for i = fi(1, 0, 1, 0, fm):NUM_TAPS
+        w_upd_reg(i) = w(i);
+    end
+    b_upd_reg(:)     = b;
+    x_for_mac_0(:)   = x_hist(1);
+    x_for_mac_1(:)   = x_hist(2);
+    x_for_mac_2(:)   = x_hist(3);
+    x_for_mac_3(:)   = x_hist(4);
+    x_rec_for_mac(:) = x_curr;
+    mac_src_valid(:) = true;
+
+    % --- Stage 7: Shift reconstructed history delay line ---
+    for i = NUM_TAPS:fi(-1, 1, 2, 0, fm):fi(2, 0, 2, 0, fm)
+        x_hist(i) = x_hist(i-fi(1, 0, 1, 0, fm));
+    end
+    x_hist(1) = x_curr;
+end</pre><TABLE><TR class="h"><th>Variable Name</th><th>Type</th><th>Sim Min</th><th>Sim Max</th></TR><TR class="a">
+<TD class="left">B_MAX</TD><TD class="left">numerictype(0, 16, 0)</TD><TD class="right">32768</TD><TD class="right">32768</TD></TR>
+<TR class="b">
+<TD class="left">INV_SCALE</TD><TD class="left">numerictype(0, 14, 25)</TD><TD class="right">0.000244140625</TD><TD class="right">0.000244140625</TD></TR>
+<TR class="a">
+<TD class="left">MU_STEP</TD><TD class="left">numerictype(0, 14, 25)</TD><TD class="right">0.000244140625</TD><TD class="right">0.000244140625</TD></TR>
+<TR class="b">
+<TD class="left">NUM_TAPS</TD><TD class="left">numerictype(0, 3, 0)</TD><TD class="right">4</TD><TD class="right">4</TD></TR>
+<TR class="a">
+<TD class="left">SCALE_UP</TD><TD class="left">numerictype(0, 13, 0)</TD><TD class="right">4096</TD><TD class="right">4096</TD></TR>
+<TR class="b">
+<TD class="left">W_MAX</TD><TD class="left">numerictype(0, 15, 0)</TD><TD class="right">16384</TD><TD class="right">16384</TD></TR>
+<TR class="a">
+<TD class="left">acc</TD><TD class="left">numerictype(1, 23, 0)</TD><TD class="right">-3225837</TD><TD class="right">4043079</TD></TR>
+<TR class="b">
+<TD class="left">b</TD><TD class="left">numerictype(1, 12, 0)</TD><TD class="right">-1319</TD><TD class="right">987</TD></TR>
+<TR class="a">
+<TD class="left">b_delta_reg</TD><TD class="left">numerictype(1, 10, 0)</TD><TD class="right">-367</TD><TD class="right">322</TD></TR>
+<TR class="b">
+<TD class="left">b_for_prod_reg</TD><TD class="left">numerictype(1, 12, 0)</TD><TD class="right">-1319</TD><TD class="right">987</TD></TR>
+<TR class="a">
+<TD class="left">b_for_sum_reg</TD><TD class="left">numerictype(1, 12, 0)</TD><TD class="right">-1319</TD><TD class="right">987</TD></TR>
+<TR class="b">
+<TD class="left">b_next_reg</TD><TD class="left">numerictype(1, 12, 0)</TD><TD class="right">-1319</TD><TD class="right">987</TD></TR>
+<TR class="a">
+<TD class="left">b_next_valid</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">b_upd_reg</TD><TD class="left">numerictype(1, 12, 0)</TD><TD class="right">-1319</TD><TD class="right">987</TD></TR>
+<TR class="a">
+<TD class="left">delta_valid</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">grad_x_prod_0</TD><TD class="left">numerictype(1, 11, 0)</TD><TD class="right">-1014</TD><TD class="right">1010</TD></TR>
+<TR class="a">
+<TD class="left">grad_x_prod_1</TD><TD class="left">numerictype(1, 11, 0)</TD><TD class="right">-1014</TD><TD class="right">1010</TD></TR>
+<TR class="b">
+<TD class="left">grad_x_prod_2</TD><TD class="left">numerictype(1, 11, 0)</TD><TD class="right">-1014</TD><TD class="right">1010</TD></TR>
+<TR class="a">
+<TD class="left">grad_x_prod_3</TD><TD class="left">numerictype(1, 11, 0)</TD><TD class="right">-1014</TD><TD class="right">1010</TD></TR>
+<TR class="b">
+<TD class="left">grad_x_res_0</TD><TD class="left">numerictype(1, 11, 0)</TD><TD class="right">-1014</TD><TD class="right">1010</TD></TR>
+<TR class="a">
+<TD class="left">grad_x_res_1</TD><TD class="left">numerictype(1, 11, 0)</TD><TD class="right">-1014</TD><TD class="right">1010</TD></TR>
+<TR class="b">
+<TD class="left">grad_x_res_2</TD><TD class="left">numerictype(1, 11, 0)</TD><TD class="right">-1014</TD><TD class="right">1010</TD></TR>
+<TR class="a">
+<TD class="left">grad_x_res_3</TD><TD class="left">numerictype(1, 11, 0)</TD><TD class="right">-1014</TD><TD class="right">1010</TD></TR>
+<TR class="b">
+<TD class="left">grad_x_sum_0</TD><TD class="left">numerictype(1, 11, 0)</TD><TD class="right">-1014</TD><TD class="right">1010</TD></TR>
+<TR class="a">
+<TD class="left">grad_x_sum_1</TD><TD class="left">numerictype(1, 11, 0)</TD><TD class="right">-1014</TD><TD class="right">1010</TD></TR>
+<TR class="b">
+<TD class="left">grad_x_sum_2</TD><TD class="left">numerictype(1, 11, 0)</TD><TD class="right">-1014</TD><TD class="right">1010</TD></TR>
+<TR class="a">
+<TD class="left">grad_x_sum_3</TD><TD class="left">numerictype(1, 11, 0)</TD><TD class="right">-1014</TD><TD class="right">1010</TD></TR>
+<TR class="b">
+<TD class="left">i</TD><TD class="left">numerictype(0, 3, 0)</TD><TD class="right">1</TD><TD class="right">4</TD></TR>
+<TR class="a">
+<TD class="left">mac_src_valid</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">p1_reg</TD><TD class="left">numerictype(1, 24, 0)</TD><TD class="right">-4264568</TD><TD class="right">4246040</TD></TR>
+<TR class="a">
+<TD class="left">p2_reg</TD><TD class="left">numerictype(1, 21, 0)</TD><TD class="right">-554772</TD><TD class="right">558624</TD></TR>
+<TR class="b">
+<TD class="left">p3_reg</TD><TD class="left">numerictype(1, 22, 0)</TD><TD class="right">-1169304</TD><TD class="right">1180531</TD></TR>
+<TR class="a">
+<TD class="left">p4_reg</TD><TD class="left">numerictype(1, 22, 0)</TD><TD class="right">-1677264</TD><TD class="right">1697076</TD></TR>
+<TR class="b">
+<TD class="left">pred_val</TD><TD class="left">numerictype(1, 11, 0)</TD><TD class="right">-1002</TD><TD class="right">1005</TD></TR>
+<TR class="a">
+<TD class="left">predicted</TD><TD class="left">numerictype(1, 11, 0)</TD><TD class="right">-788</TD><TD class="right">987</TD></TR>
+<TR class="b">
+<TD class="left">predicted_in</TD><TD class="left">double</TD><TD class="right">-1002</TD><TD class="right">1005</TD></TR>
+<TR class="a">
+<TD class="left">prod_valid</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">res_for_prod_reg</TD><TD class="left">numerictype(1, 10, 0)</TD><TD class="right">-367</TD><TD class="right">322</TD></TR>
+<TR class="a">
+<TD class="left">res_for_sum_reg</TD><TD class="left">numerictype(1, 11, 0)</TD><TD class="right">-367</TD><TD class="right">322</TD></TR>
+<TR class="b">
+<TD class="left">res_reg</TD><TD class="left">numerictype(1, 11, 0)</TD><TD class="right">-367</TD><TD class="right">322</TD></TR>
+<TR class="a">
+<TD class="left">res_val</TD><TD class="left">numerictype(1, 10, 0)</TD><TD class="right">-367</TD><TD class="right">322</TD></TR>
+<TR class="b">
+<TD class="left">res_valid</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">reset</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">residual_in</TD><TD class="left">numerictype(1, 11, 0)</TD><TD class="right">-367</TD><TD class="right">322</TD></TR>
+<TR class="a">
+<TD class="left">sum01_reg</TD><TD class="left">numerictype(1, 23, 0)</TD><TD class="right">-3735752</TD><TD class="right">4042752</TD></TR>
+<TR class="b">
+<TD class="left">sum23_reg</TD><TD class="left">numerictype(1, 23, 0)</TD><TD class="right">-2798550</TD><TD class="right">2816403</TD></TR>
+<TR class="a">
+<TD class="left">sum_valid</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">w</TD><TD class="left">numerictype(1, 14, 0) 4 x 1 </TD><TD class="right">-1700</TD><TD class="right">4225</TD></TR>
+<TR class="a">
+<TD class="left">w_delta_reg</TD><TD class="left">numerictype(1, 8, 0) 4 x 1 </TD><TD class="right">-89</TD><TD class="right">30</TD></TR>
+<TR class="b">
+<TD class="left">w_upd_reg</TD><TD class="left">numerictype(1, 14, 0) 4 x 1 </TD><TD class="right">-1700</TD><TD class="right">4225</TD></TR>
+<TR class="a">
+<TD class="left">x_curr</TD><TD class="left">numerictype(1, 11, 0)</TD><TD class="right">-1014</TD><TD class="right">1010</TD></TR>
+<TR class="b">
+<TD class="left">x_for_mac_0</TD><TD class="left">numerictype(1, 11, 0)</TD><TD class="right">-1014</TD><TD class="right">1010</TD></TR>
+<TR class="a">
+<TD class="left">x_for_mac_1</TD><TD class="left">numerictype(1, 11, 0)</TD><TD class="right">-1014</TD><TD class="right">1010</TD></TR>
+<TR class="b">
+<TD class="left">x_for_mac_2</TD><TD class="left">numerictype(1, 11, 0)</TD><TD class="right">-1014</TD><TD class="right">1010</TD></TR>
+<TR class="a">
+<TD class="left">x_for_mac_3</TD><TD class="left">numerictype(1, 11, 0)</TD><TD class="right">-1014</TD><TD class="right">1010</TD></TR>
+<TR class="b">
+<TD class="left">x_for_prod_reg</TD><TD class="left">numerictype(1, 11, 0)</TD><TD class="right">-1014</TD><TD class="right">1010</TD></TR>
+<TR class="a">
+<TD class="left">x_for_sum_reg</TD><TD class="left">numerictype(1, 11, 0)</TD><TD class="right">-1014</TD><TD class="right">1010</TD></TR>
+<TR class="b">
+<TD class="left">x_hist</TD><TD class="left">numerictype(1, 11, 0) 4 x 1 </TD><TD class="right">-1014</TD><TD class="right">1010</TD></TR>
+<TR class="a">
+<TD class="left">x_rec</TD><TD class="left">numerictype(1, 11, 0)</TD><TD class="right">-1014</TD><TD class="right">1010</TD></TR>
+<TR class="b">
+<TD class="left">x_rec_for_mac</TD><TD class="left">numerictype(1, 11, 0)</TD><TD class="right">-1014</TD><TD class="right">1010</TD></TR>
+</TABLE>
+
+<h2>Fixed-Point Report <span>axi_golomb_rice_unpack_bitserial<span></h2>
+<pre>function [u_rec, u_valid, tready_out, saw_tlast] = ...
+    axi_golomb_rice_unpack_bitserial(tdata_in, tvalid_in, tlast_in, k_in, reset)
+% AXI_GOLOMB_RICE_UNPACK_BITSERIAL Bit-serial Golomb-Rice unpacker with
+% 11-bit escape payload support and explicit uint16/uint8 types.
+
+    fm = get_fimath();
+
+    coder.hdl.literaltext("#pragma HLS PIPELINE II=1");
+
+    persistent bit_buf avail_bits last_flag
+    persistent state q_cnt r_shift bit_idx k_latch
+
+    S_Q   = fi(uint8(0), 0, 1, 0, fm);
+    S_R   = fi(uint8(1), 0, 1, 0, fm);
+    S_ESC = fi(uint8(2), 0, 2, 0, fm);
+
+    if isempty(bit_buf) || logical(reset)
+        bit_buf    = fi(uint64(0), 0, 64, 0, fm);
+        avail_bits = fi(uint8(0), 0, 6, 0, fm);
+        last_flag  = false;
+        state      = fi(S_Q, 0, 2, 0, fm);
+        q_cnt      = fi(uint8(0), 0, 4, 0, fm);
+        r_shift    = fi(uint16(0), 0, 11, 0, fm);
+        bit_idx    = fi(uint8(0), 0, 4, 0, fm);
+        k_latch    = fi(uint8(0), 0, 4, 0, fm);
+    end
+
+    buf_n   = fi(bit_buf, 0, 64, 0, fm);
+    avail_n = fi(avail_bits, 0, 6, 0, fm);
+    last_n  = last_flag;
+    state_n = fi(state, 0, 2, 0, fm);
+    q_n     = fi(q_cnt, 0, 4, 0, fm);
+    r_n     = fi(r_shift, 0, 11, 0, fm);
+    idx_n   = fi(bit_idx, 0, 4, 0, fm);
+    k_n     = fi(k_latch, 0, 4, 0, fm);
+    u_n     = fi(uint16(0), 0, 11, 0, fm);
+    vld_n   = false;
+
+    if avail_n &gt; uint8(0)
+        cur_bit = fi(fi_bitand(bitshift(buf_n, -int32(63)), uint64(1)), 0, 1, 0, fm);
+        buf_n(:)   = bitshift(buf_n, 1);
+        avail_n(:) = avail_n - uint8(1);
+
+        if state == S_Q
+            if cur_bit == uint64(0)
+                if q_cnt &lt; uint8(15)
+                    q_n(:) = q_cnt + uint8(1);
+                else
+                    %F2F: No information found for converting the following block of code
+                    %F2F: Start block
+                    q_n(:) = uint8(15);
+                    %F2F: End block
+                end
+            else
+                if q_cnt &gt;= uint8(15)
+                    state_n(:) = S_ESC;
+                    idx_n(:)   = uint8(0);
+                    r_n(:)     = uint16(0);
+                else
+                    k_clamped = fi(fi_bitand(uint8(k_in), uint8(15)), 0, 4, 0, fm);
+                    if k_clamped &gt; uint8(8)
+                        %F2F: No information found for converting the following block of code
+                        %F2F: Start block
+                        k_clamped(:) = uint8(8);
+                        %F2F: End block
+                    end
+                    k_n(:)     = k_clamped;
+                    state_n(:) = S_R;
+                    idx_n(:)   = uint8(0);
+                    r_n(:)     = uint16(0);
+                end
+            end
+
+        elseif state == S_R
+            r_n(:) = fi_bitor(bitshift(r_shift, 1), uint16(cur_bit));
+            if (bit_idx + uint8(1)) &gt;= k_latch
+                u_n(:)     = fi_bitor(bitshift(uint16(q_cnt), int32(k_latch)), r_n);
+                vld_n(:)   = true;
+                q_n(:)     = uint8(0);
+                state_n(:) = S_Q;
+            else
+                idx_n(:) = bit_idx + uint8(1);
+            end
+
+        elseif state == S_ESC
+            r_n(:) = fi_bitor(bitshift(r_shift, 1), uint16(cur_bit));
+            if (bit_idx + uint8(1)) &gt;= uint8(11)
+                u_n(:)     = fi_bitand(r_n, uint16(2047));
+                vld_n(:)   = true;
+                q_n(:)     = uint8(0);
+                state_n(:) = S_Q;
+            else
+                idx_n(:) = bit_idx + uint8(1);
+            end
+        end
+    end
+
+    % AXI refill
+    can_accept = (avail_bits &lt;= uint8(32)) &amp;&amp; (~last_flag);
+    tready_out = can_accept;
+    if logical(tvalid_in) &amp;&amp; can_accept
+        shift_left = fi(int32(32) - int32(avail_n), 0, 6, 0, fm);
+        buf_n(:)      = fi_bitor(buf_n, bitshift(uint64(uint32(tdata_in)), fi_toint(shift_left)));
+        avail_n(:)    = avail_n + uint8(32);
+        if logical(tlast_in)
+            last_n(:) = true;
+        end
+    end
+
+    % Commit state
+    bit_buf(:)    = buf_n;
+    avail_bits(:) = avail_n;
+    last_flag(:)  = last_n;
+    state(:)      = state_n;
+    q_cnt(:)      = q_n;
+    r_shift(:)    = r_n;
+    bit_idx(:)    = idx_n;
+    k_latch(:)    = k_n;
+
+    u_rec     = fi(fi_bitand(u_n, uint16(2047)), 0, 11, 0, fm);
+    u_valid   = vld_n;
+    saw_tlast = last_flag;
+end</pre><TABLE><TR class="h"><th>Variable Name</th><th>Type</th><th>Sim Min</th><th>Sim Max</th></TR><TR class="a">
+<TD class="left">S_ESC</TD><TD class="left">numerictype(0, 2, 0)</TD><TD class="right">2</TD><TD class="right">2</TD></TR>
+<TR class="b">
+<TD class="left">S_Q</TD><TD class="left">numerictype(0, 1, 0)</TD><TD class="right">0</TD><TD class="right">0</TD></TR>
+<TR class="a">
+<TD class="left">S_R</TD><TD class="left">numerictype(0, 1, 0)</TD><TD class="right">1</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">avail_bits</TD><TD class="left">numerictype(0, 6, 0)</TD><TD class="right">0</TD><TD class="right">63</TD></TR>
+<TR class="a">
+<TD class="left">avail_n</TD><TD class="left">numerictype(0, 6, 0)</TD><TD class="right">0</TD><TD class="right">63</TD></TR>
+<TR class="b">
+<TD class="left">bit_buf</TD><TD class="left">numerictype(0, 64, 0)</TD><TD class="right">0</TD><TD class="right">1.8409568281419459e+19</TD></TR>
+<TR class="a">
+<TD class="left">bit_idx</TD><TD class="left">numerictype(0, 4, 0)</TD><TD class="right">0</TD><TD class="right">10</TD></TR>
+<TR class="b">
+<TD class="left">buf_n</TD><TD class="left">numerictype(0, 64, 0)</TD><TD class="right">0</TD><TD class="right">1.8409568281419459e+19</TD></TR>
+<TR class="a">
+<TD class="left">can_accept</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">cur_bit</TD><TD class="left">numerictype(0, 1, 0)</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">idx_n</TD><TD class="left">numerictype(0, 4, 0)</TD><TD class="right">0</TD><TD class="right">10</TD></TR>
+<TR class="b">
+<TD class="left">k_clamped</TD><TD class="left">numerictype(0, 4, 0)</TD><TD class="right">1</TD><TD class="right">8</TD></TR>
+<TR class="a">
+<TD class="left">k_in</TD><TD class="left">numerictype(0, 4, 0)</TD><TD class="right">1</TD><TD class="right">8</TD></TR>
+<TR class="b">
+<TD class="left">k_latch</TD><TD class="left">numerictype(0, 4, 0)</TD><TD class="right">0</TD><TD class="right">8</TD></TR>
+<TR class="a">
+<TD class="left">k_n</TD><TD class="left">numerictype(0, 4, 0)</TD><TD class="right">0</TD><TD class="right">8</TD></TR>
+<TR class="b">
+<TD class="left">last_flag</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">last_n</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">q_cnt</TD><TD class="left">numerictype(0, 4, 0)</TD><TD class="right">0</TD><TD class="right">15</TD></TR>
+<TR class="a">
+<TD class="left">q_n</TD><TD class="left">numerictype(0, 4, 0)</TD><TD class="right">0</TD><TD class="right">15</TD></TR>
+<TR class="b">
+<TD class="left">r_n</TD><TD class="left">numerictype(0, 11, 0)</TD><TD class="right">0</TD><TD class="right">644</TD></TR>
+<TR class="a">
+<TD class="left">r_shift</TD><TD class="left">numerictype(0, 11, 0)</TD><TD class="right">0</TD><TD class="right">644</TD></TR>
+<TR class="b">
+<TD class="left">reset</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">saw_tlast</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">shift_left</TD><TD class="left">numerictype(0, 6, 0)</TD><TD class="right">1</TD><TD class="right">32</TD></TR>
+<TR class="a">
+<TD class="left">state</TD><TD class="left">numerictype(0, 2, 0)</TD><TD class="right">0</TD><TD class="right">2</TD></TR>
+<TR class="b">
+<TD class="left">state_n</TD><TD class="left">numerictype(0, 2, 0)</TD><TD class="right">0</TD><TD class="right">2</TD></TR>
+<TR class="a">
+<TD class="left">tdata_in</TD><TD class="left">numerictype(0, 32, 0)</TD><TD class="right">0</TD><TD class="right">4091408046</TD></TR>
+<TR class="b">
+<TD class="left">tlast_in</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">tready_out</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">tvalid_in</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">u_n</TD><TD class="left">numerictype(0, 11, 0)</TD><TD class="right">0</TD><TD class="right">733</TD></TR>
+<TR class="b">
+<TD class="left">u_rec</TD><TD class="left">numerictype(0, 11, 0)</TD><TD class="right">0</TD><TD class="right">733</TD></TR>
+<TR class="a">
+<TD class="left">u_valid</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">vld_n</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+</TABLE>
+
+<h2>Fixed-Point Report <span>golomb_rice_decoder_top<span></h2>
+<pre>function [u_rec, u_valid, tready_out, saw_tlast] = ...
+    golomb_rice_decoder_top(tdata_in, tvalid_in, tlast_in, reset)
+%#codegen
+% Boundary discipline: the ONLY state crossing the unpack&lt;-&gt;estimator
+% boundary is the window (win_sum, u_hist). k is comb from that state.
+% Safe: the unpacker reads k_in only at a stop bit, which is always
+% &gt;= 1 cycle after the previous emit (win_sum registers AT the emit).
+fm = get_fimath();
+
+coder.hdl.literaltext("#pragma HLS PIPELINE II=1");
+
+persistent u_hist win_sum
+if isempty(u_hist) || reset
+    u_hist  = fi(uint16(4*ones(1,8)), 0, 11, 0, fm);   % 11-bit values, uint16 headroom
+    win_sum = fi(uint32(32), 0, 14, 0, fm);            % 8*4
+end
+
+% ---- comb k from REGISTERED state (off the emit path entirely) ----
+avg_u = fi(bitshift(win_sum, -3), 0, 9, 0, fm);       % floor(win_sum/8)
+k_use = fi(uint8(0), 0, 4, 0, fm);
+for b_iter = 8:-1:0
+    b = fi(b_iter, 0, 4, 0, fm);
+    if bitget(avg_u, b+1) ~= fi(0, 0, 1, 0, fm)
+        k_use(:) = uint8(b);
+        break;
+    end
+end
+
+% ---- unpacker: latches k_use at each stop bit (k_in consumed there) ----
+[fmo_1, fmo_2, fmo_3, fmo_4] = ...
+    axi_golomb_rice_unpack_bitserial(tdata_in, tvalid_in, tlast_in, k_use, reset);
+u_rec = fi(fmo_1, 0, 11, 0, fm);
+u_valid = fmo_2;
+tready_out = fmo_3;
+saw_tlast = fmo_4;
+
+% ---- estimator state update ONLY on emit; single add on the path ----
+if u_valid &amp;&amp; ~reset
+    oldest  = fi(u_hist(8), 0, 11, 0, fm);
+    u_hist(:)  = [fi(uint16(u_rec), 0, 10, 0, fm), u_hist(1:7)];
+    win_sum(:) = win_sum - uint32(oldest) + uint32(u_rec);
+end
+
+end</pre><TABLE><TR class="h"><th>Variable Name</th><th>Type</th><th>Sim Min</th><th>Sim Max</th></TR><TR class="a">
+<TD class="left">avg_u</TD><TD class="left">numerictype(0, 9, 0)</TD><TD class="right">2</TD><TD class="right">496</TD></TR>
+<TR class="b">
+<TD class="left">b</TD><TD class="left">numerictype(0, 4, 0)</TD><TD class="right">1</TD><TD class="right">8</TD></TR>
+<TR class="a">
+<TD class="left">b_iter</TD><TD class="left">double</TD><TD class="right">1</TD><TD class="right">8</TD></TR>
+<TR class="b">
+<TD class="left">fmo_1</TD><TD class="left">numerictype(0, 11, 0)</TD><TD class="right">0</TD><TD class="right">733</TD></TR>
+<TR class="a">
+<TD class="left">fmo_2</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">fmo_3</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">fmo_4</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">k_use</TD><TD class="left">numerictype(0, 4, 0)</TD><TD class="right">0</TD><TD class="right">8</TD></TR>
+<TR class="a">
+<TD class="left">oldest</TD><TD class="left">numerictype(0, 11, 0)</TD><TD class="right">0</TD><TD class="right">733</TD></TR>
+<TR class="b">
+<TD class="left">reset</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">saw_tlast</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">tdata_in</TD><TD class="left">numerictype(0, 32, 0)</TD><TD class="right">0</TD><TD class="right">4091408046</TD></TR>
+<TR class="a">
+<TD class="left">tlast_in</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">tready_out</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">tvalid_in</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">u_hist</TD><TD class="left">numerictype(0, 11, 0) 1 x 8 </TD><TD class="right">0</TD><TD class="right">733</TD></TR>
+<TR class="a">
+<TD class="left">u_rec</TD><TD class="left">numerictype(0, 11, 0)</TD><TD class="right">0</TD><TD class="right">733</TD></TR>
+<TR class="b">
+<TD class="left">u_valid</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">win_sum</TD><TD class="left">numerictype(0, 14, 0)</TD><TD class="right">20</TD><TD class="right">3968</TD></TR>
+</TABLE>
+
+<h2>Fixed-Point Report <span>unsigned_to_signed<span></h2>
+<pre>function e_out = unsigned_to_signed(u_in)
+%#codegen
+fm = get_fimath();
+
+u16  = fi(fi_bitand(uint16(u_in), uint16(2047)), 0, 11, 0, fm);
+lsb  = fi(fi_bitand(u16, uint16(1)), 0, 1, 0, fm);
+half = fi(bitshift(u16, -1), 0, 9, 0, fm);
+mask = fi(int16(0) - int16(lsb), 1, 14, 0, fm);
+e_out = fi(fi_bitxor(int16(half), mask), 1, 11, 0, fm);
+end</pre><TABLE><TR class="h"><th>Variable Name</th><th>Type</th><th>Sim Min</th><th>Sim Max</th></TR><TR class="a">
+<TD class="left">e_out</TD><TD class="left">numerictype(1, 11, 0)</TD><TD class="right">-367</TD><TD class="right">322</TD></TR>
+<TR class="b">
+<TD class="left">half</TD><TD class="left">numerictype(0, 9, 0)</TD><TD class="right">0</TD><TD class="right">366</TD></TR>
+<TR class="a">
+<TD class="left">lsb</TD><TD class="left">numerictype(0, 1, 0)</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">mask</TD><TD class="left">numerictype(1, 14, 0)</TD><TD class="right">-1</TD><TD class="right">0</TD></TR>
+<TR class="a">
+<TD class="left">u16</TD><TD class="left">numerictype(0, 11, 0)</TD><TD class="right">0</TD><TD class="right">733</TD></TR>
+<TR class="b">
+<TD class="left">u_in</TD><TD class="left">numerictype(0, 11, 0)</TD><TD class="right">0</TD><TD class="right">733</TD></TR>
+</TABLE>
+
+<h2>Fixed-Point Report <span>golomb_rice_decoder_signed_top<span></h2>
+<pre>function [e_rec, e_valid, tready_out, saw_tlast] = ...
+    golomb_rice_decoder_signed_top(tdata_in, tvalid_in, tlast_in, reset)
+%#codegen
+% Wraps golomb_rice_decoder_top without modifying its internal logic or timing.
+% Registers u_rec/u_valid/saw_tlast at the boundary so unsigned_to_signed
+% sits off the critical unpacker/win_sum loop.
+
+fm = get_fimath();
+
+coder.hdl.literaltext("#pragma HLS PIPELINE II=1");
+
+persistent u_rec_q u_valid_q last_q
+if isempty(u_rec_q) || logical(reset)
+    u_rec_q   = fi(uint16(0), 0, 11, 0, fm);
+    u_valid_q = false;
+    last_q    = false;
+end
+
+% Stage 0 (untouched): unpacker + backward-adaptive k estimator
+[fmo_1, fmo_2, fmo_3, fmo_4] = ...
+    golomb_rice_decoder_top(tdata_in, tvalid_in, tlast_in, reset);
+u_rec = fi(fmo_1, 0, 11, 0, fm);
+u_valid = fmo_2;
+tready_out = fmo_3;
+saw_tlast_raw = fmo_4;
+
+% Stage 1: inverse ZigZag on registered outputs
+if u_valid_q
+    e_rec   = fi(unsigned_to_signed(fi(u_rec_q, 0, 11, 0, fm)), 1, 11, 0, fm);
+    e_valid = true;
+else
+    e_rec   = fi(int16(0), 1, 11, 0, fm);
+    e_valid = false;
+end
+saw_tlast = last_q;
+
+% Boundary pipeline registers (breaks timing path)
+if logical(reset)
+    u_rec_q(:)   = uint16(0);
+    u_valid_q(:) = false;
+    last_q(:)    = false;
+else
+    u_rec_q(:)   = u_rec;
+    u_valid_q(:) = u_valid;
+    last_q(:)    = saw_tlast_raw;
+end
+end</pre><TABLE><TR class="h"><th>Variable Name</th><th>Type</th><th>Sim Min</th><th>Sim Max</th></TR><TR class="a">
+<TD class="left">e_rec</TD><TD class="left">numerictype(1, 11, 0)</TD><TD class="right">-367</TD><TD class="right">322</TD></TR>
+<TR class="b">
+<TD class="left">e_valid</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">fmo_1</TD><TD class="left">numerictype(0, 11, 0)</TD><TD class="right">0</TD><TD class="right">733</TD></TR>
+<TR class="b">
+<TD class="left">fmo_2</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">fmo_3</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">fmo_4</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">last_q</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">reset</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">saw_tlast</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">saw_tlast_raw</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">tdata_in</TD><TD class="left">numerictype(0, 32, 0)</TD><TD class="right">0</TD><TD class="right">4091408046</TD></TR>
+<TR class="b">
+<TD class="left">tlast_in</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">tready_out</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">tvalid_in</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">u_rec</TD><TD class="left">numerictype(0, 11, 0)</TD><TD class="right">0</TD><TD class="right">733</TD></TR>
+<TR class="b">
+<TD class="left">u_rec_q</TD><TD class="left">numerictype(0, 11, 0)</TD><TD class="right">0</TD><TD class="right">733</TD></TR>
+<TR class="a">
+<TD class="left">u_valid</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">u_valid_q</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+</TABLE>
+
+<h2>Fixed-Point Report <span>full_decoder_with_neuron_top_fixpt<span></h2>
+<pre>function [x_rec_out, pred_out, x_valid, tready_out, saw_tlast_out] = ...
+    full_decoder_with_neuron_top_fixpt(tdata_in, tvalid_in, tlast_in, pred_in, reset)
+%#codegen
+% FULL_DECODER_WITH_NEURON_TOP Connects the untouched Golomb-Rice decoder
+% (golomb_rice_decoder_signed_top) to neuron_decompressor across a 1-cycle
+% pipeline register to preserve 100 MHz timing slack on Zynq-7010.
+
+fm = get_fimath();
+
+coder.hdl.literaltext("#pragma HLS PIPELINE II=1");
+
+persistent e_q vld_q last_q pred_q saw_tlast_q decomp_needs_reset
+if isempty(e_q) || logical(reset)
+    e_q                = fi(int16(0), 1, 11, 0, fm);
+    vld_q              = false;
+    last_q             = false;
+    pred_q             = fi(0, 1, 11, 0, fm);
+    saw_tlast_q        = false;
+    decomp_needs_reset = true;
+end
+
+% 1. Untouched decoder stage (preserves 8.914 ns / II=1)
+[fmo_1, fmo_2, fmo_3, fmo_4] = ...
+    golomb_rice_decoder_signed_top(tdata_in, tvalid_in, tlast_in, reset);
+e_raw = fi(fmo_1, 1, 11, 0, fm);
+e_vld = fmo_2;
+tready_out = fmo_3;
+saw_last_raw = fmo_4;
+
+% 2. Registered handoff into neuron_decompressor
+x_rec_out = fi(int16(0), 1, 11, 0, fm);
+pred_out  = fi(0, 1, 11, 0, fm);
+x_valid   = false;
+
+if last_q
+    saw_tlast_q(:) = true;
+end
+saw_tlast_out = saw_tlast_q;
+
+if vld_q
+    rst_decomp = decomp_needs_reset;
+    [fmo_5, fmo_6] = neuron_decompressor(fi(double(e_q), 1, 11, 0, fm), double(pred_q), rst_decomp);
+    x_d = fi(fmo_5, 1, 11, 0, fm);
+    p_d = fi(fmo_6, 1, 11, 0, fm);
+    decomp_needs_reset(:) = false;
+    x_rec_out(:) = int16(x_d);
+    pred_out(:)  = p_d;
+    x_valid(:)   = true;
+end
+
+% Commit inter-stage registers (breaks timing chain)
+e_q(:)    = int16(e_raw);
+vld_q(:)  = logical(e_vld);
+last_q(:) = logical(saw_last_raw);
+pred_q(:) = pred_in;
+end</pre><TABLE><TR class="h"><th>Variable Name</th><th>Type</th><th>Sim Min</th><th>Sim Max</th></TR><TR class="a">
+<TD class="left">decomp_needs_reset</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">e_q</TD><TD class="left">numerictype(1, 11, 0)</TD><TD class="right">-367</TD><TD class="right">322</TD></TR>
+<TR class="a">
+<TD class="left">e_raw</TD><TD class="left">numerictype(1, 11, 0)</TD><TD class="right">-367</TD><TD class="right">322</TD></TR>
+<TR class="b">
+<TD class="left">e_vld</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">fmo_1</TD><TD class="left">numerictype(1, 11, 0)</TD><TD class="right">-367</TD><TD class="right">322</TD></TR>
+<TR class="b">
+<TD class="left">fmo_2</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">fmo_3</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">fmo_4</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">fmo_5</TD><TD class="left">numerictype(1, 11, 0)</TD><TD class="right">-1014</TD><TD class="right">1010</TD></TR>
+<TR class="b">
+<TD class="left">fmo_6</TD><TD class="left">numerictype(1, 11, 0)</TD><TD class="right">-788</TD><TD class="right">987</TD></TR>
+<TR class="a">
+<TD class="left">last_q</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">p_d</TD><TD class="left">numerictype(1, 11, 0)</TD><TD class="right">-788</TD><TD class="right">987</TD></TR>
+<TR class="a">
+<TD class="left">pred_in</TD><TD class="left">numerictype(1, 11, 0)</TD><TD class="right">-1002</TD><TD class="right">1005</TD></TR>
+<TR class="b">
+<TD class="left">pred_out</TD><TD class="left">numerictype(1, 11, 0)</TD><TD class="right">-788</TD><TD class="right">987</TD></TR>
+<TR class="a">
+<TD class="left">pred_q</TD><TD class="left">numerictype(1, 11, 0)</TD><TD class="right">-1002</TD><TD class="right">1005</TD></TR>
+<TR class="b">
+<TD class="left">reset</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">rst_decomp</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">saw_last_raw</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">saw_tlast_out</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">saw_tlast_q</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">tdata_in</TD><TD class="left">numerictype(0, 32, 0)</TD><TD class="right">0</TD><TD class="right">4091408046</TD></TR>
+<TR class="b">
+<TD class="left">tlast_in</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">tready_out</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">tvalid_in</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="a">
+<TD class="left">vld_q</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+<TR class="b">
+<TD class="left">x_d</TD><TD class="left">numerictype(1, 11, 0)</TD><TD class="right">-1014</TD><TD class="right">1010</TD></TR>
+<TR class="a">
+<TD class="left">x_rec_out</TD><TD class="left">numerictype(1, 11, 0)</TD><TD class="right">-1014</TD><TD class="right">1010</TD></TR>
+<TR class="b">
+<TD class="left">x_valid</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD></TR>
+</TABLE>
+
+</body>
+</html>

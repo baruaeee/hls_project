@@ -1,0 +1,491 @@
+<!DOCTYPE HTML>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>Fixed-Point Report for golomb_rice_decoder_top</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style>
+	body { font-family: monospace; }
+	h2 { font-family: Arial, Helvetica, sans-serif; color: #990000; margin-top: 50px; }
+	table,th,td { border: 1px solid black; }
+	table { margin-top: 30px; }
+	th { align: center; font-weight: bold; }
+	tr.h { background-color: #99CCFF; }
+	tr.a { background-color: #EEEEFF; }
+	tr.b { background-color: #FFFFFF; }
+	tr.c { background-color: #FFA500; }
+	tr.a td, tr.b td { border-style: none; }
+	td.left { text-align: left; }
+	td.right { text-align: right; }
+	td.center { text-align: center; }
+	td.bold { font-weight: bold; }
+	pre { padding: 0px; margin: 0px; }
+	span { font-style: italic; }
+	.code, .code tr, .code th, .code td { border: none; border-collapse: collapse; }
+	.padd { padding-left: 5px; }
+	td.cov, th.cov { width: 50px; height: 20px; text-align: center; font-weight: bold; border-right: 2px solid black; cell-spacing: 0px; }
+	td.cov { vertical-align: top; }
+	td.black { color: #000000; font-weight: bold; padding-top: 4px; }
+	td.white { color: #FFFFFF; font-weight: bold; padding-top: 4px; }
+	.code th { font-weight: bold; border-bottom: 2px solid black; }
+</style>
+</head>
+<body>
+<h3>Generated on  2026-12-28 16:22:23</h3>
+<p>The following table shows fixed point instrumentation results</p>
+<h2>Fixed-Point Report <span>axi_golomb_rice_unpack_bitserial<span></h2>
+<TABLE class="code">
+<TR>
+<TH class="cov padd">Simulation Coverage</TH>
+<TH>Code</TH>
+</TR>
+<TR>
+<TD class="cov white" style="background-color: rgb(5,112,9);">100%</TD>
+<TD class="padd"><pre>function [u_rec, u_valid, tready_out, saw_tlast] = ...
+    axi_golomb_rice_unpack_bitserial(tdata_in, tvalid_in, tlast_in, k_in, reset)
+%#codegen
+% AXI_GOLOMB_RICE_UNPACK_BITSERIAL
+% Bit-serial Golomb-Rice unpacker with 11-bit escape payload support.
+% Keep this function excluded from Fixed-Point Designer fi-conversion so
+% bit_buf remains a true 64-bit unsigned shift register.
+
+    coder.hdl.literaltext("#pragma HLS PIPELINE II=1");
+
+    persistent bit_buf avail_bits last_flag
+    persistent state q_cnt r_shift bit_idx k_latch
+
+    S_Q   = uint8(0);
+    S_R   = uint8(1);
+    S_ESC = uint8(2);
+
+</pre></TD>
+</TR>
+<TR>
+<TD class="cov white" style="background-color: rgb(157,38,35);">0%</TD>
+<TD class="padd"><pre>    if isempty(bit_buf) || logical(reset)
+        bit_buf    = uint64(0);
+        avail_bits = uint8(0);
+        last_flag  = false;
+        state      = S_Q;
+        q_cnt      = uint8(0);
+        r_shift    = uint16(0);
+        bit_idx    = uint8(0);
+        k_latch    = uint8(0);
+    end</pre></TD>
+</TR>
+<TR>
+<TD class="cov white" style="background-color: rgb(5,112,9);">100%</TD>
+<TD class="padd"><pre>
+
+    buf_n   = bit_buf;
+    avail_n = avail_bits;
+    last_n  = last_flag;
+    state_n = state;
+    q_n     = q_cnt;
+    r_n     = r_shift;
+    idx_n   = bit_idx;
+    k_n     = k_latch;
+    u_n     = uint16(0);
+    vld_n   = false;
+
+    % 1. Consume 1 MSB from bit_buf if available
+    if avail_n &gt; uint8(0)
+        cur_bit = uint16(bitand(bitshift(buf_n, -63), uint64(1)));
+        buf_n   = bitshift(buf_n, 1);
+        avail_n = uint8(avail_n - uint8(1));
+
+</pre></TD>
+</TR>
+<TR>
+<TD class="cov black" style="background-color: rgb(164,202,161);">31%</TD>
+<TD class="padd"><pre>        if state == S_Q
+</pre></TD>
+</TR>
+<TR>
+<TD class="cov black" style="background-color: rgb(191,217,187);">19%</TD>
+<TD class="padd"><pre>            if cur_bit == uint16(0)
+</pre></TD>
+</TR>
+<TR>
+<TD class="cov black" style="background-color: rgb(221,234,216);">6%</TD>
+<TD class="padd"><pre>                if q_cnt &lt; uint8(15)
+                    q_n = uint8(q_cnt + uint8(1));
+                else
+                    q_n = uint8(15);
+                end
+            else
+                if q_cnt &gt;= uint8(15)
+                    state_n = S_ESC;
+                    idx_n   = uint8(0);
+                    r_n     = uint16(0);
+                else
+                    k_clamped = bitand(uint8(k_in), uint8(15));
+                    if k_clamped &gt; uint8(8)
+                        k_clamped = uint8(8);
+                    end
+                    if k_clamped == uint8(0)
+                        u_n     = bitand(uint16(q_cnt), uint16(2047));
+                        vld_n   = true;
+                        q_n     = uint8(0);
+                        state_n = S_Q;
+                        idx_n   = uint8(0);
+                        r_n     = uint16(0);
+                    else
+                        k_n     = k_clamped;
+                        state_n = S_R;
+                        idx_n   = uint8(0);
+                        r_n     = uint16(0);
+                    end
+                end
+            end
+
+        elseif state == S_R
+            r_n = bitor(bitshift(r_shift, 1), cur_bit);
+            if uint8(bit_idx + uint8(1)) &gt;= k_latch
+                q_shift = bitshift(uint32(q_cnt), int32(k_latch));
+                u_n     = uint16(bitand(bitor(q_shift, uint32(r_n)), uint32(2047)));
+                vld_n   = true;
+                q_n     = uint8(0);
+                state_n = S_Q;
+                idx_n   = uint8(0);
+            else
+                idx_n = uint8(bit_idx + uint8(1));
+            end
+
+        elseif state == S_ESC
+            r_n = bitor(bitshift(r_shift, 1), cur_bit);
+            if uint8(bit_idx + uint8(1)) &gt;= uint8(11)
+                u_n     = bitand(r_n, uint16(2047));
+                vld_n   = true;
+                q_n     = uint8(0);
+                state_n = S_Q;
+                idx_n   = uint8(0);
+            else
+                idx_n = uint8(bit_idx + uint8(1));
+            end
+        end
+    end
+
+    % 2. AXI refill aligned to post-consume avail_n (0..31)
+    can_accept = (avail_bits &lt;= uint8(32)) &amp;&amp; (~last_flag);
+    tready_out = can_accept;
+</pre></TD>
+</TR>
+<TR>
+<TD class="cov black" style="background-color: rgb(228,238,222);">3%</TD>
+<TD class="padd"><pre>    if logical(tvalid_in) &amp;&amp; can_accept
+        shift_left = int32(uint8(32) - avail_n);
+        word64     = bitshift(uint64(uint32(tdata_in)), shift_left);
+        buf_n      = bitor(buf_n, word64);
+        avail_n    = uint8(avail_n + uint8(32));
+</pre></TD>
+</TR>
+<TR>
+<TD class="cov white" style="background-color: rgb(157,38,35);">0%</TD>
+<TD class="padd"><pre>        if logical(tlast_in)
+            last_n = true;
+        end</pre></TD>
+</TR>
+<TR>
+<TD class="cov black" style="background-color: rgb(228,238,222);">3%</TD>
+<TD class="padd"><pre>
+    end</pre></TD>
+</TR>
+<TR>
+<TD class="cov white" style="background-color: rgb(5,112,9);">100%</TD>
+<TD class="padd"><pre>
+
+    % 3. Commit state
+    bit_buf    = buf_n;
+    avail_bits = avail_n;
+    last_flag  = last_n;
+    state      = state_n;
+    q_cnt      = q_n;
+    r_shift    = r_n;
+    bit_idx    = idx_n;
+    k_latch    = k_n;
+
+    u_rec     = bitand(u_n, uint16(2047));
+    u_valid   = vld_n;
+    saw_tlast = last_flag;
+end</pre></TD>
+</TR>
+</TABLE>
+<TABLE><TR class="h"><th>Variable Name</th><th>Type</th><th>Sim Min</th><th>Sim Max</th><th>Static Min</th><th>Static Max</th><th>Whole Number</th><th>ProposedType <BR /> (Best For WL = 14)</th></TR><TR class="a">
+<TD class="left">S_ESC</TD><TD class="left">uint8</TD><TD class="right">2</TD><TD class="right">2</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 2, 0)</TD></TR>
+<TR class="b">
+<TD class="left">S_Q</TD><TD class="left">uint8</TD><TD class="right">0</TD><TD class="right">0</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="a">
+<TD class="left">S_R</TD><TD class="left">uint8</TD><TD class="right">1</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="b">
+<TD class="left">avail_bits</TD><TD class="left">uint8</TD><TD class="right">0</TD><TD class="right">63</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 6, 0)</TD></TR>
+<TR class="a">
+<TD class="left">avail_n</TD><TD class="left">uint8</TD><TD class="right">0</TD><TD class="right">63</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 6, 0)</TD></TR>
+<TR class="b">
+<TD class="left">bit_buf</TD><TD class="left">uint64</TD><TD class="right">0</TD><TD class="right">1.844227559168095e+19</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 64, 0)</TD></TR>
+<TR class="a">
+<TD class="left">bit_idx</TD><TD class="left">uint8</TD><TD class="right">0</TD><TD class="right">10</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 4, 0)</TD></TR>
+<TR class="b">
+<TD class="left">buf_n</TD><TD class="left">uint64</TD><TD class="right">0</TD><TD class="right">1.844227559168095e+19</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 64, 0)</TD></TR>
+<TR class="a">
+<TD class="left">can_accept</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="b">
+<TD class="left">cur_bit</TD><TD class="left">uint16</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="a">
+<TD class="left">idx_n</TD><TD class="left">uint8</TD><TD class="right">0</TD><TD class="right">10</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 4, 0)</TD></TR>
+<TR class="b">
+<TD class="left">k_clamped</TD><TD class="left">uint8</TD><TD class="right">0</TD><TD class="right">8</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 4, 0)</TD></TR>
+<TR class="a">
+<TD class="left">k_in</TD><TD class="left">uint8</TD><TD class="right">0</TD><TD class="right">8</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 4, 0)</TD></TR>
+<TR class="b">
+<TD class="left">k_latch</TD><TD class="left">uint8</TD><TD class="right">0</TD><TD class="right">8</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 4, 0)</TD></TR>
+<TR class="a">
+<TD class="left">k_n</TD><TD class="left">uint8</TD><TD class="right">0</TD><TD class="right">8</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 4, 0)</TD></TR>
+<TR class="b">
+<TD class="left">last_flag</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="a">
+<TD class="left">last_n</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="b">
+<TD class="left">q_cnt</TD><TD class="left">uint8</TD><TD class="right">0</TD><TD class="right">15</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 4, 0)</TD></TR>
+<TR class="a">
+<TD class="left">q_n</TD><TD class="left">uint8</TD><TD class="right">0</TD><TD class="right">15</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 4, 0)</TD></TR>
+<TR class="b">
+<TD class="left">q_shift</TD><TD class="left">uint32</TD><TD class="right">0</TD><TD class="right">2048</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 12, 0)</TD></TR>
+<TR class="a">
+<TD class="left">r_n</TD><TD class="left">uint16</TD><TD class="right">0</TD><TD class="right">2047</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 11, 0)</TD></TR>
+<TR class="b">
+<TD class="left">r_shift</TD><TD class="left">uint16</TD><TD class="right">0</TD><TD class="right">2047</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 11, 0)</TD></TR>
+<TR class="a">
+<TD class="left">reset</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="b">
+<TD class="left">saw_tlast</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="a">
+<TD class="left">shift_left</TD><TD class="left">int32</TD><TD class="right">1</TD><TD class="right">32</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 6, 0)</TD></TR>
+<TR class="b">
+<TD class="left">state</TD><TD class="left">uint8</TD><TD class="right">0</TD><TD class="right">2</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 2, 0)</TD></TR>
+<TR class="a">
+<TD class="left">state_n</TD><TD class="left">uint8</TD><TD class="right">0</TD><TD class="right">2</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 2, 0)</TD></TR>
+<TR class="b">
+<TD class="left">tdata_in</TD><TD class="left">uint32</TD><TD class="right">0</TD><TD class="right">4290773119</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 32, 0)</TD></TR>
+<TR class="a">
+<TD class="left">tlast_in</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="b">
+<TD class="left">tready_out</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="a">
+<TD class="left">tvalid_in</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="b">
+<TD class="left">u_n</TD><TD class="left">uint16</TD><TD class="right">0</TD><TD class="right">2047</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 11, 0)</TD></TR>
+<TR class="a">
+<TD class="left">u_rec</TD><TD class="left">uint16</TD><TD class="right">0</TD><TD class="right">2047</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 11, 0)</TD></TR>
+<TR class="b">
+<TD class="left">u_valid</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="a">
+<TD class="left">vld_n</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="b">
+<TD class="left">word64</TD><TD class="left">uint64</TD><TD class="right">41280</TD><TD class="right">1.0763040172346966e+19</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 64, 0)</TD></TR>
+</TABLE>
+
+<h2>Fixed-Point Report <span>unsigned_to_signed_fixpt<span></h2>
+<TABLE class="code">
+<TR>
+<TH class="cov padd">Simulation Coverage</TH>
+<TH>Code</TH>
+</TR>
+<TR>
+<TD class="cov white" style="background-color: rgb(5,112,9);">100%</TD>
+<TD class="padd"><pre>function e_out = unsigned_to_signed_fixpt(u_in)
+%#codegen
+u16   = bitand(uint16(u_in), uint16(2047));
+lsb   = bitand(u16, uint16(1));
+half  = int16(bitshift(u16, -1));
+mask  = int16(0) - int16(lsb);
+e_out = bitxor(half, mask);
+end</pre></TD>
+</TR>
+</TABLE>
+<TABLE><TR class="h"><th>Variable Name</th><th>Type</th><th>Sim Min</th><th>Sim Max</th><th>Static Min</th><th>Static Max</th><th>Whole Number</th><th>ProposedType <BR /> (Best For WL = 14)</th></TR><TR class="a">
+<TD class="left">e_out</TD><TD class="left">int16</TD><TD class="right">-1024</TD><TD class="right">750</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(1, 11, 0)</TD></TR>
+<TR class="b">
+<TD class="left">half</TD><TD class="left">int16</TD><TD class="right">0</TD><TD class="right">1023</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 11, 0)</TD></TR>
+<TR class="a">
+<TD class="left">lsb</TD><TD class="left">uint16</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="b">
+<TD class="left">mask</TD><TD class="left">int16</TD><TD class="right">-1</TD><TD class="right">0</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(1, 16, 0)</TD></TR>
+<TR class="a">
+<TD class="left">u16</TD><TD class="left">uint16</TD><TD class="right">0</TD><TD class="right">2047</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 11, 0)</TD></TR>
+<TR class="b">
+<TD class="left">u_in</TD><TD class="left">uint16</TD><TD class="right">0</TD><TD class="right">2047</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 11, 0)</TD></TR>
+</TABLE>
+
+<h2>Fixed-Point Report <span>compute_k_lut<span></h2>
+<TABLE class="code">
+<TR>
+<TH class="cov padd">Simulation Coverage</TH>
+<TH>Code</TH>
+</TR>
+<TR>
+<TD class="cov white" style="background-color: rgb(5,112,9);">100%</TD>
+<TD class="padd"><pre>function k_out = compute_k_lut(avg_u)
+%#codegen
+% Maps avg_u = win_sum &gt;&gt; 3 to floor(log2(avg_u)) clamped to [0, 8].
+u = uint32(avg_u);
+</pre></TD>
+</TR>
+<TR>
+<TD class="cov black" style="background-color: rgb(207,226,203);">12%</TD>
+<TD class="padd"><pre>if u &gt;= uint32(256)
+    k_out = uint8(8);
+</pre></TD>
+</TR>
+<TR>
+<TD class="cov black" style="background-color: rgb(191,217,187);">19%</TD>
+<TD class="padd"><pre>elseif u &gt;= uint32(128)
+    k_out = uint8(7);
+</pre></TD>
+</TR>
+<TR>
+<TD class="cov black" style="background-color: rgb(194,219,189);">18%</TD>
+<TD class="padd"><pre>elseif u &gt;= uint32(64)
+    k_out = uint8(6);
+</pre></TD>
+</TR>
+<TR>
+<TD class="cov black" style="background-color: rgb(173,207,170);">27%</TD>
+<TD class="padd"><pre>elseif u &gt;= uint32(32)
+    k_out = uint8(5);
+</pre></TD>
+</TR>
+<TR>
+<TD class="cov black" style="background-color: rgb(194,219,189);">18%</TD>
+<TD class="padd"><pre>elseif u &gt;= uint32(16)
+    k_out = uint8(4);
+</pre></TD>
+</TR>
+<TR>
+<TD class="cov black" style="background-color: rgb(230,239,225);">2%</TD>
+<TD class="padd"><pre>elseif u &gt;= uint32(8)
+    k_out = uint8(3);
+</pre></TD>
+</TR>
+<TR>
+<TD class="cov black" style="background-color: rgb(255,160,118);">Once</TD>
+<TD class="padd"><pre>elseif u &gt;= uint32(4)
+    k_out = uint8(2);
+</pre></TD>
+</TR>
+<TR>
+<TD class="cov black" style="background-color: rgb(228,238,222);">3%</TD>
+<TD class="padd"><pre>elseif u &gt;= uint32(2)
+    k_out = uint8(1);
+</pre></TD>
+</TR>
+<TR>
+<TD class="cov black" style="background-color: rgb(207,226,203);">12%</TD>
+<TD class="padd"><pre>else
+    k_out = uint8(0);
+end</pre></TD>
+</TR>
+<TR>
+<TD class="cov white" style="background-color: rgb(5,112,9);">100%</TD>
+<TD class="padd"><pre>
+end</pre></TD>
+</TR>
+</TABLE>
+<TABLE><TR class="h"><th>Variable Name</th><th>Type</th><th>Sim Min</th><th>Sim Max</th><th>Static Min</th><th>Static Max</th><th>Whole Number</th><th>ProposedType <BR /> (Best For WL = 14)</th></TR><TR class="a">
+<TD class="left">avg_u</TD><TD class="left">uint32</TD><TD class="right">0</TD><TD class="right">2047</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 11, 0)</TD></TR>
+<TR class="b">
+<TD class="left">k_out</TD><TD class="left">uint8</TD><TD class="right">0</TD><TD class="right">8</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 4, 0)</TD></TR>
+<TR class="a">
+<TD class="left">u</TD><TD class="left">uint32</TD><TD class="right">0</TD><TD class="right">2047</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 11, 0)</TD></TR>
+</TABLE>
+
+<h2>Fixed-Point Report <span>golomb_rice_decoder_top<span></h2>
+<TABLE class="code">
+<TR>
+<TH class="cov padd">Simulation Coverage</TH>
+<TH>Code</TH>
+</TR>
+<TR>
+<TD class="cov white" style="background-color: rgb(5,112,9);">100%</TD>
+<TD class="padd"><pre>function [e_rec, u_rec, u_valid, tready_out, saw_tlast] = ...
+    golomb_rice_decoder_top(tdata_in, tvalid_in, tlast_in, reset)
+%#codegen
+coder.hdl.literaltext("#pragma HLS PIPELINE II=1");
+
+persistent u_hist win_sum e_reg k_reg
+</pre></TD>
+</TR>
+<TR>
+<TD class="cov white" style="background-color: rgb(157,38,35);">0%</TD>
+<TD class="padd"><pre>if isempty(u_hist) || logical(reset)
+    u_hist  = uint16(4 * ones(1, 8));
+    win_sum = uint32(32);
+    e_reg   = int16(0);
+    k_reg   = uint8(2); % initial k for avg_u = 32 &gt;&gt; 3 = 4
+end</pre></TD>
+</TR>
+<TR>
+<TD class="cov white" style="background-color: rgb(5,112,9);">100%</TD>
+<TD class="padd"><pre>
+
+% ---- unpacker consumes REGISTERED k_reg (breaks combinational loop) ----
+[u_rec, u_valid, tready_out, saw_tlast] = ...
+    axi_golomb_rice_unpack_bitserial(tdata_in, tvalid_in, tlast_in, k_reg, reset);
+
+% ---- estimator update strictly on u_rec / u_valid ----
+</pre></TD>
+</TR>
+<TR>
+<TD class="cov black" style="background-color: rgb(207,226,203);">12%</TD>
+<TD class="padd"><pre>if u_valid &amp;&amp; ~logical(reset)
+    oldest  = uint32(u_hist(8));
+    u_hist  = [uint16(u_rec), u_hist(1:7)];
+    win_sum = win_sum - oldest + uint32(u_rec);
+    e_reg   = unsigned_to_signed_fixpt(u_rec);
+
+    % Registered LUT-based k update (avoids deep priority-mux chain in HLS)
+    avg_u = bitshift(win_sum, -3);
+    k_reg = compute_k_lut(avg_u);
+end</pre></TD>
+</TR>
+<TR>
+<TD class="cov white" style="background-color: rgb(5,112,9);">100%</TD>
+<TD class="padd"><pre>
+
+e_rec = e_reg;
+end</pre></TD>
+</TR>
+</TABLE>
+<TABLE><TR class="h"><th>Variable Name</th><th>Type</th><th>Sim Min</th><th>Sim Max</th><th>Static Min</th><th>Static Max</th><th>Whole Number</th><th>ProposedType <BR /> (Best For WL = 14)</th></TR><TR class="a">
+<TD class="left bold">avg_u*</TD><TD class="left">uint32</TD><TD class="right">0</TD><TD class="right">2047</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 11, 0)</TD></TR>
+<TR class="b">
+<TD class="left bold">e_rec*</TD><TD class="left">int16</TD><TD class="right">-1024</TD><TD class="right">750</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(1, 11, 0)</TD></TR>
+<TR class="a">
+<TD class="left bold">e_reg*</TD><TD class="left">int16</TD><TD class="right">-1024</TD><TD class="right">750</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(1, 11, 0)</TD></TR>
+<TR class="b">
+<TD class="left">k_reg</TD><TD class="left">uint8</TD><TD class="right">0</TD><TD class="right">8</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 4, 0)</TD></TR>
+<TR class="a">
+<TD class="left bold">oldest*</TD><TD class="left">uint32</TD><TD class="right">0</TD><TD class="right">2047</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 11, 0)</TD></TR>
+<TR class="b">
+<TD class="left">reset</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="a">
+<TD class="left">saw_tlast</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="b">
+<TD class="left">tdata_in</TD><TD class="left">uint32</TD><TD class="right">0</TD><TD class="right">4290773119</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 32, 0)</TD></TR>
+<TR class="a">
+<TD class="left">tlast_in</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="b">
+<TD class="left">tready_out</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="a">
+<TD class="left">tvalid_in</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="b">
+<TD class="left bold">u_hist*</TD><TD class="left">uint16 1 x 8 </TD><TD class="right">0</TD><TD class="right">2047</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 11, 0)</TD></TR>
+<TR class="a">
+<TD class="left bold">u_rec*</TD><TD class="left">uint16</TD><TD class="right">0</TD><TD class="right">2047</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 11, 0)</TD></TR>
+<TR class="b">
+<TD class="left">u_valid</TD><TD class="left">logical</TD><TD class="right">0</TD><TD class="right">1</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 1, 0)</TD></TR>
+<TR class="a">
+<TD class="left bold">win_sum*</TD><TD class="left">uint32</TD><TD class="right">0</TD><TD class="right">16376</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 16, 0)</TD></TR>
+</TABLE>
+
+</body>
+</html>

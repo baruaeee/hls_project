@@ -1,0 +1,6 @@
+
+Warnings: 
+
+File: /MATLAB Drive/02_GR_Decoder/Dec_2_Unpacker_Calk_k/v5_latency_1/golomb_rice_decoder_top.m, line : 48, column : 11. Expression 'k_use = uint8(0)' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.
+File: /MATLAB Drive/02_GR_Decoder/Dec_2_Unpacker_Calk_k/v5_latency_1/axi_golomb_rice_unpack_bitserial.m, line : 47, column : 25. Expression 'q_n = uint8(15)' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.
+File: /MATLAB Drive/02_GR_Decoder/Dec_2_Unpacker_Calk_k/v5_latency_1/axi_golomb_rice_unpack_bitserial.m, line : 57, column : 35. Expression 'k_clamped = uint8(8)' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.

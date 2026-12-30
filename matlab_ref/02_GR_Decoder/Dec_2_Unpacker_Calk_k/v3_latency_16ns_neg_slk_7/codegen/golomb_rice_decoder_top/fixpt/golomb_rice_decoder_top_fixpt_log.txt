@@ -1,0 +1,8 @@
+
+Warnings: 
+
+File: /MATLAB Drive/Dat_Comp_Decomp/Comp-Decomp-reverse-test/AXI_Encoder_decoder/Dec_2_Unpacker_Calk_k/v3/axi_golomb_rice_unpack_bitserial.m, line : 43, column : 21. Expression 'q_n = uint8(15)' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.
+File: /MATLAB Drive/Dat_Comp_Decomp/Comp-Decomp-reverse-test/AXI_Encoder_decoder/Dec_2_Unpacker_Calk_k/v3/golomb_rice_decoder_top.m, line : 51, column : 36. Expression 'k_n = uint8(2)' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.
+File: /MATLAB Drive/Dat_Comp_Decomp/Comp-Decomp-reverse-test/AXI_Encoder_decoder/Dec_2_Unpacker_Calk_k/v3/golomb_rice_decoder_top.m, line : 51, column : 58. Expression 'k_n = uint8(1)' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.
+File: /MATLAB Drive/Dat_Comp_Decomp/Comp-Decomp-reverse-test/AXI_Encoder_decoder/Dec_2_Unpacker_Calk_k/v3/golomb_rice_decoder_top.m, line : 53, column : 13. Expression 'k_n = uint8(0)' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.
+File: /MATLAB Drive/Dat_Comp_Decomp/Comp-Decomp-reverse-test/AXI_Encoder_decoder/Dec_2_Unpacker_Calk_k/v3/golomb_rice_decoder_top.m, line : 58, column : 9. Expression 'k_n = K_MAX;' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.
