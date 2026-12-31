@@ -1,0 +1,134 @@
+<!DOCTYPE HTML>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>Fixed-Point Report for split_quotient_remainder</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style>
+	body { font-family: monospace; }
+	h2 { font-family: Arial, Helvetica, sans-serif; color: #990000; margin-top: 50px; }
+	table,th,td { border: 1px solid black; }
+	table { margin-top: 30px; }
+	th { align: center; font-weight: bold; }
+	tr.h { background-color: #99CCFF; }
+	tr.a { background-color: #EEEEFF; }
+	tr.b { background-color: #FFFFFF; }
+	tr.c { background-color: #FFA500; }
+	tr.a td, tr.b td { border-style: none; }
+	td.left { text-align: left; }
+	td.right { text-align: right; }
+	td.center { text-align: center; }
+	td.bold { font-weight: bold; }
+	pre { padding: 0px; margin: 0px; }
+	span { font-style: italic; }
+	.code, .code tr, .code th, .code td { border: none; border-collapse: collapse; }
+	.padd { padding-left: 5px; }
+	td.cov, th.cov { width: 50px; height: 20px; text-align: center; font-weight: bold; border-right: 2px solid black; cell-spacing: 0px; }
+	td.cov { vertical-align: top; }
+	td.black { color: #000000; font-weight: bold; padding-top: 4px; }
+	td.white { color: #FFFFFF; font-weight: bold; padding-top: 4px; }
+	.code th { font-weight: bold; border-bottom: 2px solid black; }
+</style>
+</head>
+<body>
+<h3>Generated on  2026-11-18 02:11:34</h3>
+<p>The following table shows fixed point instrumentation results</p>
+<h2>Fixed-Point Report <span>split_quotient_remainder<span></h2>
+<TABLE class="code">
+<TR>
+<TH class="cov padd">Simulation Coverage</TH>
+<TH>Code</TH>
+</TR>
+<TR>
+<TD class="cov white" style="background-color: rgb(5,112,9);">100%</TD>
+<TD class="padd"><pre>function [q_out, r_out] = split_quotient_remainder(u_in, k_in)
+% SPLIT_QUOTIENT_REMAINDER Zero-divider, zero-DSP Golomb-Rice splitter.
+% Uses constant power-of-two scaling inside each switch branch so HDL Coder
+% and Vitis HLS synthesize pure barrel-shifter &amp; bit-masking multiplexers.
+
+u_val = double(u_in);
+k_val = double(k_in);
+
+switch k_val
+</pre></TD>
+</TR>
+<TR>
+<TD class="cov white" style="background-color: rgb(157,38,35);">0%</TD>
+<TD class="padd"><pre>    case 0
+        q_out = u_val;
+        r_out = 0;
+    case 1
+        q_out = floor(u_val * 0.5);        % u &gt;&gt; 1
+        r_out = u_val - (q_out * 2);       % u(0)
+</pre></TD>
+</TR>
+<TR>
+<TD class="cov black" style="background-color: rgb(255,160,118);">Once</TD>
+<TD class="padd"><pre>    case 2
+        q_out = floor(u_val * 0.25);       % u &gt;&gt; 2
+        r_out = u_val - (q_out * 4);       % u(1:0)
+</pre></TD>
+</TR>
+<TR>
+<TD class="cov black" style="background-color: rgb(219,233,214);">7%</TD>
+<TD class="padd"><pre>    case 3
+        q_out = floor(u_val * 0.125);      % u &gt;&gt; 3
+        r_out = u_val - (q_out * 8);       % u(2:0)
+</pre></TD>
+</TR>
+<TR>
+<TD class="cov black" style="background-color: rgb(148,193,145);">38%</TD>
+<TD class="padd"><pre>    case 4
+        q_out = floor(u_val * 0.0625);     % u &gt;&gt; 4
+        r_out = u_val - (q_out * 16);      % u(3:0)
+</pre></TD>
+</TR>
+<TR>
+<TD class="cov black" style="background-color: rgb(145,191,143);">39%</TD>
+<TD class="padd"><pre>    case 5
+        q_out = floor(u_val * 0.03125);    % u &gt;&gt; 5
+        r_out = u_val - (q_out * 32);      % u(4:0)
+</pre></TD>
+</TR>
+<TR>
+<TD class="cov black" style="background-color: rgb(223,236,218);">5%</TD>
+<TD class="padd"><pre>    case 6
+        q_out = floor(u_val * 0.015625);   % u &gt;&gt; 6
+        r_out = u_val - (q_out * 64);      % u(5:0)
+</pre></TD>
+</TR>
+<TR>
+<TD class="cov black" style="background-color: rgb(219,233,214);">7%</TD>
+<TD class="padd"><pre>    case 7
+        q_out = floor(u_val * 0.0078125);  % u &gt;&gt; 7
+        r_out = u_val - (q_out * 128);     % u(6:0)
+</pre></TD>
+</TR>
+<TR>
+<TD class="cov black" style="background-color: rgb(226,237,220);">4%</TD>
+<TD class="padd"><pre>    otherwise % k = 8
+        q_out = floor(u_val * 0.00390625); % u &gt;&gt; 8
+        r_out = u_val - (q_out * 256);     % u(7:0)</pre></TD>
+</TR>
+<TR>
+<TD class="cov white" style="background-color: rgb(5,112,9);">100%</TD>
+<TD class="padd"><pre>
+end
+end</pre></TD>
+</TR>
+</TABLE>
+<TABLE><TR class="h"><th>Variable Name</th><th>Type</th><th>Sim Min</th><th>Sim Max</th><th>Static Min</th><th>Static Max</th><th>Whole Number</th><th>ProposedType <BR /> (Best For WL = 14)</th></TR><TR class="a">
+<TD class="left">k_in</TD><TD class="left">double</TD><TD class="right">2</TD><TD class="right">8</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 4, 0)</TD></TR>
+<TR class="b">
+<TD class="left">k_val</TD><TD class="left">double</TD><TD class="right">2</TD><TD class="right">8</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 4, 0)</TD></TR>
+<TR class="a">
+<TD class="left">q_out</TD><TD class="left">double</TD><TD class="right">0</TD><TD class="right">66</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 7, 0)</TD></TR>
+<TR class="b">
+<TD class="left">r_out</TD><TD class="left">double</TD><TD class="right">0</TD><TD class="right">241</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 8, 0)</TD></TR>
+<TR class="a">
+<TD class="left">u_in</TD><TD class="left">double</TD><TD class="right">0</TD><TD class="right">648</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 10, 0)</TD></TR>
+<TR class="b">
+<TD class="left">u_val</TD><TD class="left">double</TD><TD class="right">0</TD><TD class="right">648</TD><TD class="right"></TD><TD class="right"></TD><TD class="left">Yes</TD><TD class="left">numerictype(0, 10, 0)</TD></TR>
+</TABLE>
+
+</body>
+</html>
