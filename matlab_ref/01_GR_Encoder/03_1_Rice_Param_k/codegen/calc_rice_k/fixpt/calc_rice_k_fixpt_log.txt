@@ -1,0 +1,5 @@
+
+Warnings: 
+
+File: /MATLAB Drive/01_GR_Encoder/03_1_Rice_Param_k/calc_rice_k.m, line : 25, column : 13. Expression 'win_sum = uint16(0)' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.
+File: /MATLAB Drive/01_GR_Encoder/03_1_Rice_Param_k/calc_rice_k.m, line : 27, column : 13. Expression 'win_sum = uint16(4095)' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.

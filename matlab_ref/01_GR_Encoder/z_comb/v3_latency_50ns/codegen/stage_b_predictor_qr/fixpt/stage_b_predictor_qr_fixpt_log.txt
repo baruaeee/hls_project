@@ -1,0 +1,16 @@
+
+Warnings: 
+
+File: /MATLAB Drive/01_GR_Encoder/z_comb/v3_latency_50ns/stage_b_predictor_qr.m, line : 24, column : 12. Expression 'k_base = K_MAX' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.
+File: /MATLAB Drive/01_GR_Encoder/z_comb/v3_latency_50ns/stage_b_predictor_qr.m, line : 44, column : 11. Expression 'q_out = uint8(Q_MAX)' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.
+File: /MATLAB Drive/01_GR_Encoder/z_comb/v3_latency_50ns/neuron_predictor.m, line : 83, column : 11. Expression 'b = b_next_reg;' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.
+File: /MATLAB Drive/01_GR_Encoder/z_comb/v3_latency_50ns/neuron_predictor.m, line : 93, column : 20. Expression 'b_cand = B_MAX_D' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.
+File: /MATLAB Drive/01_GR_Encoder/z_comb/v3_latency_50ns/neuron_predictor.m, line : 95, column : 20. Expression 'b_cand = -B_MAX_D' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.
+File: /MATLAB Drive/01_GR_Encoder/z_comb/v3_latency_50ns/neuron_predictor.m, line : 102, column : 24. Expression 'w_cand = W_MAX_D' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.
+File: /MATLAB Drive/01_GR_Encoder/z_comb/v3_latency_50ns/neuron_predictor.m, line : 104, column : 24. Expression 'w_cand = -W_MAX_D' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.
+File: /MATLAB Drive/01_GR_Encoder/z_comb/v3_latency_50ns/calc_rice_k.m, line : 53, column : 12. Expression 'k_next = uint8(0)' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.
+File: /MATLAB Drive/01_GR_Encoder/z_comb/v3_latency_50ns/calc_rice_k.m, line : 57, column : 12. Expression 'k_next = K_MAX;' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.
+File: /MATLAB Drive/01_GR_Encoder/z_comb/v3_latency_50ns/stage_b_predictor_qr.m, line : 63, column : 15. Expression 'y = x' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.
+File: /MATLAB Drive/01_GR_Encoder/z_comb/v3_latency_50ns/split_quotient_remainder.m, line : 11, column : 15. Expression 'q_out = u_val' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.
+File: /MATLAB Drive/01_GR_Encoder/z_comb/v3_latency_50ns/split_quotient_remainder.m, line : 12, column : 15. Expression 'r_out = 0' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.
+File: /MATLAB Drive/01_GR_Encoder/z_comb/v3_latency_50ns/stage_b_predictor_qr.m, line : 77, column : 15. Expression 'm = uint16(0)' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.

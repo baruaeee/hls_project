@@ -1,0 +1,8 @@
+
+Warnings: 
+
+File: /MATLAB Drive/01_GR_Encoder/z_comb/v2/stage_b_predictor_qr.m, line : 52, column : 12. Expression 'r_calc = uint16(0);' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.
+File: /MATLAB Drive/01_GR_Encoder/z_comb/v2/calc_rice_k.m, line : 44, column : 11. Expression 'k_out = 0' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.
+File: /MATLAB Drive/01_GR_Encoder/z_comb/v2/calc_rice_k.m, line : 49, column : 11. Expression 'k_out = K_MAX;' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.
+File: /MATLAB Drive/01_GR_Encoder/z_comb/v2/split_quotient_remainder.m, line : 11, column : 15. Expression 'q_out = u_val' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.
+File: /MATLAB Drive/01_GR_Encoder/z_comb/v2/split_quotient_remainder.m, line : 12, column : 15. Expression 'r_out = 0' was not executed by the provided testbench or was constant-folded. Proposed numerictypes in this expression are not applied.

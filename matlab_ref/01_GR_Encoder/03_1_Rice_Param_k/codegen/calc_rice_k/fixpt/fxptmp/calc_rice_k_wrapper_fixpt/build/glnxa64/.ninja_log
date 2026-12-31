@@ -1,0 +1,13 @@
+# ninja log v7
+7	569	1798666105000000000	build/glnxa64/rt_nonfinite.o	50f53b80f0eb399d
+28	705	1798666105000000000	build/glnxa64/cpp_mexapi_version.o	8810426b91c1138d
+23	803	1798666105000000000	build/glnxa64/_coder_calc_rice_k_wrapper_fixpt_hdl_mex_info.o	da055dfca88d9c7f
+6	826	1798666105000000000	build/glnxa64/calc_rice_k_wrapper_fixpt_hdl_mex_data.o	4fbbf76f58ea70d6
+14	866	1798666105000000000	build/glnxa64/calc_rice_k_fixpt.o	3149127c5313da67
+9	1612	1798666105000000000	build/glnxa64/calc_rice_k_wrapper_fixpt_hdl_mex_terminate.o	6b1d9e129e7e9eb3
+20	1632	1798666105000000000	build/glnxa64/_coder_calc_rice_k_wrapper_fixpt_hdl_mex_mex.o	ce7d321fe660c4d6
+11	1646	1798666105000000000	build/glnxa64/calc_rice_k_wrapper_fixpt.o	13373045ffb356fc
+8	1654	1798666105000000000	build/glnxa64/calc_rice_k_wrapper_fixpt_hdl_mex_initialize.o	75e474f9771e78ec
+17	1674	1798666105000000000	build/glnxa64/_coder_calc_rice_k_wrapper_fixpt_hdl_mex_api.o	ddfe1a685bd34816
+11	1839	1798666105000000000	build/glnxa64/calc_rice_k_fixpt_logger.o	6f97f89283a59382
+1842	2133	1798666107000000000	calc_rice_k_wrapper_fixpt_hdl_mex.mexa64	7c28adcaa99c4763
